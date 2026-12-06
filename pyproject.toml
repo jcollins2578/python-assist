@@ -1,0 +1,50 @@
+[project]
+name = "python-assist"
+version = "0.1.0"
+description = "Learn Python and Claude Code, explore concepts live, and start open-source projects from one command."
+readme = "README.md"
+license = "MIT AND CC-BY-4.0"
+license-files = ["LICENSE", "src/python_assist/content/LICENSE.md"]
+requires-python = ">=3.12"
+keywords = ["learning", "python", "claude-code", "marimo", "tutor", "cli"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Education",
+    "Operating System :: Microsoft :: Windows",
+    "Programming Language :: Python :: 3",
+    "Topic :: Education",
+]
+dependencies = [
+    "marimo>=0.26",
+    "rich>=15",
+    "typer>=0.29",
+]
+
+[project.scripts]
+pyassist = "python_assist.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.11.29,<0.12.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2",
+    "ruff>=0.17.6",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "W"]
+
+[tool.ruff.lint.per-file-ignores]
+# marimo cells end with a bare expression to display it.
+"src/python_assist/content/notebooks/*.py" = ["B018", "E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
