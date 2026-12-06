@@ -28,6 +28,16 @@ def test_pytest_lines_with_e_markers():
     assert found.location == "units.py, line 1"
 
 
+def test_a_linux_path_gives_the_same_file_name():
+    text = (
+        "Traceback (most recent call last):\n"
+        '  File "/home/runner/work/demo.py", line 7, in <module>\n'
+        "    total = subtotal + 5\n"
+        "NameError: name 'subtotal' is not defined\n"
+    )
+    assert explain(text).location == "demo.py, line 7"
+
+
 def test_a_crash_message_without_location():
     found = explain("NotImplementedError: Write parse_number")
     assert found.error == "NotImplementedError"

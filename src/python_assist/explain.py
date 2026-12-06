@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass
-from pathlib import Path
+from pathlib import PureWindowsPath
 
 ADVICE: dict[str, str] = {
     "NameError": "A name is used before anything was assigned to it. Check the spelling, "
@@ -74,7 +74,9 @@ def explain(text: str) -> Explanation | None:
         for earlier in reversed(lines[:index]):
             found = _LOCATION.search(earlier)
             if found:
-                location = f"{Path(found['file']).name}, line {found['line']}"
+                # PureWindowsPath splits on both / and \, so this works for a traceback from
+                # any system, on any system.
+                location = f"{PureWindowsPath(found['file']).name}, line {found['line']}"
                 break
         return Explanation(
             error=name,

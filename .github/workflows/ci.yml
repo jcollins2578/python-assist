@@ -3,7 +3,20 @@ name: CI
 on:
   push:
     branches: [main]
+    # Top-level docs only. Lesson Markdown is content and stays tested.
+    paths-ignore:
+      - "docs/**"
+      - "README.md"
+      - "CHANGELOG.md"
+      - "SCOPE.md"
+      - "CLAUDE.md"
   pull_request:
+    paths-ignore:
+      - "docs/**"
+      - "README.md"
+      - "CHANGELOG.md"
+      - "SCOPE.md"
+      - "CLAUDE.md"
 
 jobs:
   test:
