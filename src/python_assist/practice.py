@@ -128,6 +128,20 @@ def run_checks(folder: Path, test_file: Path, timeout: float = 60) -> CheckRepor
     return CheckReport(results=tuple(results), problem=problem)
 
 
+def report_text(report: CheckReport, lines_per_failure: int = 12) -> str:
+    """The results in plain text, to send along with a question."""
+    if report.problem:
+        if report.problem.startswith("The checks"):
+            return report.problem
+        return "The checks could not run:\n" + report.problem
+    lines = [f"{report.passed_count} of {report.total} checks pass."]
+    for result in report.results:
+        lines.append(f"- {result.outcome}: {result.doc or result.name}")
+        if result.outcome != "passed":
+            lines += [f"    {line}" for line in result.message.splitlines()[:lines_per_failure]]
+    return "\n".join(lines)
+
+
 def check(exercise: Exercise, timeout: float = 60) -> CheckReport:
     """Run the checks on your copy of an exercise, making the copy first if needed."""
     prepare(exercise)

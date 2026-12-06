@@ -2,6 +2,27 @@
 
 All notable changes to Python Assist. Versions follow [semantic versioning](https://semver.org/).
 
+## 0.4.0 (2026-12-06)
+
+Ask and sync.
+
+- `pyassist ask "<question>"`: shows exactly what it will send and asks, then gets an answer
+  from your own Claude Code (`claude -p`) with every tool and MCP server off and no saved
+  session, and prints the estimated cost. `--file` and `--exercise` add your code; `--print`
+  prints the text to paste instead of sending it, as happens when `claude` is missing.
+- `pyassist check --ask` and `pyassist try <file> --ask`: when something fails, send the code
+  with the failures or the traceback and ask for a hint rather than the solution.
+- `pyassist sync`: compares the Claude Code entries with `claude --help` and, with `--docs`,
+  the official commands page, against a snapshot of the names listed when the entries were
+  checked (2.1.337, names only). It flags entries whose flag or command is gone, with a guess
+  when it looks renamed, and lists what is new or gone. `--save` records a new snapshot after
+  review, in a source checkout.
+- Menu option 8 asks Claude Code a question.
+- Found in live testing: with Claude Code's own system prompt and its tools off, the model
+  sometimes wrote a tool call out as text, and `--output-format json` then returned an empty
+  result. `ask` now makes the tutor rules the whole system prompt and reads the streamed
+  messages.
+
 ## 0.3.0 (2026-12-06)
 
 Build.

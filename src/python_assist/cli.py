@@ -1,10 +1,11 @@
-"""The ``pyassist`` command: look up, learn, explore, practice, build and check."""
+"""The ``pyassist`` command: look up, learn, explore, practice, build, check, ask and sync."""
 
 from __future__ import annotations
 
 import shutil
 import subprocess
 import sys
+from collections import Counter
 from datetime import datetime
 from pathlib import Path
 from typing import Annotated
@@ -21,6 +22,7 @@ from rich.table import Table
 from python_assist import (
     __version__,
     anki,
+    bridge,
     doctor,
     lessons,
     notebooks,
@@ -30,6 +32,7 @@ from python_assist import (
     projects,
     runner,
     search,
+    sync,
 )
 from python_assist.content import Command, Content, Exercise, Lesson, packaged
 from python_assist.explain import explain
@@ -386,6 +389,12 @@ def check_command(
             help="An exercise id; by default the one you are working on.", show_default=False
         ),
     ] = None,
+    ask_after: Annotated[
+        bool,
+        typer.Option(
+            "--ask", help="If a check fails, ask your Claude Code for a hint (you see it first)."
+        ),
+    ] = False,
 ) -> None:
     """Run the checks on your exercise and say what is still missing."""
     content = packaged()
@@ -412,7 +421,13 @@ def check_command(
             )
         return
     if not report.problem:
-        console.print(f"{report.passed_count} of {report.total} checks pass. Stuck? pyassist hint")
+        console.print(
+            f"{report.passed_count} of {report.total} checks pass. "
+            "Stuck? pyassist hint, or pyassist check --ask"
+        )
+    if ask_after:
+        console.print()
+        _ask_claude(CHECK_QUESTION, _exercise_sections(exercise, report))
     raise typer.Exit(1)
 
 
@@ -474,6 +489,18 @@ def _print_run(file: Path, result: runner.RunResult, timeout: float) -> None:
         _print_explanation(result.stderr)
 
 
+def _run_text(result: runner.RunResult, timeout: float) -> str:
+    """What happened in a failed run, in plain text, to send along with a question."""
+    if result.timed_out:
+        return f"It was still running after {timeout:.0f} seconds, so Python Assist stopped it."
+    parts = []
+    if result.stdout.strip():
+        parts.append("It printed:\n" + "\n".join(result.stdout.strip().splitlines()[-15:]))
+    error = "\n".join(result.stderr.strip().splitlines()[-40:])
+    parts.append(f"It stopped with exit code {result.returncode}:\n{error}")
+    return "\n\n".join(parts)
+
+
 @app.command("try")
 def try_command(
     file: Annotated[Path, typer.Argument(help="The Python file to run.")],
@@ -481,20 +508,156 @@ def try_command(
         bool, typer.Option("--watch", help="Run it again every time you save it.")
     ] = False,
     timeout: Annotated[float, typer.Option(help="Stop a run after this many seconds.")] = 120,
+    ask_after: Annotated[
+        bool,
+        typer.Option(
+            "--ask", help="If it fails, ask your Claude Code what went wrong (you see it first)."
+        ),
+    ] = False,
 ) -> None:
     """Run a Python file and explain any error; with --watch, again on every save."""
     if not file.is_file():
         console.print(f"{escape(str(file))} is not a file.")
         raise typer.Exit(2)
+    if watch_mode and ask_after:
+        console.print(f"--ask works on a single run: pyassist try {escape(str(file))} --ask")
+        raise typer.Exit(2)
     if not watch_mode:
         result = runner.run_once(file, timeout)
         _print_run(file, result, timeout)
-        raise typer.Exit(0 if result.returncode == 0 else 1)
+        if result.returncode == 0:
+            raise typer.Exit(0)
+        if ask_after:
+            console.print()
+            sections = [bridge.file_section(file), ("What happened", _run_text(result, timeout))]
+            _ask_claude(TRY_QUESTION, sections)
+        raise typer.Exit(1)
     console.print(f"[dim]Watching {escape(file.name)}: save it to run again, Ctrl+C to stop.[/dim]")
     try:
         runner.watch(file, lambda result: _print_run(file, result, timeout), timeout=timeout)
     except KeyboardInterrupt:
         console.print("\nStopped watching.")
+
+
+# Ask --------------------------------------------------------------------------------------
+
+DEFAULT_QUESTION = (
+    "What is wrong here, and what should I try next? A hint first, please, not the full solution."
+)
+CHECK_QUESTION = (
+    "My code does not pass every check yet. Which idea am I missing, and where in my code? "
+    "Give me a hint rather than the solution."
+)
+TRY_QUESTION = (
+    "My script does not work; what happened is above. What does it mean, in plain words, and "
+    "what should I look at to fix it? A hint first, please, not a rewritten script."
+)
+
+
+def _exercise_sections(exercise: Exercise, report: practice.CheckReport) -> list[tuple[str, str]]:
+    """The exercise, your code and the latest check results, as sections of a question."""
+    code = practice.exercise_folder(exercise) / exercise.module
+    sections = [("The exercise", f"{exercise.title} ({exercise.id})\n\n{exercise.task}")]
+    if code.is_file():
+        sections.append(bridge.file_section(code, f"My code ({exercise.module})"))
+    sections.append(("What the checks say", practice.report_text(report)))
+    return sections
+
+
+def _ask_claude(
+    question: str,
+    sections: list[tuple[str, str]],
+    *,
+    yes: bool = False,
+    print_only: bool = False,
+    model: str | None = None,
+) -> None:
+    """Show exactly what will be sent, ask first, then print Claude Code's answer."""
+    prompt = bridge.build_prompt(question, sections)
+    if print_only:
+        typer.echo(prompt)
+        return
+    console.rule("[dim]What will be sent to Claude Code[/dim]", align="left")
+    console.print(escape(prompt.rstrip()), highlight=False, soft_wrap=True)
+    console.rule(style="dim")
+    if bridge.claude_path() is None:
+        console.print(
+            "Claude Code's claude command was not found, so nothing was sent. Paste the text "
+            "above into the Claude desktop app, or print it alone with --print."
+        )
+        raise typer.Exit(1)
+    console.print(
+        "[dim]It goes to your own Claude Code (claude -p) with every tool off, so it can only "
+        "answer. Answers count toward your plan's usage.[/dim]"
+    )
+    if not yes and not Confirm.ask("Send it?", default=True):
+        console.print("Nothing was sent.")
+        return
+    with console.status("Waiting for Claude Code's answer..."):
+        answer = bridge.ask(prompt, model=model)
+    if not answer.ok:
+        console.print(f"[red]{escape(answer.error)}[/red]")
+        console.print(
+            "[dim]If you are signed out, run claude in a terminal to sign in again. You can also "
+            "paste the text above into the Claude desktop app.[/dim]"
+        )
+        raise typer.Exit(1)
+    console.print()
+    console.print(Markdown(answer.text))
+    console.print()
+    console.print(f"[dim]{escape(bridge.usage_line(answer))}[/dim]")
+
+
+@app.command("ask")
+def ask_command(
+    question: Annotated[
+        list[str] | None,
+        typer.Argument(help="Your question, in your own words.", show_default=False),
+    ] = None,
+    file: Annotated[
+        Path | None,
+        typer.Option("--file", help="Send this file with your question.", show_default=False),
+    ] = None,
+    with_exercise: Annotated[
+        bool,
+        typer.Option(
+            "--exercise",
+            help="Send your current exercise: the task, your code and what the checks say now.",
+        ),
+    ] = False,
+    yes: Annotated[bool, typer.Option("--yes", help="Send without asking first.")] = False,
+    print_only: Annotated[
+        bool,
+        typer.Option(
+            "--print", help="Print the text that would be sent, and send nothing (to paste it)."
+        ),
+    ] = False,
+    model: Annotated[
+        str | None,
+        typer.Option(
+            help="The model that answers, such as sonnet. Default: your Claude Code default.",
+            show_default=False,
+        ),
+    ] = None,
+) -> None:
+    """Ask your own Claude Code a question; its tools are off, so it can only answer."""
+    sections: list[tuple[str, str]] = []
+    if with_exercise:
+        exercise = _exercise_for(packaged(), None, move_on=False)
+        if exercise is None:
+            console.print("No exercise yet. Start one with: pyassist practice")
+            raise typer.Exit(1)
+        sections += _exercise_sections(exercise, practice.check(exercise))
+    if file is not None:
+        if not file.is_file():
+            console.print(f"{escape(str(file))} is not a file.")
+            raise typer.Exit(2)
+        sections.append(bridge.file_section(file))
+    text = " ".join(question or []).strip()
+    if not text and not sections:
+        console.print('Ask a question, such as: pyassist ask "what does a for loop do?"')
+        raise typer.Exit(2)
+    _ask_claude(text or DEFAULT_QUESTION, sections, yes=yes, print_only=print_only, model=model)
 
 
 # Cards and status -------------------------------------------------------------------------
@@ -771,6 +934,132 @@ def doctor_command(
     console.print("[bold green]Project checks pass.[/bold green]")
 
 
+# Sync -------------------------------------------------------------------------------------
+
+
+def _print_sync(title: str, report: sync.Report, since: str, show_all: bool) -> None:
+    console.print(f"\n[bold]{escape(title)}[/bold]")
+    if report.clean:
+        console.print(f"  No changes since {escape(since)}, and every entry's names are there.")
+    for entry_id, name, guess in report.review:
+        maybe = f"; renamed to {guess}?" if guess else ""
+        console.print(
+            f"  [red]review[/red]  {entry_id} uses {escape(name)}, which is not listed now"
+            f"{escape(maybe)}",
+            highlight=False,
+        )
+    if report.added:
+        console.print(
+            f"  [green]new[/green]     {escape(', '.join(report.added))}", highlight=False
+        )
+    if report.removed:
+        console.print(
+            f"  [yellow]gone[/yellow]    {escape(', '.join(report.removed))}", highlight=False
+        )
+    if report.uncovered and show_all:
+        console.print(
+            f"  [dim]no entry[/dim] {escape(', '.join(report.uncovered))}", highlight=False
+        )
+    elif report.uncovered:
+        console.print(
+            f"  [dim]{len(report.uncovered)} listed names have no entry of their own "
+            "(--all lists them).[/dim]"
+        )
+
+
+def _save_snapshot(current: sync.Names, snapshot: sync.Names, yes: bool) -> None:
+    if sync.source_checkout() is None:
+        console.print(
+            "--save records the snapshot in a source checkout of Python Assist, and this copy "
+            "was installed from a package, so nothing was saved."
+        )
+        raise typer.Exit(1)
+    if current == snapshot:
+        console.print("\nThe snapshot already matches; nothing to save.")
+        return
+    path = sync.snapshot_file()
+    console.print(f"\nThe snapshot is {escape(str(path))}")
+    if not yes and not Confirm.ask(
+        f"Record these names as the snapshot for claude {current.version}?", default=False
+    ):
+        console.print("Nothing was saved.")
+        return
+    sync.save_snapshot(current, path)
+    console.print(
+        "Saved. Update the entries marked review, set the checked version on the entries you "
+        "checked again, run the tests, then commit."
+    )
+
+
+@app.command("sync")
+def sync_command(
+    docs: Annotated[
+        bool,
+        typer.Option("--docs", help="Also read the official commands page (one web request)."),
+    ] = False,
+    show_all: Annotated[
+        bool, typer.Option("--all", help="Also list the names no entry covers.")
+    ] = False,
+    save: Annotated[
+        bool,
+        typer.Option(
+            "--save", help="After review, record what you have now as the snapshot (source only)."
+        ),
+    ] = False,
+    yes: Annotated[bool, typer.Option("--yes", help="Save without asking.")] = False,
+) -> None:
+    """Check the Claude Code entries against your installed claude, and the docs with --docs."""
+    content = packaged()
+    snapshot = sync.load_snapshot()
+    checked = Counter(c.checked for c in content.commands if c.tool == "claude-code")
+    versions = ", ".join(f"{version} ({count})" for version, count in sorted(checked.items()))
+    console.print(f"Entries checked against claude {versions}; snapshot {snapshot.version}")
+    trouble = False
+    installed = sync.read_installed()
+    if installed is None:
+        console.print(
+            "[red]Claude Code's claude command is not on PATH, so it was not checked.[/red]"
+        )
+        trouble = True
+    else:
+        console.print(f"Installed: claude {installed.version}")
+        report = sync.compare_cli(content.commands, installed, snapshot)
+        _print_sync("claude --help", report, snapshot.version, show_all)
+        trouble |= bool(report.review)
+    documented: frozenset[str] = frozenset()
+    if docs:
+        console.print(f"\n[dim]Reading {sync.COMMANDS_PAGE}[/dim]")
+        try:
+            documented = sync.documented_slash_commands(sync.fetch_commands_page())
+        except OSError as error:
+            console.print(f"[red]Could not read the page: {escape(str(error))}[/red]")
+            trouble = True
+        else:
+            if documented:
+                report = sync.compare_docs(content.commands, documented, snapshot)
+                _print_sync("Commands page", report, "the snapshot", show_all)
+                trouble |= bool(report.review)
+            else:
+                console.print(
+                    "[red]The page has no command table that sync can read; its layout may "
+                    "have changed.[/red]"
+                )
+                trouble = True
+    if save:
+        if installed is None or (docs and not documented):
+            console.print("Nothing was saved, because a source could not be read.")
+            raise typer.Exit(1)
+        current = sync.Names(
+            version=installed.version,
+            options=installed.options,
+            commands=installed.commands,
+            slash=documented or snapshot.slash,
+        )
+        _save_snapshot(current, snapshot, yes)
+    if trouble:
+        raise typer.Exit(1)
+
+
 # Menu -------------------------------------------------------------------------------------
 
 
@@ -792,6 +1081,7 @@ def menu() -> None:
         ("5", "Check your exercise", "pyassist check"),
         ("6", "Your progress", "pyassist status"),
         ("7", "Check a project", "pyassist doctor"),
+        ("8", "Ask Claude Code", 'pyassist ask "..."'),
         ("q", "Quit", ""),
     )
     try:
@@ -833,6 +1123,15 @@ def menu() -> None:
                     doctor_command(Path(folder))
                 except typer.Exit:
                     pass
+            elif choice == "8":
+                question = Prompt.ask(
+                    "Your question (Enter to go back)", default="", show_default=False
+                )
+                if question.strip():
+                    try:
+                        ask_command([question])
+                    except typer.Exit:
+                        pass
     except (EOFError, KeyboardInterrupt):
         console.print()
 

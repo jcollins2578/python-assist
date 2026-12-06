@@ -4,7 +4,7 @@ Learn Python and Claude Code, try each Python concept live, practise with exerci
 themselves, and turn what works into new open-source projects, all from one command:
 `pyassist`.
 
-> Status: v0.3. Windows and PowerShell first.
+> Status: v0.4. Windows and PowerShell first.
 
 ## What it does
 
@@ -22,10 +22,27 @@ themselves, and turn what works into new open-source projects, all from one comm
 | Build | `pyassist add logging` | Adds a tested pattern to your project: shows every file first, asks, and never overwrites |
 | Build | `pyassist patterns --new csv-io` | Starts your own pattern from a working skeleton |
 | Build | `pyassist doctor` | Checks a project for what an open-source Python project needs, and names the fix for each gap |
+| Ask | `pyassist ask "why does this import fail?"` | Shows exactly what it will send, then asks your own Claude Code with every tool off; `--file` and `--exercise` add your code |
+| Ask | `pyassist check --ask`, `pyassist try demo.py --ask` | When something fails, sends your code with the failures or the error and asks for a hint, not the solution |
+| Upkeep | `pyassist sync` | After a Claude Code update, lists what changed since the command entries were checked; `--docs` also reads the official commands page |
 
 Run `pyassist` with no arguments for a menu of the same choices. Your progress and your copies
 of the notebooks and exercises live in `%USERPROFILE%\.pyassist`; set `PYASSIST_HOME` to move
 them.
+
+## Asking Claude Code
+
+`pyassist ask` runs your installed Claude Code once, as `claude -p`, from Python Assist's own
+folder. Every tool and MCP server is off, so it can only answer: it cannot read your files or
+run commands, which is why `ask` sends the code itself and shows you all of it first. Nothing
+is saved as a session. A tutor's instructions replace Claude Code's usual system prompt: short
+answers, a hint before any solution, and PowerShell commands.
+
+Each answer ends with Claude Code's estimate of its cost at API prices; on a Claude plan it
+counts toward your usage limits instead. `ask --print` prints the text without sending it, to
+paste into the Claude desktop app, and the same text is printed for you if `claude` is
+missing. Nothing else in Python Assist goes online, apart from `sync --docs` (one request
+for the commands page) and the package installs you run.
 
 ## Install
 

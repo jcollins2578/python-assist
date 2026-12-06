@@ -5,8 +5,8 @@ Copied from the Claude Doc "Python Assist — scope"
 diagrams appear here as a list (architecture, section 5) and a table (plan, section 7).
 
 **Status:** on 6 December 2026 the build was approved with the recommended answer to every
-decision in section 8. v0.1 to v0.3 were finished that day (checklists in `docs/`). Next is
-v0.4, Ask and sync; D1, the capstone app, is still to be chosen.
+decision in section 8. v0.1 to v0.4 were finished that day (checklists in `docs/`). Next is
+v0.5, the full curriculum; D1, the capstone app, is still to be chosen.
 
 ## 1. Summary
 
@@ -226,14 +226,21 @@ Considered and not chosen:
 `pyassist ask` runs your installed Claude Code in non-interactive mode:
 
 ```text
-claude -p --tools "" --no-session-persistence --output-format json --append-system-prompt "<tutor rules>"
+claude -p --tools "" --strict-mcp-config --no-session-persistence --output-format stream-json --verbose --system-prompt "<tutor rules>"
 ```
 
 - All tools are off, so Claude can only answer: no file edits and no commands.
+- `--strict-mcp-config` with no MCP configuration starts no MCP servers, so none of their
+  tools load either. Without it, the first test started your QGIS MCP server.
 - It runs from Python Assist's own folder, so no project's hooks or MCP servers load.
 - Nothing is saved as a session, so your resume list stays clean.
 - It uses your normal sign-in. The `--bare` flag is avoided because it requires an API key.
-- The JSON reply carries an estimated cost, `total_cost_usd`, shown after each answer.
+- The tutor rules are the whole system prompt. Appended to Claude Code's own prompt, which
+  describes tools this call turns off, the model sometimes wrote a tool call out as text, and
+  the JSON result then came back empty (seen with 2.1.337). The rules also tell it that it
+  has no tools.
+- The answer is read from the streamed messages; the final event carries an estimated cost,
+  `total_cost_usd`, shown after each answer.
 - If `claude` is missing or signed out, Python Assist prints the prompt for you to paste into
   the desktop app.
 
@@ -244,6 +251,11 @@ Every command entry records the Claude Code version it was checked against. Afte
 [commands page](https://code.claude.com/docs/en/commands) in Markdown, then lists new, renamed
 and missing entries for review. The first sync matters most: the terminal copy was 2.1.152,
 while the docs described behaviour up to 2.1.302.
+
+As built in v0.4, `sync` compares both sources with a snapshot of the names they listed when
+the entries were checked (`content/claude-code-snapshot.toml`: names only, no text), so it
+reports only what changed since. `--docs` is the OK for the web request; `--save` records a
+new snapshot after review, in a source checkout only.
 
 ### Safety and testing
 

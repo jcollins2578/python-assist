@@ -2,8 +2,9 @@
 
 Python Assist is a Typer command-line app (`pyassist`) that teaches Python and Claude Code,
 opens marimo notebooks for live exploration, runs self-checking exercises, creates projects and
-adds tested patterns to them, and checks projects for open-source readiness. The plan is in
-`SCOPE.md`; each release has a checklist in `docs/` (`v0.1-checklist.md` to `v0.3-checklist.md`).
+adds tested patterns to them, checks projects for open-source readiness, asks the user's own
+Claude Code with its tools off, and keeps the Claude Code entries in sync. The plan is in
+`SCOPE.md`; each release has a checklist in `docs/` (`v0.1-checklist.md` to `v0.4-checklist.md`).
 
 ## Commands
 
@@ -28,10 +29,13 @@ $env:UV_CACHE_DIR = 'D:\Local\uv-cache'
   validate content), `search.py` (ranking for `how`), `lessons.py`, `progress.py` (SQLite),
   `notebooks.py` (marimo), `practice.py` (exercises), `check_plugin.py` (the pytest plugin
   behind `check`), `explain.py` (error advice), `runner.py` (`try --watch`), `anki.py`
-  (card export), `patterns.py` (`add`), `projects.py` (`new`), `doctor.py`, `paths.py`.
+  (card export), `patterns.py` (`add`), `projects.py` (`new`), `doctor.py`, `paths.py`,
+  `bridge.py` (`ask`: `claude -p` with no tools or MCP servers, the tutor rules as the whole
+  system prompt, the answer read from the streamed messages) and `sync.py` (`sync`).
 - `src/python_assist/content/`: `curriculum.toml` (the single source of truth for tracks,
   lessons and notebooks), `commands/*.toml`, `lessons/*.md`, `notebooks/*.py`,
-  `exercises/<id>/`, `cards/*.yml`, `patterns/<id>/` (plus `_skeleton`), `templates/project/`.
+  `exercises/<id>/`, `cards/*.yml`, `patterns/<id>/` (plus `_skeleton`), `templates/project/`,
+  `claude-code-snapshot.toml` (the names `sync` compares against).
 - `tests/`: engine tests and content tests.
 
 ## Content rules
@@ -41,7 +45,10 @@ $env:UV_CACHE_DIR = 'D:\Local\uv-cache'
 - Every command entry has `id`, `tool`, `kind`, `syntax`, `summary`, `example`, `where`,
   `tags`, `source` and `checked` (the version of the tool it was checked against).
 - Check Claude Code entries against `claude --help` and the official commands page for the
-  version recorded in `checked`.
+  version recorded in `checked`. After a Claude Code update, `uv run pyassist sync --docs`
+  lists what changed; once the entries are updated, `uv run pyassist sync --docs --save`
+  records the new names in `claude-code-snapshot.toml`. A content test requires every name
+  an entry uses to be in the snapshot.
 - Examples must work in Windows PowerShell 5.1.
 - Notebooks are marimo files. Each global name is defined in exactly one cell, and every
   notebook must run as a plain script (`python notebook.py`); a content test enforces this.
@@ -65,3 +72,6 @@ $env:UV_CACHE_DIR = 'D:\Local\uv-cache'
   the commit message.
 - Never write into AppData. User data lives in `PYASSIST_HOME` (default `%USERPROFILE%\.pyassist`).
 - A command that would change a user's files shows the change and asks first.
+- Only `ask` (through the user's own `claude`) and `sync --docs` go online, and `ask` shows
+  everything it sends first. Tests never run `claude` or go online: they replace
+  `bridge._run`, `bridge.claude_path`, `sync.read_installed` or `sync.fetch_commands_page`.
