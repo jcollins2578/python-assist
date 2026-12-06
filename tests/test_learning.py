@@ -44,3 +44,9 @@ def test_marimo_options_come_before_the_file_name():
     command = notebooks.marimo_command(CONTENT.notebooks[0].path, headless=True, port=2799)
     assert command[-1].endswith(".py")
     assert {"--headless", "--port", "2799", "--no-sandbox"} <= set(command[:-1])
+
+
+def test_course_notebooks_run_when_they_open():
+    command = notebooks.marimo_command(CONTENT.notebooks[0].path)
+    position = command.index("--config")
+    assert command[position + 1] == "runtime.auto_instantiate=true"

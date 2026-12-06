@@ -38,9 +38,20 @@ def workspace_copy(notebook: Notebook, fresh: bool = False) -> Path:
 def marimo_command(path: Path, headless: bool = False, port: int | None = None) -> list[str]:
     """The command that opens a notebook in marimo's editor.
 
-    Options go before the file name: marimo passes anything after it to the notebook.
+    The course notebooks run as soon as they open (marimo's own default since 0.26 is to
+    wait for you to press Run). Options go before the file name: marimo passes anything
+    after it to the notebook.
     """
-    command = [sys.executable, "-m", "marimo", "edit", "--no-sandbox", "--skip-update-check"]
+    command = [
+        sys.executable,
+        "-m",
+        "marimo",
+        "edit",
+        "--config",
+        "runtime.auto_instantiate=true",
+        "--no-sandbox",
+        "--skip-update-check",
+    ]
     if headless:
         command.append("--headless")
     if port:
