@@ -1,0 +1,21 @@
+id = "py-03"
+title = "Lists of parcel sizes"
+lesson = "py-03"
+notebook = "loops"
+module = "parcels.py"
+task = """
+Each function in `parcels.py` takes a list of parcel sizes in acres, such as
+`[0.4, 1.2, 2.5, 3.75]`. Write them with `for` loops:
+
+- `total_acres(sizes)` adds them up; an empty list gives `0`.
+- `largest(sizes)` returns the biggest size, or `None` for an empty list.
+- `count_at_least(sizes, threshold)` counts the sizes that are at least `threshold`.
+- `first_over(sizes, limit)` returns the first size bigger than `limit`, or `None`.
+
+None of them may change the list they are given.
+"""
+hints = [
+    "Start a running total at 0, then add each size inside the loop: `for size in sizes: total += size`.",
+    "An empty list has no largest value, so check `if not sizes: return None` first. Then keep the biggest size seen so far as you loop.",
+    "For `count_at_least`, add 1 to a counter when `size >= threshold`. For `first_over`, `return size` inside the loop as soon as one is bigger than `limit`, and `return None` after the loop.",
+]

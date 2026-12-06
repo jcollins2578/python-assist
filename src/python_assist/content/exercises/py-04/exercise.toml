@@ -1,0 +1,21 @@
+id = "py-04"
+title = "Count, index and compare"
+lesson = "py-04"
+notebook = "dicts"
+module = "zoning.py"
+task = """
+A record here is a dictionary such as `{"id": "P-0012", "acres": 3.75, "zoning": "R-2"}`.
+Write four functions in `zoning.py`:
+
+- `count_by_zone(records)` returns how many records each zoning code has:
+  `{"R-2": 2, "C-1": 1, ...}`.
+- `index_by_id(records)` returns a dictionary from each id to its whole record.
+- `missing_ids(ids_a, ids_b)` returns the set of ids in the first list but not the second.
+- `bounds(points)` takes `(x, y)` tuples and returns one tuple:
+  `(min_x, min_y, max_x, max_y)`.
+"""
+hints = [
+    "To count, start with `counts = {}` and, for each record, do `counts[zone] = counts.get(zone, 0) + 1`.",
+    "For `missing_ids`, turn both lists into sets: `set(ids_a) - set(ids_b)`. For `index_by_id`, assign `index[record[\"id\"]] = record` in a loop.",
+    "For `bounds`, unpack each point as you loop: `for x, y in points:`. Start the four values from the first point, then widen them with `min()` and `max()`, and `return min_x, min_y, max_x, max_y`.",
+]

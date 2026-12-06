@@ -1,0 +1,19 @@
+id = "py-02"
+title = "Tidy parcel labels"
+lesson = "py-02"
+notebook = "strings"
+module = "labels.py"
+task = """
+Write three functions in `labels.py` that turn messy values into clean text:
+
+- `clean_name(text)` strips the outer spaces, squeezes runs of inner spaces down to one, and
+  uses title case: `"  main   street "` becomes `"Main Street"`.
+- `parcel_label(number)` pads a parcel number to four digits: `12` becomes `"Parcel 0012"`.
+- `money(value)` formats dollars with a `$`, thousands commas and cents: `245000.5` becomes
+  `"$245,000.50"`.
+"""
+hints = [
+    "`text.split()` with no argument splits on any run of spaces and drops the empty pieces. `\" \".join(words)` puts the words back together with single spaces.",
+    "`.title()` capitalizes the first letter of each word, so you can chain it: `\" \".join(text.split()).title()`.",
+    "In an f-string, `{number:04d}` pads a whole number with zeros to four digits, and `{value:,.2f}` adds commas and two decimals. The `$` goes before the braces.",
+]

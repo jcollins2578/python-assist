@@ -1,0 +1,92 @@
+# Review cards for Track 1 (Python foundations), lessons py-01 to py-06.
+# Habits and traps worth remembering, not things you can look up in a second.
+
+track: python
+deck: "Python Assist::Track 1 Python foundations"
+
+cards:
+  - q: 'What type is "12", and what is "12" * 2?'
+    a: |
+      str, and "1212": text repeats rather than multiplies.
+
+  - q: 'Why is int("3.9") an error when int(float("3.9")) works?'
+    a: |
+      int() reads only whole-number text. float() reads "3.9" first,
+      then int() cuts off the decimals, giving 3.
+
+  - q: 'What does bool("no") return, and why?'
+    a: 'True. Only empty values are false: "", 0, [] and None.'
+
+  - q: "int(3.9) versus round(3.9)?"
+    a: "int cuts off and gives 3; round rounds and gives 4."
+
+  - q: "How do you test whether a value is None?"
+    a: "value is None, not value == None."
+
+  - q: "Strings never change. So what does text.upper() do?"
+    a: |
+      It returns a new string. Keep it with text = text.upper().
+
+  - q: "How do you squeeze runs of spaces in text down to single spaces?"
+    a: '" ".join(text.split())'
+
+  - q: "Which f-string formats give 0012 from 12, and 245,000.50 from 245000.5?"
+    a: '{n:04d} and {value:,.2f}'
+
+  - q: "Which positions does streets[1:3] take?"
+    a: 1 and 2. The start is included and the stop is not.
+
+  - q: "What is the classic surprise with list.sort()?"
+    a: |
+      It sorts in place and returns None, so result = items.sort() leaves result as None.
+      sorted(items) returns a new list.
+
+  - q: "Is slicing past the end of a list an error?"
+    a: |
+      No: the slice just stops at the end.
+      Indexing past the end, such as items[99], raises IndexError.
+
+  - q: "Why use enumerate() in a for loop?"
+    a: "It hands you a counter with each item: for number, item in enumerate(items, start=1)."
+
+  - q: "What must change inside every while loop?"
+    a: Something the condition depends on, or the loop never stops.
+
+  - q: "How do you get a value from a dictionary when the key may be missing?"
+    a: 'mapping.get(key, default). mapping[key] raises KeyError instead.'
+
+  - q: "What is the one-line counting pattern with a dictionary?"
+    a: 'counts[key] = counts.get(key, 0) + 1   (or collections.Counter)'
+
+  - q: "Which ids are in list a but not in list b?"
+    a: set(a) - set(b)
+
+  - q: "How do you remove duplicates from a list but keep the order?"
+    a: |
+      list(dict.fromkeys(items))
+      set(items) removes them but loses the order.
+
+  - q: "How does a function return two values, and how do you receive them?"
+    a: |
+      return total, count
+      total, count = summarize(rows)
+
+  - q: 'Read [expression for item in items if condition] aloud.'
+    a: The expression, for each item, keeping only the items where the condition holds.
+
+  - q: "When should a comprehension become a plain loop?"
+    a: |
+      When it needs several conditions or nested loops,
+      or when it does something (prints, writes files) rather than builds something.
+
+  - q: "How do you index a list of records by id in one line?"
+    a: '{row["id"]: row for row in rows}'
+
+  - q: "What does a * in a function's parameter list mean?"
+    a: "Every parameter after it must be passed by name, such as minimum=10_000."
+
+  - q: "A function gets a value it cannot work with. What should it do?"
+    a: 'raise ValueError("a message that says what was wrong")'
+
+  - q: "How do you read a traceback?"
+    a: From the bottom. The last line names the error; the File lines above say where.

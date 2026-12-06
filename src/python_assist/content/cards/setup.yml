@@ -1,0 +1,78 @@
+# Review cards for Track 0 (Setup).
+# Habits and traps worth remembering, not things you can look up in a second.
+
+track: setup
+deck: "Python Assist::Track 0 Setup"
+
+cards:
+  - q: "Why not just type python to run a project's code?"
+    a: |
+      Other apps can put their own python on PATH (Get-Command python shows which one).
+      Use uv run python: it runs the project's own environment.
+
+  - q: "Activate.ps1 fails with 'running scripts is disabled'. What now?"
+    a: |
+      Nothing needs changing: use uv run <command>, which needs no activation.
+      The script policy is a security setting; change it only on purpose.
+
+  - q: "What does Remove-Item do that deleting in File Explorer does not?"
+    a: |
+      It skips the Recycle Bin, so the file is gone.
+      Add -WhatIf first to see what would be deleted.
+
+  - q: "Which two things does uv add to a project the first time it runs, and which do you commit?"
+    a: |
+      .venv (the environment) and uv.lock (the exact versions).
+      Commit uv.lock; never commit .venv.
+
+  - q: "uv add versus uv add --dev?"
+    a: |
+      uv add: a package your code needs to run.
+      uv add --dev: a tool you need only while developing, such as pytest or ruff.
+
+  - q: "You just cloned a project. Which one command gets its environment ready?"
+    a: uv sync
+
+  - q: "What is the everyday git loop?"
+    a: |
+      git status, git diff, git add -A, then git commit -m "what changed"
+
+  - q: "Why commit before letting Claude Code make a big change?"
+    a: |
+      A commit is a fixed point you can always get back to.
+      /rewind helps inside a session; git is the complete history.
+
+  - q: "git restore <file>: what happens to your uncommitted edits?"
+    a: They are gone, with no undo.
+
+  - q: "What belongs in a Python project's .gitignore?"
+    a: |
+      .venv, __pycache__/, build output, and anything secret, such as keys or .env files.
+
+  - q: "How do you pick up the most recent Claude Code conversation in this folder?"
+    a: |
+      claude -c
+      (claude -r to choose from a list; /resume inside a session.)
+
+  - q: "Claude is heading the wrong way in the middle of a turn. What do you press?"
+    a: Esc. The work so far is kept, and you can redirect it.
+
+  - q: "Which key cycles the permission modes, and what does plan mode do?"
+    a: |
+      Shift+Tab.
+      Plan mode lets Claude look around and propose a plan without changing anything.
+
+  - q: "What is CLAUDE.md for, and how do you start one?"
+    a: |
+      A guide Claude reads at the start of every session in the folder: commands, layout, rules.
+      /init writes a first version.
+
+  - q: "The context window is filling up. What are two ways to make room?"
+    a: |
+      /compact summarizes the conversation and carries on.
+      /clear starts fresh; the old conversation stays in /resume.
+
+  - q: "Which output style makes Claude leave parts of the code for you to write?"
+    a: |
+      Learning. In the terminal: /output-style learning. In the desktop app: Settings > Code.
+      It marks your part with TODO(human).

@@ -1,4 +1,5 @@
-"""Load and check the packaged content: commands, curriculum, lessons and notebooks."""
+"""Load and check the packaged content: commands, curriculum, lessons, notebooks,
+exercises and review cards."""
 
 from __future__ import annotations
 
@@ -7,6 +8,8 @@ from dataclasses import dataclass
 from functools import cache
 from pathlib import Path
 from typing import Any
+
+import yaml
 
 from python_assist.paths import content_dir
 
@@ -27,6 +30,8 @@ REQUIRED = (
     "source",
     "checked",
 )
+EXERCISE_FIELDS = ("id", "title", "lesson", "module", "task", "hints")
+EXERCISE_FILES = ("starter.py", "reference.py", "test_exercise.py")
 
 
 class ContentError(ValueError):
@@ -62,6 +67,8 @@ class Lesson:
     minutes: int
     commands: tuple[str, ...]
     body: str
+    notebooks: tuple[str, ...] = ()
+    exercise: str = ""
 
 
 @dataclass(frozen=True)
@@ -73,6 +80,54 @@ class Notebook:
     group: str
     summary: str
     path: Path
+
+
+@dataclass(frozen=True)
+class Exercise:
+    """A small program you write, checked by tests."""
+
+    id: str
+    title: str
+    lesson: str
+    notebook: str
+    module: str
+    task: str
+    hints: tuple[str, ...]
+    folder: Path
+
+    @property
+    def starter(self) -> Path:
+        return self.folder / "starter.py"
+
+    @property
+    def reference(self) -> Path:
+        return self.folder / "reference.py"
+
+    @property
+    def tests(self) -> Path:
+        return self.folder / "test_exercise.py"
+
+    @property
+    def test_name(self) -> str:
+        """What the checks are called in your copy: ``test_units.py`` for ``units.py``."""
+        return f"test_{Path(self.module).stem}.py"
+
+
+@dataclass(frozen=True)
+class Card:
+    """One review card."""
+
+    question: str
+    answer: str
+
+
+@dataclass(frozen=True)
+class Deck:
+    """The review cards for one track."""
+
+    track: str
+    name: str
+    cards: tuple[Card, ...]
 
 
 @dataclass(frozen=True)
@@ -93,6 +148,8 @@ class Content:
     tracks: tuple[Track, ...]
     lessons: dict[str, Lesson]
     notebooks: tuple[Notebook, ...]
+    exercises: dict[str, Exercise]
+    decks: tuple[Deck, ...]
 
     def command(self, command_id: str) -> Command | None:
         return next((c for c in self.commands if c.id == command_id), None)
@@ -171,7 +228,65 @@ def parse_lesson(path: Path) -> Lesson:
         minutes=int(meta["minutes"]),
         commands=tuple(meta.get("commands", ())),
         body=body.strip() + "\n",
+        notebooks=tuple(meta.get("notebooks", ())),
+        exercise=meta.get("exercise", ""),
     )
+
+
+def load_exercises(folder: Path) -> dict[str, Exercise]:
+    """Read every ``exercises/<id>/exercise.toml`` and check its files are there."""
+    exercises: dict[str, Exercise] = {}
+    if not folder.exists():
+        return exercises
+    for spec in sorted(folder.glob("*/exercise.toml")):
+        origin = f"exercises/{spec.parent.name}"
+        raw = _read_toml(spec)
+        missing = [key for key in EXERCISE_FIELDS if not raw.get(key)]
+        if missing:
+            raise ContentError(f"{origin}: exercise.toml is missing {', '.join(missing)}")
+        if raw["id"] != spec.parent.name:
+            raise ContentError(f"{origin}: id {raw['id']!r} must match the folder name")
+        if len(raw["hints"]) < 2:
+            raise ContentError(f"{origin}: give at least two hints")
+        for name in EXERCISE_FILES:
+            if not (spec.parent / name).exists():
+                raise ContentError(f"{origin}: {name} is missing")
+        exercises[raw["id"]] = Exercise(
+            id=raw["id"],
+            title=raw["title"],
+            lesson=raw["lesson"],
+            notebook=raw.get("notebook", ""),
+            module=raw["module"],
+            task=raw["task"].strip(),
+            hints=tuple(raw["hints"]),
+            folder=spec.parent,
+        )
+    return exercises
+
+
+def load_decks(folder: Path) -> tuple[Deck, ...]:
+    """Read every ``cards/*.yml`` file of review cards."""
+    decks: list[Deck] = []
+    if not folder.exists():
+        return ()
+    for path in sorted(folder.glob("*.yml")):
+        origin = f"cards/{path.name}"
+        raw = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+        if not raw.get("track") or not raw.get("deck"):
+            raise ContentError(f"{origin}: needs a track and a deck name")
+        cards: list[Card] = []
+        seen: set[str] = set()
+        for number, item in enumerate(raw.get("cards", []), start=1):
+            question = str(item.get("q", "")).strip()
+            answer = str(item.get("a", "")).strip()
+            if not question or not answer:
+                raise ContentError(f"{origin}: card {number} needs both q and a")
+            if question in seen:
+                raise ContentError(f"{origin}: card {number} repeats an earlier question")
+            seen.add(question)
+            cards.append(Card(question=question, answer=answer))
+        decks.append(Deck(track=raw["track"], name=raw["deck"], cards=tuple(cards)))
+    return tuple(decks)
 
 
 def load(root: Path | None = None) -> Content:
@@ -224,16 +339,45 @@ def load(root: Path | None = None) -> Content:
                 f"curriculum.toml lists notebook {notebook.path.name}, which is missing"
             )
 
+    exercises = load_exercises(root / "exercises")
+    decks = load_decks(root / "cards")
+
     known = {c.id for c in commands}
+    notebook_ids = {n.id for n in notebooks}
     for lesson in lessons.values():
         for command_id in lesson.commands:
             if command_id not in known:
                 raise ContentError(f"lesson {lesson.id} lists unknown command {command_id!r}")
+        for notebook_id in lesson.notebooks:
+            if notebook_id not in notebook_ids:
+                raise ContentError(f"lesson {lesson.id} lists unknown notebook {notebook_id!r}")
+        if lesson.exercise and lesson.exercise not in exercises:
+            raise ContentError(f"lesson {lesson.id} lists unknown exercise {lesson.exercise!r}")
     for command in commands:
         if command.lesson and command.lesson not in lessons:
             raise ContentError(f"command {command.id} points at unknown lesson {command.lesson!r}")
+    for exercise in exercises.values():
+        if exercise.lesson not in lessons:
+            raise ContentError(
+                f"exercise {exercise.id} points at unknown lesson {exercise.lesson!r}"
+            )
+        if lessons[exercise.lesson].exercise != exercise.id:
+            raise ContentError(f"lesson {exercise.lesson} does not list exercise {exercise.id}")
+        if exercise.notebook and exercise.notebook not in notebook_ids:
+            raise ContentError(f"exercise {exercise.id} points at unknown notebook")
+    track_ids = {t.id for t in tracks}
+    for deck in decks:
+        if deck.track not in track_ids:
+            raise ContentError(f"the deck {deck.name!r} names an unknown track {deck.track!r}")
 
-    return Content(commands=tuple(commands), tracks=tracks, lessons=lessons, notebooks=notebooks)
+    return Content(
+        commands=tuple(commands),
+        tracks=tracks,
+        lessons=lessons,
+        notebooks=notebooks,
+        exercises=exercises,
+        decks=decks,
+    )
 
 
 @cache

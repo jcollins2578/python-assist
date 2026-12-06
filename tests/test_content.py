@@ -53,6 +53,26 @@ def test_ten_concept_notebooks():
     assert len(CONTENT.notebooks) == 10
 
 
+def test_track_one_has_its_first_six_lessons_with_exercises():
+    python = next(track for track in CONTENT.tracks if track.number == 1)
+    assert len(python.lessons) == 6
+    for lesson_id in python.lessons:
+        lesson = CONTENT.lessons[lesson_id]
+        assert lesson.exercise, lesson_id
+        assert lesson.notebooks, lesson_id
+
+
+def test_every_exercise_has_at_least_two_hints():
+    for exercise in CONTENT.exercises.values():
+        assert len(exercise.hints) >= 2, exercise.id
+
+
+def test_review_cards_cover_tracks_zero_and_one():
+    tracks = {deck.track for deck in CONTENT.decks}
+    assert {"setup", "python"} <= tracks
+    assert sum(len(deck.cards) for deck in CONTENT.decks) >= 40
+
+
 @pytest.mark.parametrize("notebook", CONTENT.notebooks, ids=lambda notebook: notebook.id)
 def test_notebook_runs_as_a_script(notebook, tmp_path):
     result = run([sys.executable, str(notebook.path)], cwd=tmp_path)

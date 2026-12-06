@@ -1,0 +1,20 @@
+id = "py-05"
+title = "One-line transformations"
+lesson = "py-05"
+notebook = "comprehensions"
+module = "transform.py"
+task = """
+Write each function in `transform.py` as a single comprehension. Records look like
+`{"id": "P-0012", "acres": 3.75, "zoning": "R-2"}`.
+
+- `squares_of_evens(numbers)` returns the squares of the even numbers, in order.
+- `large_parcel_ids(records, threshold)` returns the ids of records with at least `threshold`
+  acres, in their original order.
+- `acres_by_id(records)` returns a dictionary from id to acres.
+- `zone_set(records)` returns the set of zoning codes used.
+"""
+hints = [
+    "A list comprehension reads `[expression for item in items if condition]`; the test goes after `if`. Even means `n % 2 == 0`.",
+    "Curly braces build the other two: `{key: value for item in items}` makes a dictionary and `{value for item in items}` makes a set.",
+    "For `large_parcel_ids`: `[record[\"id\"] for record in records if record[\"acres\"] >= threshold]`.",
+]

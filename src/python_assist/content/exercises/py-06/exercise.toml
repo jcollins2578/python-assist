@@ -1,0 +1,21 @@
+id = "py-06"
+title = "Your own functions"
+lesson = "py-06"
+notebook = "functions"
+module = "pricing.py"
+task = """
+Write three functions in `pricing.py`:
+
+- `price_per_square_foot(price, square_feet)` returns the price divided by the area, rounded
+  to cents. When `square_feet` is zero or less, it raises a `ValueError` with a clear message.
+- `assessed_value(acres, value_per_acre, minimum=0.0)` returns acres times value per acre,
+  but never less than `minimum`. Change the signature so `minimum` **must** be passed by name:
+  `assessed_value(2, 50_000, minimum=10_000)`.
+- `describe(parcel_id, acres, zoning)` returns text such as `"P-0012: 3.75 acres, R-2"`.
+  Give `zoning` the default `"unzoned"`.
+"""
+hints = [
+    "`round(value, 2)` rounds to cents. Check `square_feet` before dividing, and `raise ValueError(\"square_feet must be more than zero\")` when it is zero or less.",
+    "A `*` in the parameter list makes everything after it keyword-only: `def assessed_value(acres, value_per_acre, *, minimum=0.0)`. `max(a, b)` gives the larger of two values.",
+    "A default goes in the signature: `def describe(parcel_id, acres, zoning=\"unzoned\")`. In the f-string, `{acres:.2f}` shows two decimals.",
+]

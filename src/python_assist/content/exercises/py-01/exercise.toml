@@ -1,0 +1,19 @@
+id = "py-01"
+title = "Acres and square feet"
+lesson = "py-01"
+notebook = "variables"
+module = "units.py"
+task = """
+Write three small functions in `units.py`:
+
+- `acres_to_square_feet(acres)` converts acres to square feet.
+- `square_feet_to_acres(square_feet)` converts square feet back to acres.
+- `parse_number(text)` reads text such as `"43,560"` or `" 3.75 "` and returns a `float`.
+
+There are 43,560 square feet in an acre; the file already names that number for you.
+"""
+hints = [
+    "Converting acres to square feet means multiplying by `SQUARE_FEET_PER_ACRE`; going back means dividing by it.",
+    "In `parse_number`, clean the text before converting it: `.strip()` removes the outer spaces and `.replace(\",\", \"\")` removes the thousands separators.",
+    "`float()` turns clean text into a number, so `float(\"43560\")` is `43560.0`. Put the cleaning and the conversion together on the `return` line.",
+]

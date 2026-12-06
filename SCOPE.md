@@ -4,8 +4,9 @@ Copied from the Claude Doc "Python Assist — scope"
 (<https://claude.ai/artifact/Y4qNXZns4MjDvNxUuRQcvh>) on 6 December 2026. The doc's two
 diagrams appear here as a list (architecture, section 5) and a table (plan, section 7).
 
-**Status:** on 6 December 2026 the build of v0.1 was approved with the recommended answer to
-every decision in section 8. Progress: `docs/v0.1-checklist.md`.
+**Status:** on 6 December 2026 the build was approved with the recommended answer to every
+decision in section 8. v0.1 and v0.2 were finished that day (`docs/v0.1-checklist.md`,
+`docs/v0.2-checklist.md`). Next is v0.3, Build.
 
 ## 1. Summary
 

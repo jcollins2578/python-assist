@@ -1,6 +1,6 @@
 [project]
 name = "python-assist"
-version = "0.1.0"
+version = "0.2.0"
 description = "Learn Python and Claude Code, explore concepts live, and start open-source projects from one command."
 readme = "README.md"
 license = "MIT AND CC-BY-4.0"
@@ -16,9 +16,13 @@ classifiers = [
     "Topic :: Education",
 ]
 dependencies = [
+    "genanki>=0.13",
     "marimo>=0.26",
+    "pytest>=9.2",
+    "pyyaml>=6.0",
     "rich>=15",
     "typer>=0.29",
+    "watchfiles>=1.3",
 ]
 
 [project.scripts]
@@ -29,8 +33,8 @@ requires = ["uv_build>=0.11.29,<0.12.0"]
 build-backend = "uv_build"
 
 [dependency-groups]
+# pytest is a runtime dependency: pyassist check runs it on your exercises.
 dev = [
-    "pytest>=9.2",
     "ruff>=0.17.6",
 ]
 
@@ -49,3 +53,7 @@ select = ["E", "F", "I", "B", "UP", "W"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-q"
+filterwarnings = [
+    # genanki's cached-property dependency uses an asyncio helper deprecated in Python 3.14.
+    "ignore::DeprecationWarning:cached_property",
+]
