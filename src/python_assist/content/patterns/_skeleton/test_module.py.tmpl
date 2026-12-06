@@ -1,0 +1,8 @@
+"""Checks for the PATTERN_ID pattern."""
+
+from ${package}.PATTERN_MODULE import example
+
+
+def test_example_strips_spaces():
+    """example() removes the spaces around text."""
+    assert example("  hello  ") == "hello"

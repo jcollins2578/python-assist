@@ -1,0 +1,31 @@
+# ${name}
+
+${description}
+
+## Install
+
+You need [uv](https://docs.astral.sh/uv/).
+
+```powershell
+git clone <repository URL>
+cd ${name}
+uv sync
+```
+
+## Use
+
+```powershell
+uv run ${name}
+```
+
+## Development
+
+```powershell
+uv run pytest
+uv run ruff check .
+uv run ruff format .
+```
+
+## License
+
+MIT. See `LICENSE`.

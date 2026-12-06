@@ -1,0 +1,19 @@
+# Your own pattern. Fill in the title, summary and notes, then write the two templates.
+# In a template or a target path, ${package} becomes the project's package name and
+# ${name} the project's name.
+id = "PATTERN_ID"
+title = "Say what it adds, in a few words"
+summary = "One line: what this pattern adds to a project."
+dependencies = []
+dev_dependencies = ["pytest"]
+notes = """
+How to use what this pattern adds, with a short example.
+"""
+
+[[file]]
+source = "module.py.tmpl"
+target = "src/${package}/PATTERN_MODULE.py"
+
+[[file]]
+source = "test_module.py.tmpl"
+target = "tests/test_PATTERN_MODULE.py"

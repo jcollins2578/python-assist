@@ -1,0 +1,27 @@
+"""The command line for ${name}, built with argparse from the standard library."""
+
+from __future__ import annotations
+
+import argparse
+from collections.abc import Sequence
+
+
+def build_parser() -> argparse.ArgumentParser:
+    """Describe the commands and options the program accepts."""
+    parser = argparse.ArgumentParser(prog="${name}", description="What ${name} does, in a line.")
+    commands = parser.add_subparsers(dest="command", required=True)
+    hello = commands.add_parser("hello", help="Say hello.")
+    hello.add_argument("--name", default="world", help="Who to greet.")
+    return parser
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    """Run the command line and return the exit code: 0 means success."""
+    args = build_parser().parse_args(argv)
+    if args.command == "hello":
+        print(f"Hello, {args.name}!")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

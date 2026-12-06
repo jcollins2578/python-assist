@@ -1,0 +1,35 @@
+"""Checks for loading settings."""
+
+import pytest
+
+from ${package}.settings import Settings, load_settings
+
+
+def test_a_missing_file_gives_the_defaults(tmp_path):
+    """With no settings file, every setting keeps its default."""
+    assert load_settings(tmp_path / "settings.toml") == Settings()
+
+
+def test_the_file_changes_only_what_it_names(tmp_path):
+    """A file that sets page_size changes that and keeps the other defaults."""
+    path = tmp_path / "settings.toml"
+    path.write_text("page_size = 100\n", encoding="utf-8")
+    settings = load_settings(path)
+    assert settings.page_size == 100
+    assert settings.log_level == "INFO"
+
+
+def test_a_misspelled_setting_is_refused(tmp_path):
+    """An unknown key, such as a typo, raises ValueError instead of being ignored."""
+    path = tmp_path / "settings.toml"
+    path.write_text("page_sise = 100\n", encoding="utf-8")
+    with pytest.raises(ValueError):
+        load_settings(path)
+
+
+def test_a_value_of_the_wrong_type_is_refused(tmp_path):
+    """page_size = "lots" raises TypeError: it should be a whole number."""
+    path = tmp_path / "settings.toml"
+    path.write_text('page_size = "lots"\n', encoding="utf-8")
+    with pytest.raises(TypeError):
+        load_settings(path)

@@ -1,9 +1,9 @@
 # CLAUDE.md: Python Assist
 
 Python Assist is a Typer command-line app (`pyassist`) that teaches Python and Claude Code,
-opens marimo notebooks for live exploration, runs self-checking exercises, and checks projects
-for open-source readiness. The plan is in `SCOPE.md`; each release has a checklist in `docs/`
-(`v0.1-checklist.md`, `v0.2-checklist.md`).
+opens marimo notebooks for live exploration, runs self-checking exercises, creates projects and
+adds tested patterns to them, and checks projects for open-source readiness. The plan is in
+`SCOPE.md`; each release has a checklist in `docs/` (`v0.1-checklist.md` to `v0.3-checklist.md`).
 
 ## Commands
 
@@ -28,10 +28,10 @@ $env:UV_CACHE_DIR = 'D:\Local\uv-cache'
   validate content), `search.py` (ranking for `how`), `lessons.py`, `progress.py` (SQLite),
   `notebooks.py` (marimo), `practice.py` (exercises), `check_plugin.py` (the pytest plugin
   behind `check`), `explain.py` (error advice), `runner.py` (`try --watch`), `anki.py`
-  (card export), `doctor.py`, `paths.py`.
+  (card export), `patterns.py` (`add`), `projects.py` (`new`), `doctor.py`, `paths.py`.
 - `src/python_assist/content/`: `curriculum.toml` (the single source of truth for tracks,
   lessons and notebooks), `commands/*.toml`, `lessons/*.md`, `notebooks/*.py`,
-  `exercises/<id>/`, `cards/*.yml`.
+  `exercises/<id>/`, `cards/*.yml`, `patterns/<id>/` (plus `_skeleton`), `templates/project/`.
 - `tests/`: engine tests and content tests.
 
 ## Content rules
@@ -53,6 +53,11 @@ $env:UV_CACHE_DIR = 'D:\Local\uv-cache'
   the reference must pass; content tests enforce both.
 - Review cards are `cards/<track>.yml` in learning-lab's style: `q` and `a`, habits and traps
   rather than things you can look up.
+- A pattern folder holds `pattern.toml` (id, title, summary, notes, dependencies,
+  dev_dependencies, and one `[[file]]` per template) and `.tmpl` files. Templates use
+  `${package}`, `${name}`, `${python}`, `${year}` and `${author}`; anything else, such as
+  GitHub's `${{ }}`, is left alone. Every code pattern ships with tests that pass once added;
+  a content test adds them to a scratch project and runs them. `add` never overwrites a file.
 
 ## Code rules
 

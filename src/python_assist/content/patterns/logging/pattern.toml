@@ -1,0 +1,27 @@
+id = "logging"
+title = "Logging"
+summary = "One call sets up logging to the console and, if you like, to a file."
+dev_dependencies = ["pytest"]
+notes = """
+Set it up once, where the program starts, and ask for a logger in each module:
+
+```python
+from ${package}.log import get_logger, setup_logging
+
+setup_logging("INFO")
+log = get_logger(__name__)
+log.info("loaded %d parcels", 12)
+```
+
+`log.debug(...)` is for detail you want only while investigating; pass `"DEBUG"` to see it.
+Logging beats `print` because you can turn it up, down, or into a file without changing the
+code that logs.
+"""
+
+[[file]]
+source = "log.py.tmpl"
+target = "src/${package}/log.py"
+
+[[file]]
+source = "test_log.py.tmpl"
+target = "tests/test_log.py"

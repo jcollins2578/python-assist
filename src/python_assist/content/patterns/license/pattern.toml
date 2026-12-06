@@ -1,0 +1,13 @@
+id = "license"
+title = "MIT license"
+summary = "A LICENSE file with the MIT license: short, permissive and widely used."
+notes = """
+The MIT license lets anyone use, change and share your code, as long as they keep the copyright
+notice. Check the name on the copyright line: it comes from `git config user.name`.
+
+Prefer a different license? Compare them at https://choosealicense.com and replace the file.
+"""
+
+[[file]]
+source = "LICENSE.tmpl"
+target = "LICENSE"

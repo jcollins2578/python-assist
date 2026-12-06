@@ -1,0 +1,25 @@
+id = "cli"
+title = "Command line"
+summary = "A command-line interface built with argparse, the standard library's parser."
+dev_dependencies = ["pytest"]
+notes = """
+Try it: `uv run python -m ${package}.cli hello --name Ada`
+
+To make it the project's command, point the script in `pyproject.toml` at it:
+
+```toml
+[project.scripts]
+${name} = "${package}.cli:main"
+```
+
+then run `uv sync` and `uv run ${name} hello`. To add a command, add another
+`commands.add_parser(...)` in `build_parser`, and a branch for it in `main`.
+"""
+
+[[file]]
+source = "cli.py.tmpl"
+target = "src/${package}/cli.py"
+
+[[file]]
+source = "test_cli.py.tmpl"
+target = "tests/test_cli.py"

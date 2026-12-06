@@ -1,6 +1,6 @@
 [project]
 name = "python-assist"
-version = "0.2.0"
+version = "0.3.0"
 description = "Learn Python and Claude Code, explore concepts live, and start open-source projects from one command."
 readme = "README.md"
 license = "MIT AND CC-BY-4.0"
@@ -53,6 +53,7 @@ select = ["E", "F", "I", "B", "UP", "W"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-q"
+markers = ["slow: creates a real project with uv; needs uv on PATH and network access"]
 filterwarnings = [
     # genanki's cached-property dependency uses an asyncio helper deprecated in Python 3.14.
     "ignore::DeprecationWarning:cached_property",

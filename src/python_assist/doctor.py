@@ -181,9 +181,7 @@ def _tests(path: Path, run: bool) -> Finding:
     folder = path / "tests"
     files = sorted(folder.glob("test_*.py")) if folder.is_dir() else []
     if not files:
-        return Finding(
-            FIX, "no tests (tests/test_*.py)", "add tests/test_<module>.py, then uv run pytest"
-        )
+        return Finding(FIX, "no tests (tests/test_*.py)", "pyassist add tests")
     if not run:
         plural = "" if len(files) == 1 else "s"
         return Finding(OK, f"tests: {len(files)} test file{plural} (run them with --run-tests)")
@@ -199,7 +197,9 @@ def _tests(path: Path, run: bool) -> Finding:
 def _license(path: Path) -> Finding:
     file = next((path / name for name in LICENSE_FILES if (path / name).exists()), None)
     if file is None:
-        return Finding(FIX, "no LICENSE file", "choose one at https://choosealicense.com")
+        return Finding(
+            FIX, "no LICENSE file", "pyassist add license (MIT), or see https://choosealicense.com"
+        )
     head = file.read_text(encoding="utf-8", errors="replace")[:500]
     if "MIT License" in head:
         kind = "MIT"
@@ -230,9 +230,7 @@ def _ci(path: Path) -> Finding:
     folder = path / ".github" / "workflows"
     files = sorted([*folder.glob("*.yml"), *folder.glob("*.yaml")]) if folder.is_dir() else []
     if not files:
-        return Finding(
-            FIX, "no CI workflow", "add .github/workflows/ci.yml to run the tests on GitHub"
-        )
+        return Finding(FIX, "no CI workflow", "pyassist add ci")
     return Finding(OK, f"CI workflow: {', '.join(file.name for file in files)}")
 
 

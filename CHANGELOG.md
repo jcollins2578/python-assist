@@ -2,6 +2,21 @@
 
 All notable changes to Python Assist. Versions follow [semantic versioning](https://semver.org/).
 
+## 0.3.0 (2026-12-06)
+
+Build.
+
+- `pyassist new <name>`: creates a project with `uv init --package`, then adds a license,
+  README, CLAUDE.md, changelog, `.gitattributes`, a first test and a CI workflow, adds pytest
+  and ruff, runs the tests, and commits when git knows your name. Each command is printed as
+  it runs.
+- `pyassist add <pattern>`: shows every file a pattern would write, asks, writes only new
+  files (never overwriting one), adds the packages it needs with uv, and explains how to use it.
+- Six patterns: `license`, `ci`, `tests`, `logging`, `settings` and `cli`.
+- `pyassist patterns --new <id>`: starts your own pattern from a working skeleton in your
+  data folder; `pyassist add` finds it next to the built-in ones.
+- `pyassist doctor` now names `pyassist add license`, `add ci` and `add tests` as fixes.
+
 ## 0.2.0 (2026-12-06)
 
 The practice loop.

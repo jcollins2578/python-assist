@@ -1,0 +1,22 @@
+"""Logging for ${name}: one call sets it up, then each module asks for its own logger."""
+
+from __future__ import annotations
+
+import logging
+from pathlib import Path
+
+FORMAT = "%(asctime)s %(levelname)-8s %(name)s: %(message)s"
+
+
+def setup_logging(level: str = "INFO", file: Path | None = None) -> None:
+    """Send messages at ``level`` and above to the console, and to ``file`` if you give one."""
+    handlers: list[logging.Handler] = [logging.StreamHandler()]
+    if file is not None:
+        file.parent.mkdir(parents=True, exist_ok=True)
+        handlers.append(logging.FileHandler(file, encoding="utf-8"))
+    logging.basicConfig(level=level.upper(), format=FORMAT, handlers=handlers, force=True)
+
+
+def get_logger(name: str) -> logging.Logger:
+    """A logger for one module. Call it as get_logger(__name__) at the top of the module."""
+    return logging.getLogger(name)

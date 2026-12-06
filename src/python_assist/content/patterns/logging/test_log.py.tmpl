@@ -1,0 +1,21 @@
+"""Checks for the logging setup."""
+
+import logging
+
+from ${package}.log import get_logger, setup_logging
+
+
+def test_messages_at_the_level_reach_the_file(tmp_path):
+    """setup_logging writes INFO messages to the file, and leaves DEBUG ones out."""
+    log_file = tmp_path / "logs" / "app.log"
+    setup_logging("INFO", log_file)
+    log = get_logger("demo")
+    log.info("parcels loaded")
+    log.debug("too much detail")
+    root = logging.getLogger()
+    for handler in list(root.handlers):
+        handler.close()
+        root.removeHandler(handler)
+    text = log_file.read_text(encoding="utf-8")
+    assert "parcels loaded" in text
+    assert "too much detail" not in text

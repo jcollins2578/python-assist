@@ -1,0 +1,17 @@
+id = "ci"
+title = "CI on GitHub Actions"
+summary = "A GitHub Actions workflow that lints and runs the tests on Windows and Linux."
+dev_dependencies = ["pytest", "ruff"]
+lesson = "setup-03"
+notes = """
+GitHub runs this workflow on every push to `main` and on every pull request. See the results
+with `gh run list`, or on the repository's Actions page.
+
+It starts with `uv sync --locked`, so commit `uv.lock`. It lints with the ruff version locked in
+the project, so `uv run ruff check .` on your machine finds exactly what CI finds. Run it before
+you push.
+"""
+
+[[file]]
+source = "ci.yml.tmpl"
+target = ".github/workflows/ci.yml"

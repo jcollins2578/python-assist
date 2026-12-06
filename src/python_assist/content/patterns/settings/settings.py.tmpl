@@ -1,0 +1,36 @@
+"""Settings for ${name}, read from a TOML file, with a checked default for every value."""
+
+from __future__ import annotations
+
+import tomllib
+from dataclasses import dataclass, fields, replace
+from pathlib import Path
+
+
+@dataclass(frozen=True)
+class Settings:
+    """Every setting and its default. Add your own fields here."""
+
+    data_folder: str = "data"
+    log_level: str = "INFO"
+    page_size: int = 50
+
+
+def load_settings(path: Path) -> Settings:
+    """Read settings from ``path``. A missing file, or a missing key, keeps the default."""
+    defaults = Settings()
+    if not path.exists():
+        return defaults
+    with path.open("rb") as handle:
+        raw = tomllib.load(handle)
+    known = {field.name for field in fields(Settings)}
+    unknown = sorted(set(raw) - known)
+    if unknown:
+        raise ValueError(f"{path.name} has unknown settings: {', '.join(unknown)}")
+    for key, value in raw.items():
+        expected = type(getattr(defaults, key))
+        if not isinstance(value, expected):
+            raise TypeError(
+                f"{path.name}: {key} should be {expected.__name__}, not {type(value).__name__}"
+            )
+    return replace(defaults, **raw)

@@ -1,0 +1,24 @@
+"""Checks for the command line."""
+
+import pytest
+
+from ${package}.cli import main
+
+
+def test_hello_greets_by_name(capsys):
+    """hello --name Ada prints a greeting and returns 0."""
+    assert main(["hello", "--name", "Ada"]) == 0
+    assert "Hello, Ada!" in capsys.readouterr().out
+
+
+def test_hello_has_a_default(capsys):
+    """hello with no name greets the world."""
+    main(["hello"])
+    assert "Hello, world!" in capsys.readouterr().out
+
+
+def test_a_command_is_required():
+    """Running with no command stops with argparse's usage error, exit code 2."""
+    with pytest.raises(SystemExit) as stopped:
+        main([])
+    assert stopped.value.code == 2

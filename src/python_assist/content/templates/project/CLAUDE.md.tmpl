@@ -1,0 +1,22 @@
+# CLAUDE.md: ${name}
+
+${description}
+
+## Commands
+
+- `uv run ${name}`: run the program.
+- `uv run pytest`: run the tests. They must pass before every commit.
+- `uv run ruff check .` and `uv run ruff format .`: lint and format.
+
+## Layout
+
+- `src/${package}/`: the code.
+- `tests/`: the tests, one file per module.
+
+## Rules
+
+- Python ${python} or later, with type hints.
+- Add a package with `uv add <name>`; never edit `uv.lock` by hand.
+- Every change comes with a test. Keep functions small, with one job each.
+- I am learning Python: explain your changes, and in the Learning output style leave the
+  design decisions for me to write.

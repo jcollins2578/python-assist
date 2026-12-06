@@ -1,4 +1,4 @@
-"""The ``pyassist`` command: look up, learn, explore, practice and check."""
+"""The ``pyassist`` command: look up, learn, explore, practice, build and check."""
 
 from __future__ import annotations
 
@@ -14,7 +14,8 @@ from rich.console import Console
 from rich.markdown import Markdown
 from rich.markup import escape
 from rich.panel import Panel
-from rich.prompt import Prompt
+from rich.prompt import Confirm, Prompt
+from rich.syntax import Syntax
 from rich.table import Table
 
 from python_assist import (
@@ -23,8 +24,10 @@ from python_assist import (
     doctor,
     lessons,
     notebooks,
+    patterns,
     practice,
     progress,
+    projects,
     runner,
     search,
 )
@@ -535,6 +538,195 @@ def status_command() -> None:
     table.add_row("Exercises", escape(exercise_text))
     table.add_row("Your files", escape(str(home())))
     console.print(table)
+
+
+# Build ------------------------------------------------------------------------------------
+
+LEXERS = {".py": "python", ".yml": "yaml", ".yaml": "yaml", ".toml": "toml", ".md": "markdown"}
+
+
+def _shown(command: list[str]) -> str:
+    """A command as you would type it: ``uv add ...`` rather than the full path to uv, with
+    quotes around anything that holds a space, so it can be copied and run as shown."""
+    first = Path(command[0]).stem if Path(command[0]).is_absolute() else command[0]
+    parts = [first, *command[1:]]
+    return " ".join(f'"{part}"' if " " in part else part for part in parts)
+
+
+def _run_step(command: list[str], cwd: Path) -> int:
+    console.print(f"[cyan]>[/cyan] {escape(_shown(command))}", highlight=False)
+    executable = shutil.which(command[0]) or command[0]
+    try:
+        return subprocess.call([executable, *command[1:]], cwd=cwd)
+    except OSError as error:
+        console.print(f"[red]Could not run {escape(command[0])}: {escape(str(error))}[/red]")
+        return 1
+
+
+def _list_patterns(found: dict[str, patterns.Pattern]) -> None:
+    table = Table(box=None, header_style="bold", padding=(0, 2, 0, 0), pad_edge=False)
+    table.add_column("Pattern", style="bold cyan", no_wrap=True)
+    table.add_column("What it adds", overflow="fold")
+    table.add_column("From", style="dim", no_wrap=True)
+    for pattern in found.values():
+        origin = "built in" if pattern.builtin else "yours"
+        table.add_row(pattern.id, escape(pattern.summary), origin)
+    console.print(table)
+    console.print(
+        "[dim]Add one to the project you are in: pyassist add <pattern>. "
+        "Start your own: pyassist patterns --new <id>[/dim]"
+    )
+
+
+@app.command("add")
+def add_command(
+    pattern_id: Annotated[
+        str | None, typer.Argument(help="The pattern to add, such as logging.", show_default=False)
+    ] = None,
+    project: Annotated[
+        Path, typer.Option("--project", help="The project folder, if not the one you are in.")
+    ] = Path("."),
+    yes: Annotated[bool, typer.Option("--yes", help="Write the files without asking.")] = False,
+    dry_run: Annotated[
+        bool, typer.Option("--dry-run", help="Show what would be added, and write nothing.")
+    ] = False,
+) -> None:
+    """Add a tested code pattern to a project: see every file first, then confirm."""
+    try:
+        found = patterns.load_all()
+    except patterns.PatternError as error:
+        console.print(f"[red]{escape(str(error))}[/red]")
+        raise typer.Exit(1) from error
+    if pattern_id is None:
+        _list_patterns(found)
+        return
+    pattern = found.get(pattern_id)
+    if pattern is None:
+        console.print(f'No pattern called "{escape(pattern_id)}".')
+        _list_patterns(found)
+        raise typer.Exit(1)
+    try:
+        target = patterns.find_project(project)
+    except patterns.PatternError as error:
+        console.print(f"[red]{escape(str(error))}[/red]")
+        raise typer.Exit(1) from error
+
+    planned = patterns.plan(pattern, target)
+    commands = patterns.dependency_commands(pattern)
+    console.print(
+        f"[bold]{escape(pattern.title)}[/bold] for {target.name}  [dim]{target.root}[/dim]"
+    )
+    for item in planned:
+        relative = item.target.relative_to(target.root).as_posix()
+        if item.exists:
+            console.print(
+                f"  [yellow]skip[/yellow]  {relative}  [dim](already there; left alone)[/dim]"
+            )
+        else:
+            lines = len(item.text.splitlines())
+            console.print(f"  [green]new[/green]   {relative}  [dim]({lines} lines)[/dim]")
+    for command in commands:
+        console.print(f"  [cyan]run[/cyan]   {escape(' '.join(command))}")
+    new_files = [item for item in planned if not item.exists]
+    if not new_files:
+        console.print("Nothing to add: every file is already there.")
+        return
+    for item in new_files:
+        relative = item.target.relative_to(target.root).as_posix()
+        console.rule(f"[dim]{relative}[/dim]", align="left")
+        lexer = LEXERS.get(item.target.suffix, "text")
+        console.print(Syntax(item.text, lexer, word_wrap=True))
+    if dry_run:
+        console.print("[dim]Dry run: nothing was written.[/dim]")
+        return
+    if not yes and not Confirm.ask("Write these files?", default=False):
+        console.print("Nothing was written.")
+        return
+    written = patterns.write(planned)
+    console.print(f"Wrote {len(written)} file{'' if len(written) == 1 else 's'}.")
+    for command in commands:
+        _run_step(command, target.root)
+    if pattern.notes:
+        console.print()
+        console.print(Markdown(patterns.render(pattern.notes, target.values())))
+    console.print("\n[dim]Run the tests: uv run pytest[/dim]")
+
+
+@app.command("patterns")
+def patterns_command(
+    new: Annotated[
+        str | None,
+        typer.Option(
+            "--new", help="Start your own pattern with this id, such as csv-io.", show_default=False
+        ),
+    ] = None,
+) -> None:
+    """List the code patterns, or start your own with --new."""
+    if new is None:
+        add_command(None)
+        return
+    try:
+        folder = patterns.scaffold(new)
+    except patterns.PatternError as error:
+        console.print(f"[red]{escape(str(error))}[/red]")
+        raise typer.Exit(1) from error
+    console.print(
+        f"Your pattern [bold]{escape(new)}[/bold] is ready to write: {escape(str(folder))}"
+    )
+    console.print(
+        Markdown(
+            "1. Fill in `pattern.toml`: the title, a one-line summary, and the notes.\n"
+            "2. Write the module in `module.py.tmpl` and its checks in `test_module.py.tmpl`. "
+            "`${package}` stands for the project's package name.\n"
+            f"3. Try it in a project without writing anything: `pyassist add {new} --dry-run`\n"
+            "4. Add it for real, then run `uv run pytest` there."
+        )
+    )
+
+
+@app.command("new")
+def new_command(
+    name: Annotated[
+        str,
+        typer.Argument(
+            help="The project name: lowercase letters, digits and hyphens.", show_default=False
+        ),
+    ],
+    path: Annotated[Path, typer.Option("--path", help="The folder to create it in.")] = Path("."),
+    python: Annotated[str, typer.Option(help="The Python version for the project.")] = "3.14",
+    description: Annotated[
+        str, typer.Option(help="One sentence: what the project does.")
+    ] = "Describe what this project does in one sentence.",
+) -> None:
+    """Create a new Python project with uv, ready to be an open-source project."""
+    console.print(f"Creating [bold]{escape(name)}[/bold] in {escape(str(path.resolve()))}")
+    try:
+        root = projects.create(
+            name,
+            path,
+            python,
+            description,
+            announce=lambda text: console.print(
+                f"  [green]+[/green] {escape(text)}", highlight=False
+            ),
+            run=_run_step,
+            warn=lambda text: console.print(
+                f"  [yellow]![/yellow] {escape(text)}", highlight=False
+            ),
+        )
+    except (projects.ProjectError, patterns.PatternError) as error:
+        console.print(f"[red]{escape(str(error))}[/red]")
+        raise typer.Exit(1) from error
+    console.print(
+        Markdown(
+            "**Next steps**\n\n"
+            f"1. `cd {root}`, then `code .` to open it in VS Code.\n"
+            "2. `pyassist doctor` checks what an open-source project still needs.\n"
+            f"3. `gh repo create {name} --private --source . --push` puts it on GitHub, "
+            "where the CI workflow runs your tests.\n"
+            "4. `pyassist add` lists patterns to build on: logging, settings, a command line."
+        )
+    )
 
 
 # Doctor -----------------------------------------------------------------------------------

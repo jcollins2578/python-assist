@@ -1,0 +1,14 @@
+id = "tests"
+title = "A first test"
+summary = "A tests folder with a first test, so pytest has something to run from day one."
+dev_dependencies = ["pytest"]
+lesson = "py-06"
+notes = """
+Run the tests with `uv run pytest`. Add a test for each thing your code should do: a function
+whose name starts with `test_`, with a docstring that says what it checks and an `assert` that
+checks it.
+"""
+
+[[file]]
+source = "test_package.py.tmpl"
+target = "tests/test_${package}.py"
