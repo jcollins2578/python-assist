@@ -42,8 +42,9 @@ target-version = "py312"
 select = ["E", "F", "I", "B", "UP", "W"]
 
 [tool.ruff.lint.per-file-ignores]
-# marimo cells end with a bare expression to display it.
-"src/python_assist/content/notebooks/*.py" = ["B018", "E501"]
+# marimo cells end with a bare expression to display it; zip() without strict= is
+# deliberate in the loops lesson.
+"src/python_assist/content/notebooks/*.py" = ["B018", "B905", "E501"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

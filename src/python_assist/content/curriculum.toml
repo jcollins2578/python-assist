@@ -1,0 +1,103 @@
+# The single source of truth for what Python Assist teaches.
+# Tracks list their lessons in order (files in lessons/). Notebooks list the concepts
+# that `pyassist explore` opens (files in notebooks/). Content tests check both.
+
+[[track]]
+id = "setup"
+number = 0
+title = "Setup"
+lessons = ["setup-01", "setup-02", "setup-03", "setup-04"]
+
+[[track]]
+id = "python"
+number = 1
+title = "Python foundations"
+lessons = []
+
+[[track]]
+id = "claude-code"
+number = 2
+title = "Claude Code"
+lessons = []
+
+[[track]]
+id = "open-source"
+number = 3
+title = "Building an open-source app"
+lessons = []
+
+[[track]]
+id = "together"
+number = 4
+title = "Python with Claude Code"
+lessons = []
+
+[[notebook]]
+id = "variables"
+title = "Variables and types"
+group = "Basics"
+file = "notebooks/variables.py"
+summary = "Name values, see each one's type, and convert acres to square feet with a slider."
+
+[[notebook]]
+id = "strings"
+title = "Strings and f-strings"
+group = "Basics"
+file = "notebooks/strings.py"
+summary = "Clean up and format text with string methods, f-strings and number formats."
+
+[[notebook]]
+id = "lists"
+title = "Lists"
+group = "Basics"
+file = "notebooks/lists.py"
+summary = "Index, slice, sort and grow lists, and see why building a new list beats changing one."
+
+[[notebook]]
+id = "dicts"
+title = "Dictionaries"
+group = "Basics"
+file = "notebooks/dicts.py"
+summary = "Look values up by key, count things, and keep records as dictionaries."
+
+[[notebook]]
+id = "tuples-sets"
+title = "Tuples and sets"
+group = "Basics"
+file = "notebooks/tuples_sets.py"
+summary = "Unpack tuples, and compare two groups with union, intersection and difference."
+
+[[notebook]]
+id = "loops"
+title = "Conditions and loops"
+group = "Basics"
+file = "notebooks/loops.py"
+summary = "Decide with if, elif and else; repeat with for, while, enumerate and zip."
+
+[[notebook]]
+id = "comprehensions"
+title = "Comprehensions"
+group = "Basics"
+file = "notebooks/comprehensions.py"
+summary = "Build lists, dicts and sets in one line, with a filter you can move."
+
+[[notebook]]
+id = "functions"
+title = "Functions"
+group = "Basics"
+file = "notebooks/functions.py"
+summary = "Define, call and document functions, with defaults, keywords and type hints."
+
+[[notebook]]
+id = "errors"
+title = "Errors and tracebacks"
+group = "Reliable code"
+file = "notebooks/errors.py"
+summary = "Read a traceback, meet the common errors, and handle them with try and except."
+
+[[notebook]]
+id = "files"
+title = "Files and paths"
+group = "Data handling"
+file = "notebooks/files.py"
+summary = "Read and write text, CSV and JSON files with pathlib, in a scratch folder."

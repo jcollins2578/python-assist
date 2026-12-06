@@ -1,0 +1,200 @@
+# git and the GitHub CLI. Checked on 2026-12-06 against git 2.51.0 and gh 2.98.0.
+# Descriptions are written fresh; `source` links the official manual pages.
+
+[[command]]
+id = "git-init"
+tool = "git"
+kind = "command"
+syntax = "git init"
+summary = "Turn the current folder into a git repository"
+details = "uv init does this for you when it creates a project."
+example = "git init"
+where = ["terminal"]
+tags = ["start version control", "new repository", "track my changes"]
+lesson = "setup-03"
+source = "https://git-scm.com/docs/git-init"
+checked = "2.51.0"
+
+[[command]]
+id = "git-status"
+tool = "git"
+kind = "command"
+syntax = "git status"
+summary = "See what changed since the last commit, and what is staged for the next one"
+example = "git status"
+where = ["terminal"]
+tags = ["what changed", "what did i change", "uncommitted changes"]
+lesson = "setup-03"
+source = "https://git-scm.com/docs/git-status"
+checked = "2.51.0"
+
+[[command]]
+id = "git-add"
+tool = "git"
+kind = "command"
+syntax = "git add <path>"
+summary = "Stage changes so the next commit includes them"
+details = "git add -A stages everything; look at git status first so nothing unwanted slips in."
+example = "git add -A"
+where = ["terminal"]
+tags = ["stage changes", "include files in the commit"]
+lesson = "setup-03"
+source = "https://git-scm.com/docs/git-add"
+checked = "2.51.0"
+
+[[command]]
+id = "git-commit"
+tool = "git"
+kind = "command"
+syntax = 'git commit -m "<message>"'
+summary = "Save a snapshot of the staged changes, with a message saying what changed"
+example = 'git commit -m "Add the parcel loader"'
+where = ["terminal"]
+tags = ["save my work", "commit", "snapshot", "checkpoint my work"]
+lesson = "setup-03"
+source = "https://git-scm.com/docs/git-commit"
+checked = "2.51.0"
+
+[[command]]
+id = "git-log"
+tool = "git"
+kind = "command"
+syntax = "git log --oneline"
+summary = "List the recent commits, one per line, newest first"
+example = "git log --oneline -10"
+where = ["terminal"]
+tags = ["history", "previous commits", "what happened"]
+lesson = "setup-03"
+source = "https://git-scm.com/docs/git-log"
+checked = "2.51.0"
+
+[[command]]
+id = "git-diff"
+tool = "git"
+kind = "command"
+syntax = "git diff"
+summary = "Show the exact lines you changed and have not staged yet"
+details = "git diff --staged shows what the next commit will contain."
+example = "git diff --staged"
+where = ["terminal"]
+tags = ["see my changes", "which lines changed", "review changes"]
+lesson = "setup-03"
+source = "https://git-scm.com/docs/git-diff"
+checked = "2.51.0"
+
+[[command]]
+id = "git-switch"
+tool = "git"
+kind = "command"
+syntax = "git switch -c <branch>"
+summary = "Create a branch and move to it"
+details = "git switch main goes back to the main branch."
+example = "git switch -c add-csv-export"
+where = ["terminal"]
+tags = ["new branch", "branch", "try something safely"]
+lesson = "setup-03"
+source = "https://git-scm.com/docs/git-switch"
+checked = "2.51.0"
+
+[[command]]
+id = "git-restore"
+tool = "git"
+kind = "command"
+syntax = "git restore <file>"
+summary = "Throw away the uncommitted edits to a file"
+details = "There is no undo: the edits are gone. Commit first if you might want them back."
+example = "git restore src/app.py"
+where = ["terminal"]
+tags = ["undo changes to a file", "discard changes", "throw away edits"]
+source = "https://git-scm.com/docs/git-restore"
+checked = "2.51.0"
+
+[[command]]
+id = "git-push"
+tool = "git"
+kind = "command"
+syntax = "git push"
+summary = "Send your commits to the remote repository, such as GitHub"
+example = "git push"
+where = ["terminal"]
+tags = ["upload to github", "push", "share my commits"]
+lesson = "setup-03"
+source = "https://git-scm.com/docs/git-push"
+checked = "2.51.0"
+
+[[command]]
+id = "git-clone"
+tool = "git"
+kind = "command"
+syntax = "git clone <url>"
+summary = "Copy a repository, with its whole history, to your computer"
+example = "git clone https://github.com/astral-sh/uv"
+where = ["terminal"]
+tags = ["download a repository", "copy a project", "get the code"]
+source = "https://git-scm.com/docs/git-clone"
+checked = "2.51.0"
+
+[[command]]
+id = "git-config-user"
+tool = "git"
+kind = "command"
+syntax = 'git config user.name "<name>"'
+summary = "Set the author name for commits in this repository"
+details = "Add --global to set it for every repository. Set user.email the same way."
+example = 'git config user.name "Your Name"'
+where = ["terminal"]
+tags = ["author name", "who made this commit", "git identity"]
+lesson = "setup-03"
+source = "https://git-scm.com/docs/git-config"
+checked = "2.51.0"
+
+[[command]]
+id = "gh-auth-status"
+tool = "gh"
+kind = "command"
+syntax = "gh auth status"
+summary = "Show which GitHub account the GitHub CLI is signed in to"
+example = "gh auth status"
+where = ["terminal"]
+tags = ["github login", "signed in to github", "github account"]
+lesson = "setup-03"
+source = "https://cli.github.com/manual/gh_auth_status"
+checked = "2.98.0"
+
+[[command]]
+id = "gh-repo-create"
+tool = "gh"
+kind = "command"
+syntax = "gh repo create <name> --private --source . --push"
+summary = "Create a GitHub repository from this folder and push your commits to it"
+example = "gh repo create parcel-tools --private --source . --push"
+where = ["terminal"]
+tags = ["publish to github", "create a github repository", "put my project on github"]
+lesson = "setup-03"
+source = "https://cli.github.com/manual/gh_repo_create"
+checked = "2.98.0"
+
+[[command]]
+id = "gh-repo-view"
+tool = "gh"
+kind = "command"
+syntax = "gh repo view --web"
+summary = "Open the current repository's page on GitHub in your browser"
+example = "gh repo view --web"
+where = ["terminal"]
+tags = ["open on github", "see the repository online"]
+source = "https://cli.github.com/manual/gh_repo_view"
+checked = "2.98.0"
+
+[[command]]
+id = "gh-run-list"
+tool = "gh"
+kind = "command"
+syntax = "gh run list"
+summary = "List the recent CI runs for this repository"
+details = "gh run watch follows one run until it finishes."
+example = "gh run list --limit 5"
+where = ["terminal"]
+tags = ["did ci pass", "github actions", "test results on github"]
+source = "https://cli.github.com/manual/gh_run_list"
+checked = "2.98.0"

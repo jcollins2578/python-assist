@@ -1,0 +1,683 @@
+# Claude Code: the terminal CLI, commands typed inside a session, keyboard shortcuts,
+# and the desktop app. Checked against Claude Code 2.1.337 (`claude --help`) and the
+# official pages linked in `source` on 2026-12-06. Descriptions are written fresh.
+
+# Starting and returning -------------------------------------------------------------------
+
+[[command]]
+id = "claude-start"
+tool = "claude-code"
+kind = "cli"
+syntax = "claude"
+summary = "Start an interactive Claude Code session in the current folder"
+details = "Run it from your project folder: Claude works with the files there. Type a request, or / to see commands."
+example = "claude"
+where = ["terminal"]
+tags = ["start claude", "open claude code", "new session", "begin a session", "launch claude"]
+lesson = "setup-04"
+source = "https://code.claude.com/docs/en/cli-reference"
+checked = "2.1.337"
+
+[[command]]
+id = "claude-start-prompt"
+tool = "claude-code"
+kind = "cli"
+syntax = 'claude "<prompt>"'
+summary = "Start a session with your first request already sent"
+example = 'claude "explain what this project does"'
+where = ["terminal"]
+tags = ["start with a question", "first prompt", "ask straight away"]
+lesson = "setup-04"
+source = "https://code.claude.com/docs/en/cli-reference"
+checked = "2.1.337"
+
+[[command]]
+id = "claude-continue"
+tool = "claude-code"
+kind = "flag"
+syntax = "claude -c"
+aliases = ["claude --continue"]
+summary = "Continue the most recent conversation in this folder"
+details = "Opens the latest conversation started in the current folder, history and all, so you can carry on where you stopped."
+example = "claude -c"
+where = ["terminal"]
+tags = ["pick up where I left off", "continue the last session", "last conversation", "resume", "carry on"]
+lesson = "setup-04"
+source = "https://code.claude.com/docs/en/cli-reference"
+checked = "2.1.337"
+
+[[command]]
+id = "claude-resume"
+tool = "claude-code"
+kind = "flag"
+syntax = "claude -r"
+aliases = ["claude --resume"]
+summary = "Choose an earlier conversation from a list, or open one by its ID or name"
+details = "With no value it opens a list to choose from. With a session ID or name it opens that conversation directly."
+example = 'claude -r "lesson 4 practice"'
+where = ["terminal"]
+tags = ["pick up where I left off", "resume", "earlier conversation", "old session", "list of sessions", "previous chat"]
+lesson = "setup-04"
+source = "https://code.claude.com/docs/en/cli-reference"
+checked = "2.1.337"
+
+[[command]]
+id = "claude-name"
+tool = "claude-code"
+kind = "flag"
+syntax = "claude -n <name>"
+aliases = ["claude --name"]
+summary = "Give the session a name you can find again in the resume list"
+example = 'claude -n "lesson 4 practice"'
+where = ["terminal"]
+tags = ["name a session", "label a session", "find a session later"]
+source = "https://code.claude.com/docs/en/cli-reference"
+checked = "2.1.337"
+
+[[command]]
+id = "claude-desktop"
+tool = "claude-code"
+kind = "flag"
+syntax = "claude --desktop"
+summary = "Open a session in the Claude desktop app instead of the terminal"
+details = "Add --continue, or --resume with a session ID, to choose which session opens."
+example = "claude --desktop --continue"
+where = ["terminal"]
+tags = ["open in the desktop app", "move to the desktop app", "desktop"]
+source = "https://code.claude.com/docs/en/cli-reference"
+checked = "2.1.337"
+
+[[command]]
+id = "claude-background"
+tool = "claude-code"
+kind = "flag"
+syntax = 'claude --bg "<prompt>"'
+aliases = ["claude --background"]
+summary = "Start a session in the background and get your terminal back"
+details = "It prints an id. claude agents lists background sessions, and claude attach <id> opens one."
+example = 'claude --bg "write tests for the parser"'
+where = ["terminal"]
+tags = ["run in the background", "long task", "keep working while claude works"]
+source = "https://code.claude.com/docs/en/cli-reference"
+checked = "2.1.337"
+
+[[command]]
+id = "claude-worktree"
+tool = "claude-code"
+kind = "flag"
+syntax = "claude -w [name]"
+aliases = ["claude --worktree"]
+summary = "Start the session in a new git worktree, a separate working copy of the repository"
+details = "Useful for trying an idea without touching your main working copy."
+example = "claude -w try-new-parser"
+where = ["terminal"]
+tags = ["worktree", "separate copy", "experiment safely", "parallel work"]
+source = "https://code.claude.com/docs/en/cli-reference"
+checked = "2.1.337"
+
+[[command]]
+id = "claude-add-dir"
+tool = "claude-code"
+kind = "flag"
+syntax = "claude --add-dir <folder>"
+summary = "Let Claude also read and edit files in another folder"
+example = 'claude --add-dir "D:\Local\GIS\Data"'
+where = ["terminal"]
+tags = ["another folder", "extra directory", "files in a different folder"]
+source = "https://code.claude.com/docs/en/cli-reference"
+checked = "2.1.337"
+
+[[command]]
+id = "claude-model"
+tool = "claude-code"
+kind = "flag"
+syntax = "claude --model <model>"
+summary = "Start a session on a chosen model"
+details = "Use an alias such as fable, opus or sonnet for the latest of that family, or a full model name."
+example = "claude --model sonnet"
+where = ["terminal"]
+tags = ["choose a model", "switch model", "opus", "sonnet", "fable", "faster model"]
+source = "https://code.claude.com/docs/en/cli-reference"
+checked = "2.1.337"
+
+[[command]]
+id = "claude-permission-mode"
+tool = "claude-code"
+kind = "flag"
+syntax = "claude --permission-mode <mode>"
+summary = "Start in a permission mode: manual, acceptEdits, plan, auto, dontAsk or bypassPermissions"
+details = "plan lets Claude read and propose without changing anything. manual asks you before edits and commands."
+example = "claude --permission-mode plan"
+where = ["terminal"]
+tags = ["plan mode", "permission mode", "accept edits", "ask before editing", "read only"]
+lesson = "setup-04"
+source = "https://code.claude.com/docs/en/cli-reference"
+checked = "2.1.337"
+
+# One-off questions and scripts ------------------------------------------------------------
+
+[[command]]
+id = "claude-print"
+tool = "claude-code"
+kind = "flag"
+syntax = 'claude -p "<prompt>"'
+aliases = ["claude --print"]
+summary = "Ask once without opening a session: print the answer and exit"
+details = "Made for scripts. The folder trust prompt is skipped in this mode, so use it only in folders you trust."
+example = 'claude -p "summarize README.md in three lines"'
+where = ["terminal"]
+tags = ["one-off question", "non-interactive", "headless", "use claude in a script", "print the answer"]
+lesson = "setup-04"
+source = "https://code.claude.com/docs/en/headless"
+checked = "2.1.337"
+
+[[command]]
+id = "claude-print-json"
+tool = "claude-code"
+kind = "flag"
+syntax = "claude -p --output-format json"
+summary = "Get the answer as JSON, with the session ID and an estimated cost"
+details = "The JSON carries the answer in result, the session_id, and total_cost_usd, which is an estimate."
+example = 'claude -p "list the modules in src" --output-format json'
+where = ["terminal"]
+tags = ["json output", "structured answer", "cost of one request", "scripting"]
+source = "https://code.claude.com/docs/en/headless"
+checked = "2.1.337"
+
+[[command]]
+id = "claude-pipe"
+tool = "claude-code"
+kind = "cli"
+syntax = 'Get-Content <file> | claude -p "<prompt>"'
+summary = "Send a file or a command's output into Claude and get an answer"
+details = "Non-interactive mode reads what you pipe in; piped input is limited to 10 MB."
+example = 'Get-Content error.log | claude -p "what caused this error?"'
+where = ["terminal"]
+tags = ["explain this error", "explain a log", "send a file to claude", "pipe"]
+source = "https://code.claude.com/docs/en/headless"
+checked = "2.1.337"
+
+[[command]]
+id = "claude-no-tools"
+tool = "claude-code"
+kind = "flag"
+syntax = 'claude -p --tools ""'
+summary = "Turn off every built-in tool, so Claude can only answer"
+details = "Python Assist's ask command uses this, so an answer can never edit files or run commands."
+example = 'claude -p --tools "" "explain list comprehensions"'
+where = ["terminal"]
+tags = ["answer only", "no tools", "safe question", "read only answer"]
+source = "https://code.claude.com/docs/en/cli-reference"
+checked = "2.1.337"
+
+[[command]]
+id = "claude-append-system-prompt"
+tool = "claude-code"
+kind = "flag"
+syntax = 'claude --append-system-prompt "<text>"'
+summary = "Add your own instructions on top of Claude Code's defaults for this run"
+example = 'claude -p "review utils.py" --append-system-prompt "Explain for a beginner."'
+where = ["terminal"]
+tags = ["extra instructions", "system prompt", "change how claude answers"]
+source = "https://code.claude.com/docs/en/cli-reference"
+checked = "2.1.337"
+
+# Keeping Claude Code healthy --------------------------------------------------------------
+
+[[command]]
+id = "claude-version"
+tool = "claude-code"
+kind = "flag"
+syntax = "claude --version"
+aliases = ["claude -v"]
+summary = "Show which Claude Code version is installed"
+example = "claude --version"
+where = ["terminal"]
+tags = ["which version", "version number", "is claude up to date"]
+lesson = "setup-04"
+source = "https://code.claude.com/docs/en/cli-reference"
+checked = "2.1.337"
+
+[[command]]
+id = "claude-update"
+tool = "claude-code"
+kind = "cli"
+syntax = "claude update"
+aliases = ["claude upgrade"]
+summary = "Check for a newer Claude Code and install it"
+example = "claude update"
+where = ["terminal"]
+tags = ["update claude", "upgrade", "newer version", "out of date"]
+lesson = "setup-04"
+source = "https://code.claude.com/docs/en/cli-reference"
+checked = "2.1.337"
+
+[[command]]
+id = "claude-doctor"
+tool = "claude-code"
+kind = "cli"
+syntax = "claude doctor"
+summary = "Check the health of your Claude Code installation"
+example = "claude doctor"
+where = ["terminal"]
+tags = ["installation problem", "health check", "claude is not working", "diagnose"]
+source = "https://code.claude.com/docs/en/cli-reference"
+checked = "2.1.337"
+
+[[command]]
+id = "claude-auth-status"
+tool = "claude-code"
+kind = "cli"
+syntax = "claude auth status"
+summary = "Show whether you are signed in, and to which account"
+details = "claude auth login signs in and claude auth logout signs out."
+example = "claude auth status"
+where = ["terminal"]
+tags = ["am i signed in", "login", "account", "sign in"]
+source = "https://code.claude.com/docs/en/cli-reference"
+checked = "2.1.337"
+
+[[command]]
+id = "claude-mcp-list"
+tool = "claude-code"
+kind = "cli"
+syntax = "claude mcp list"
+summary = "List the MCP servers, the add-on tool connections, that Claude Code is set up to use"
+details = "claude mcp add <name> <command or URL> connects a new one; claude mcp add --help shows the options."
+example = "claude mcp list"
+where = ["terminal"]
+tags = ["mcp servers", "connected tools", "integrations", "add a tool to claude"]
+source = "https://code.claude.com/docs/en/cli-reference"
+checked = "2.1.337"
+
+# Inside a session: commands ---------------------------------------------------------------
+
+[[command]]
+id = "slash-help"
+tool = "claude-code"
+kind = "slash"
+syntax = "/help"
+summary = "Show help and the commands available in this session"
+example = "/help"
+where = ["terminal"]
+tags = ["help", "list commands", "what commands are there"]
+source = "https://code.claude.com/docs/en/commands"
+checked = "2.1.337"
+
+[[command]]
+id = "slash-init"
+tool = "claude-code"
+kind = "slash"
+syntax = "/init"
+summary = "Write a CLAUDE.md file that tells Claude how this project works"
+details = "Claude reads CLAUDE.md at the start of every session in the folder. Edit it as the project grows."
+example = "/init"
+where = ["terminal", "desktop"]
+tags = ["claude.md", "project guide", "set up a project for claude", "initialize"]
+lesson = "setup-04"
+source = "https://code.claude.com/docs/en/commands"
+checked = "2.1.337"
+
+[[command]]
+id = "slash-memory"
+tool = "claude-code"
+kind = "slash"
+syntax = "/memory"
+summary = "Edit your CLAUDE.md files and manage auto memory"
+example = "/memory"
+where = ["terminal"]
+tags = ["edit claude.md", "memory", "what claude remembers"]
+source = "https://code.claude.com/docs/en/commands"
+checked = "2.1.337"
+
+[[command]]
+id = "slash-resume"
+tool = "claude-code"
+kind = "slash"
+syntax = "/resume"
+summary = "Open the list of earlier conversations, or resume one by ID or name"
+example = "/resume"
+where = ["terminal"]
+tags = ["pick up where I left off", "resume", "earlier conversation", "switch conversation", "previous chat"]
+lesson = "setup-04"
+source = "https://code.claude.com/docs/en/commands"
+checked = "2.1.337"
+
+[[command]]
+id = "slash-clear"
+tool = "claude-code"
+kind = "slash"
+syntax = "/clear"
+aliases = ["/reset", "/new"]
+summary = "Start a fresh conversation with empty context"
+details = "The old conversation is kept, and /resume brings it back."
+example = "/clear"
+where = ["terminal"]
+tags = ["start over", "new conversation", "empty context", "fresh start"]
+lesson = "setup-04"
+source = "https://code.claude.com/docs/en/commands"
+checked = "2.1.337"
+
+[[command]]
+id = "slash-compact"
+tool = "claude-code"
+kind = "slash"
+syntax = "/compact [instructions]"
+summary = "Summarize the conversation so far to free up context"
+details = "Add instructions to steer what the summary keeps, for example /compact keep the test failures."
+example = "/compact keep the decisions about the database"
+where = ["terminal", "desktop"]
+tags = ["context is full", "conversation too long", "free up context", "summarize the conversation"]
+lesson = "setup-04"
+source = "https://code.claude.com/docs/en/commands"
+checked = "2.1.337"
+
+[[command]]
+id = "slash-context"
+tool = "claude-code"
+kind = "slash"
+syntax = "/context"
+summary = "See how much of the context window is in use, as a coloured grid"
+example = "/context"
+where = ["terminal", "desktop"]
+tags = ["context usage", "how full is the context", "tokens used"]
+source = "https://code.claude.com/docs/en/commands"
+checked = "2.1.337"
+
+[[command]]
+id = "slash-rewind"
+tool = "claude-code"
+kind = "slash"
+syntax = "/rewind"
+aliases = ["/undo", "/checkpoint"]
+summary = "Roll the code, the conversation, or both back to an earlier point"
+details = "Pressing Esc twice on an empty prompt opens the same menu. Commit to git as well: git is your complete history."
+example = "/rewind"
+where = ["terminal"]
+tags = ["undo", "undo what claude changed", "go back", "revert changes", "checkpoint", "restore files"]
+lesson = "setup-04"
+source = "https://code.claude.com/docs/en/commands"
+checked = "2.1.337"
+
+[[command]]
+id = "slash-plan"
+tool = "claude-code"
+kind = "slash"
+syntax = "/plan [task]"
+summary = "Switch to plan mode: Claude looks around and proposes a plan before changing anything"
+example = "/plan add a --verbose option to the CLI"
+where = ["terminal"]
+tags = ["plan mode", "plan first", "think before coding", "propose a plan"]
+lesson = "setup-04"
+source = "https://code.claude.com/docs/en/commands"
+checked = "2.1.337"
+
+[[command]]
+id = "slash-permissions"
+tool = "claude-code"
+kind = "slash"
+syntax = "/permissions"
+summary = "Manage which tools may run without asking you (allow, ask and deny rules)"
+details = "In the desktop app it opens the permission-mode picker instead."
+example = "/permissions"
+where = ["terminal", "desktop"]
+tags = ["allow a command", "stop asking", "permission rules", "deny a tool"]
+source = "https://code.claude.com/docs/en/commands"
+checked = "2.1.337"
+
+[[command]]
+id = "slash-model"
+tool = "claude-code"
+kind = "slash"
+syntax = "/model [model]"
+summary = "Switch the model and save it as the default for new sessions"
+example = "/model sonnet"
+where = ["terminal"]
+tags = ["change model", "switch model", "pick a model"]
+source = "https://code.claude.com/docs/en/commands"
+checked = "2.1.337"
+
+[[command]]
+id = "slash-usage"
+tool = "claude-code"
+kind = "slash"
+syntax = "/usage"
+aliases = ["/cost", "/stats"]
+summary = "Show what this session cost, your plan's usage limits, and activity"
+example = "/usage"
+where = ["terminal"]
+tags = ["cost", "usage", "how much have i used", "session limit", "plan limits"]
+lesson = "setup-04"
+source = "https://code.claude.com/docs/en/commands"
+checked = "2.1.337"
+
+[[command]]
+id = "slash-status"
+tool = "claude-code"
+kind = "slash"
+syntax = "/status"
+summary = "Show the version, model, account and connection status"
+example = "/status"
+where = ["terminal"]
+tags = ["status", "which account", "which model", "connection"]
+source = "https://code.claude.com/docs/en/commands"
+checked = "2.1.337"
+
+[[command]]
+id = "slash-config"
+tool = "claude-code"
+kind = "slash"
+syntax = "/config [key=value]"
+summary = "Open the settings, or set one directly with key=value"
+details = "In the desktop app it opens Settings > Code."
+example = "/config theme=dark"
+where = ["terminal", "desktop"]
+tags = ["settings", "preferences", "change a setting", "theme"]
+source = "https://code.claude.com/docs/en/commands"
+checked = "2.1.337"
+
+[[command]]
+id = "slash-output-style"
+tool = "claude-code"
+kind = "slash"
+syntax = "/output-style [style]"
+summary = "List output styles or switch to one, such as learning"
+details = "The Learning style explains its choices and leaves small pieces of code for you to write, marked TODO(human). In the desktop app, choose the style in Settings > Code."
+example = "/output-style learning"
+where = ["terminal"]
+tags = ["learning mode", "learning style", "teach me while coding", "explain as you go", "output style"]
+lesson = "setup-04"
+source = "https://code.claude.com/docs/en/output-styles"
+checked = "2.1.337"
+
+[[command]]
+id = "slash-mcp"
+tool = "claude-code"
+kind = "slash"
+syntax = "/mcp"
+summary = "See MCP server connections, sign in to them, or reconnect them"
+example = "/mcp"
+where = ["terminal"]
+tags = ["mcp", "reconnect a server", "connected tools"]
+source = "https://code.claude.com/docs/en/commands"
+checked = "2.1.337"
+
+[[command]]
+id = "slash-skills"
+tool = "claude-code"
+kind = "slash"
+syntax = "/skills"
+summary = "List the skills available in this session"
+example = "/skills"
+where = ["terminal"]
+tags = ["skills", "what can claude do", "installed skills"]
+source = "https://code.claude.com/docs/en/commands"
+checked = "2.1.337"
+
+[[command]]
+id = "slash-code-review"
+tool = "claude-code"
+kind = "slash"
+syntax = "/code-review"
+aliases = ["/review"]
+summary = "Review the current changes for bugs"
+example = "/code-review"
+where = ["terminal", "desktop"]
+tags = ["review my code", "find bugs", "code review", "check my changes"]
+source = "https://code.claude.com/docs/en/commands"
+checked = "2.1.337"
+
+[[command]]
+id = "slash-security-review"
+tool = "claude-code"
+kind = "slash"
+syntax = "/security-review"
+summary = "Check the changes on this branch for security problems"
+example = "/security-review"
+where = ["terminal"]
+tags = ["security", "vulnerabilities", "is this safe"]
+source = "https://code.claude.com/docs/en/commands"
+checked = "2.1.337"
+
+[[command]]
+id = "slash-doctor"
+tool = "claude-code"
+kind = "slash"
+syntax = "/doctor"
+aliases = ["/checkup"]
+summary = "Run a setup checkup that finds problems and offers to fix them"
+example = "/doctor"
+where = ["terminal"]
+tags = ["something is wrong", "setup problem", "checkup"]
+source = "https://code.claude.com/docs/en/commands"
+checked = "2.1.337"
+
+[[command]]
+id = "slash-export"
+tool = "claude-code"
+kind = "slash"
+syntax = "/export [file]"
+summary = "Save the conversation as plain text"
+example = "/export lesson-4-notes.txt"
+where = ["terminal"]
+tags = ["save the conversation", "export chat", "keep notes"]
+source = "https://code.claude.com/docs/en/commands"
+checked = "2.1.337"
+
+# Inside a session: keys -------------------------------------------------------------------
+
+[[command]]
+id = "key-esc"
+tool = "claude-code"
+kind = "shortcut"
+syntax = "Esc"
+summary = "Stop Claude mid-turn so you can redirect it; the work so far is kept"
+example = "Esc"
+where = ["terminal"]
+tags = ["stop claude", "interrupt", "cancel", "wrong direction"]
+lesson = "setup-04"
+source = "https://code.claude.com/docs/en/interactive-mode"
+checked = "2.1.337"
+
+[[command]]
+id = "key-esc-esc"
+tool = "claude-code"
+kind = "shortcut"
+syntax = "Esc Esc"
+summary = "On an empty prompt, open the rewind menu; with text in the prompt, clear it"
+example = "Esc Esc"
+where = ["terminal"]
+tags = ["undo", "rewind", "go back", "clear the draft"]
+source = "https://code.claude.com/docs/en/interactive-mode"
+checked = "2.1.337"
+
+[[command]]
+id = "key-shift-tab"
+tool = "claude-code"
+kind = "shortcut"
+syntax = "Shift+Tab"
+summary = "Cycle the permission modes: manual, accept edits, plan, and others where available"
+details = "On some Windows setups the key is Alt+M instead."
+example = "Shift+Tab"
+where = ["terminal"]
+tags = ["plan mode", "accept edits", "switch permission mode", "stop asking for every edit"]
+lesson = "setup-04"
+source = "https://code.claude.com/docs/en/interactive-mode"
+checked = "2.1.337"
+
+[[command]]
+id = "key-ctrl-c"
+tool = "claude-code"
+kind = "shortcut"
+syntax = "Ctrl+C"
+summary = "Interrupt, or clear the prompt; on an empty prompt a second press exits"
+example = "Ctrl+C"
+where = ["terminal"]
+tags = ["exit claude", "quit", "close the session"]
+source = "https://code.claude.com/docs/en/interactive-mode"
+checked = "2.1.337"
+
+[[command]]
+id = "key-shell-mode"
+tool = "claude-code"
+kind = "shortcut"
+syntax = "! <command>"
+summary = "Run a shell command yourself and let Claude see its output"
+example = "! uv run pytest"
+where = ["terminal"]
+tags = ["run a command myself", "shell mode", "bash mode", "run the tests myself"]
+lesson = "setup-04"
+source = "https://code.claude.com/docs/en/interactive-mode"
+checked = "2.1.337"
+
+[[command]]
+id = "key-mention-file"
+tool = "claude-code"
+kind = "shortcut"
+syntax = "@<file>"
+summary = "Mention a file so Claude reads it; the path autocompletes"
+example = "@src/app.py what does main() do?"
+where = ["terminal"]
+tags = ["mention a file", "point claude at a file", "reference a file"]
+lesson = "setup-04"
+source = "https://code.claude.com/docs/en/interactive-mode"
+checked = "2.1.337"
+
+[[command]]
+id = "key-new-line"
+tool = "claude-code"
+kind = "shortcut"
+syntax = "Shift+Enter"
+summary = "Start a new line in the prompt without sending it"
+details = "Works natively in Windows Terminal 1.25 and later; /terminal-setup adds it to VS Code's terminal."
+example = "Shift+Enter"
+where = ["terminal"]
+tags = ["new line", "multi-line prompt", "line break"]
+source = "https://code.claude.com/docs/en/interactive-mode"
+checked = "2.1.337"
+
+[[command]]
+id = "key-shortcut-help"
+tool = "claude-code"
+kind = "shortcut"
+syntax = "?"
+summary = "Show the keyboard shortcuts, typed on an empty prompt"
+example = "?"
+where = ["terminal"]
+tags = ["keyboard shortcuts", "list of keys"]
+source = "https://code.claude.com/docs/en/interactive-mode"
+checked = "2.1.337"
+
+# The desktop app --------------------------------------------------------------------------
+
+[[command]]
+id = "desktop-reopen-session"
+tool = "claude-code"
+kind = "desktop"
+syntax = "Desktop app: sidebar"
+summary = "Reopen an earlier session in the desktop app by clicking it in the sidebar"
+example = "Click the session in the sidebar"
+where = ["desktop"]
+tags = ["pick up where I left off", "resume", "earlier session", "desktop app"]
+source = "https://code.claude.com/docs/en/desktop"
+checked = "2.1.337"

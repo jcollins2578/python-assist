@@ -1,0 +1,239 @@
+# Python through uv, plus the tools a project uses: pytest, ruff, marimo and VS Code.
+# Checked on 2026-12-06 against uv 0.11.29, pytest 9.2.0, ruff 0.17.6, marimo 0.26.1 and
+# VS Code 1.145.3. Descriptions are written fresh; `source` links the official docs.
+
+[[command]]
+id = "uv-python-list"
+tool = "uv"
+kind = "command"
+syntax = "uv python list"
+summary = "List the Python versions uv has installed and the ones it can download"
+example = "uv python list --only-installed"
+where = ["terminal"]
+tags = ["which python versions", "installed pythons", "python versions"]
+lesson = "setup-02"
+source = "https://docs.astral.sh/uv/reference/cli/"
+checked = "0.11.29"
+
+[[command]]
+id = "uv-python-install"
+tool = "uv"
+kind = "command"
+syntax = "uv python install <version>"
+summary = "Install a Python version for uv to use"
+details = "Run installs from your own terminal. Terminals built into other apps may keep AppData writes in a private copy."
+example = "uv python install 3.14"
+where = ["terminal"]
+tags = ["install python", "new python version", "get python"]
+lesson = "setup-02"
+source = "https://docs.astral.sh/uv/reference/cli/"
+checked = "0.11.29"
+
+[[command]]
+id = "uv-python-pin"
+tool = "uv"
+kind = "command"
+syntax = "uv python pin <version>"
+summary = "Choose the Python version for this project; it is saved in .python-version"
+example = "uv python pin 3.14"
+where = ["terminal"]
+tags = ["choose python version", "project python version", "python-version file"]
+source = "https://docs.astral.sh/uv/reference/cli/"
+checked = "0.11.29"
+
+[[command]]
+id = "uv-init-package"
+tool = "uv"
+kind = "command"
+syntax = "uv init --package <name>"
+summary = "Create a new Python project with a src folder, ready to package and share"
+details = "It writes pyproject.toml, .python-version, README.md and src/<name>/__init__.py, and starts a git repository."
+example = "uv init --package parcel-tools"
+where = ["terminal"]
+tags = ["new project", "start a project", "create a python project", "scaffold"]
+lesson = "setup-02"
+source = "https://docs.astral.sh/uv/reference/cli/"
+checked = "0.11.29"
+
+[[command]]
+id = "uv-add"
+tool = "uv"
+kind = "command"
+syntax = "uv add <package>"
+summary = "Add a package to your project and install it"
+details = "It updates pyproject.toml and uv.lock, then installs, in one step."
+example = "uv add requests"
+where = ["terminal"]
+tags = ["install a package", "add a dependency", "add a library", "pip install"]
+lesson = "setup-02"
+source = "https://docs.astral.sh/uv/reference/cli/"
+checked = "0.11.29"
+
+[[command]]
+id = "uv-add-dev"
+tool = "uv"
+kind = "command"
+syntax = "uv add --dev <package>"
+summary = "Add a tool you only need while developing, such as pytest or ruff"
+example = "uv add --dev pytest ruff"
+where = ["terminal"]
+tags = ["development dependency", "test tools", "dev only package"]
+source = "https://docs.astral.sh/uv/reference/cli/"
+checked = "0.11.29"
+
+[[command]]
+id = "uv-remove"
+tool = "uv"
+kind = "command"
+syntax = "uv remove <package>"
+summary = "Remove a package from your project"
+example = "uv remove requests"
+where = ["terminal"]
+tags = ["uninstall a package", "remove a dependency", "remove a library"]
+source = "https://docs.astral.sh/uv/reference/cli/"
+checked = "0.11.29"
+
+[[command]]
+id = "uv-sync"
+tool = "uv"
+kind = "command"
+syntax = "uv sync"
+summary = "Install exactly what the project's lock file lists, creating .venv if needed"
+details = "Run it after cloning a project, or after pulling changes that touched pyproject.toml or uv.lock."
+example = "uv sync"
+where = ["terminal"]
+tags = ["install everything", "set up after cloning", "create the venv", "update the environment"]
+lesson = "setup-02"
+source = "https://docs.astral.sh/uv/reference/cli/"
+checked = "0.11.29"
+
+[[command]]
+id = "uv-run"
+tool = "uv"
+kind = "command"
+syntax = "uv run <command>"
+summary = "Run a command inside the project's environment, without activating it"
+details = "It first brings the environment in line with pyproject.toml. No Activate.ps1, so PowerShell's script policy never gets in the way."
+example = "uv run python main.py"
+where = ["terminal"]
+tags = ["run my code", "run a script", "without activating", "activate the venv"]
+lesson = "setup-02"
+source = "https://docs.astral.sh/uv/reference/cli/"
+checked = "0.11.29"
+
+[[command]]
+id = "uv-run-python"
+tool = "uv"
+kind = "command"
+syntax = "uv run python"
+summary = "Open the interactive Python prompt (the REPL) inside the project's environment"
+details = "Type a line, see the result at once. Type exit to leave."
+example = "uv run python"
+where = ["terminal"]
+tags = ["python prompt", "repl", "try python interactively", "interactive python"]
+lesson = "setup-02"
+source = "https://docs.astral.sh/uv/reference/cli/"
+checked = "0.11.29"
+
+[[command]]
+id = "uv-tool-install"
+tool = "uv"
+kind = "command"
+syntax = "uv tool install <package>"
+summary = "Install a command-line tool so you can run it in any terminal"
+details = "In a project folder, uv tool install --editable . installs your working copy, so your edits take effect at once."
+example = "uv tool install --editable ."
+where = ["terminal"]
+tags = ["install a command", "global tool", "use it everywhere"]
+source = "https://docs.astral.sh/uv/reference/cli/"
+checked = "0.11.29"
+
+[[command]]
+id = "uv-tree"
+tool = "uv"
+kind = "command"
+syntax = "uv tree"
+summary = "Show the project's packages and what each one depends on"
+example = "uv tree --depth 1"
+where = ["terminal"]
+tags = ["dependency tree", "what is installed", "why is this package here"]
+source = "https://docs.astral.sh/uv/reference/cli/"
+checked = "0.11.29"
+
+[[command]]
+id = "pytest-run"
+tool = "pytest"
+kind = "command"
+syntax = "uv run pytest"
+summary = "Run the project's tests"
+details = "-q prints less, -x stops at the first failure, and -k picks tests whose names match."
+example = "uv run pytest -q -x"
+where = ["terminal"]
+tags = ["run the tests", "test my code", "check my code works"]
+lesson = "setup-02"
+source = "https://docs.pytest.org"
+checked = "9.2.0"
+
+[[command]]
+id = "ruff-check"
+tool = "ruff"
+kind = "command"
+syntax = "uv run ruff check ."
+summary = "Find common mistakes and style problems in your code"
+details = "Add --fix to let ruff repair the ones it safely can."
+example = "uv run ruff check . --fix"
+where = ["terminal"]
+tags = ["lint", "find mistakes", "code style", "tidy my code"]
+source = "https://docs.astral.sh/ruff/"
+checked = "0.17.6"
+
+[[command]]
+id = "ruff-format"
+tool = "ruff"
+kind = "command"
+syntax = "uv run ruff format ."
+summary = "Format your code in one consistent style"
+example = "uv run ruff format ."
+where = ["terminal"]
+tags = ["format code", "auto format", "consistent style"]
+source = "https://docs.astral.sh/ruff/"
+checked = "0.17.6"
+
+[[command]]
+id = "marimo-edit"
+tool = "marimo"
+kind = "command"
+syntax = "uv run marimo edit <notebook.py>"
+summary = "Open a notebook in marimo's editor, in your browser"
+details = "When a value changes, every cell that uses it runs again. pyassist explore opens the course notebooks this way."
+example = "uv run marimo edit explore.py"
+where = ["terminal"]
+tags = ["notebook", "explore an idea", "try code live", "marimo"]
+lesson = "setup-02"
+source = "https://docs.marimo.io"
+checked = "0.26.1"
+
+[[command]]
+id = "marimo-run"
+tool = "marimo"
+kind = "command"
+syntax = "uv run marimo run <notebook.py>"
+summary = "Run a notebook as a small web app, with the code hidden"
+example = "uv run marimo run explore.py"
+where = ["terminal"]
+tags = ["notebook as an app", "share a notebook", "small web app"]
+source = "https://docs.marimo.io"
+checked = "0.26.1"
+
+[[command]]
+id = "vscode-open"
+tool = "vscode"
+kind = "command"
+syntax = "code ."
+summary = "Open the current folder in VS Code"
+example = "code ."
+where = ["terminal"]
+tags = ["open in vs code", "open the editor", "edit the files"]
+lesson = "setup-01"
+source = "https://code.visualstudio.com/docs"
+checked = "1.145.3"

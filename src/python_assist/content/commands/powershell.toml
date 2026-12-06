@@ -1,0 +1,154 @@
+# Windows PowerShell 5.1 essentials. Checked on 2026-12-06.
+# Descriptions are written fresh; `source` links Microsoft's reference pages.
+
+[[command]]
+id = "ps-get-location"
+tool = "powershell"
+kind = "command"
+syntax = "Get-Location"
+aliases = ["pwd"]
+summary = "Show the folder you are in"
+example = "Get-Location"
+where = ["terminal"]
+tags = ["where am i", "current folder", "current directory"]
+lesson = "setup-01"
+source = "https://learn.microsoft.com/powershell/module/microsoft.powershell.management/get-location"
+checked = "5.1"
+
+[[command]]
+id = "ps-set-location"
+tool = "powershell"
+kind = "command"
+syntax = "Set-Location <path>"
+aliases = ["cd"]
+summary = "Move to another folder"
+details = "cd .. goes up one level. Put quotes around paths that contain spaces."
+example = 'Set-Location D:\Local\C'
+where = ["terminal"]
+tags = ["change folder", "change directory", "go to a folder", "cd"]
+lesson = "setup-01"
+source = "https://learn.microsoft.com/powershell/module/microsoft.powershell.management/set-location"
+checked = "5.1"
+
+[[command]]
+id = "ps-get-childitem"
+tool = "powershell"
+kind = "command"
+syntax = "Get-ChildItem"
+aliases = ["ls", "dir"]
+summary = "List the files and folders here"
+example = "Get-ChildItem -Recurse -Filter *.py"
+where = ["terminal"]
+tags = ["list files", "what is in this folder", "find files"]
+lesson = "setup-01"
+source = "https://learn.microsoft.com/powershell/module/microsoft.powershell.management/get-childitem"
+checked = "5.1"
+
+[[command]]
+id = "ps-new-folder"
+tool = "powershell"
+kind = "command"
+syntax = "New-Item -ItemType Directory <name>"
+aliases = ["mkdir"]
+summary = "Make a new folder"
+example = "New-Item -ItemType Directory practice"
+where = ["terminal"]
+tags = ["make a folder", "create a directory", "new folder"]
+lesson = "setup-01"
+source = "https://learn.microsoft.com/powershell/module/microsoft.powershell.management/new-item"
+checked = "5.1"
+
+[[command]]
+id = "ps-get-content"
+tool = "powershell"
+kind = "command"
+syntax = "Get-Content <file>"
+aliases = ["cat", "type"]
+summary = "Print a text file"
+example = "Get-Content README.md -TotalCount 20"
+where = ["terminal"]
+tags = ["show a file", "read a file", "print a file"]
+lesson = "setup-01"
+source = "https://learn.microsoft.com/powershell/module/microsoft.powershell.management/get-content"
+checked = "5.1"
+
+[[command]]
+id = "ps-copy-item"
+tool = "powershell"
+kind = "command"
+syntax = "Copy-Item <from> <to>"
+aliases = ["copy", "cp"]
+summary = "Copy a file or folder"
+example = "Copy-Item notes.txt notes-backup.txt"
+where = ["terminal"]
+tags = ["copy a file", "duplicate a file", "back up a file"]
+source = "https://learn.microsoft.com/powershell/module/microsoft.powershell.management/copy-item"
+checked = "5.1"
+
+[[command]]
+id = "ps-remove-item"
+tool = "powershell"
+kind = "command"
+syntax = "Remove-Item <path>"
+aliases = ["del", "rm"]
+summary = "Delete a file or folder"
+details = "It skips the Recycle Bin, so the file is gone. Add -WhatIf first to see what would be deleted."
+example = "Remove-Item old-draft.txt -WhatIf"
+where = ["terminal"]
+tags = ["delete a file", "remove a folder"]
+lesson = "setup-01"
+source = "https://learn.microsoft.com/powershell/module/microsoft.powershell.management/remove-item"
+checked = "5.1"
+
+[[command]]
+id = "ps-get-command"
+tool = "powershell"
+kind = "command"
+syntax = "Get-Command <name>"
+summary = "Show which program runs when you type a command"
+details = "Useful when the wrong program answers, such as a python that belongs to another app."
+example = "Get-Command python"
+where = ["terminal"]
+tags = ["which python", "which program runs", "where is this command"]
+lesson = "setup-01"
+source = "https://learn.microsoft.com/powershell/module/microsoft.powershell.core/get-command"
+checked = "5.1"
+
+[[command]]
+id = "ps-path"
+tool = "powershell"
+kind = "command"
+syntax = "$env:PATH -split ';'"
+summary = "List the folders Windows searches for commands, one per line"
+example = "$env:PATH -split ';'"
+where = ["terminal"]
+tags = ["path", "environment variable", "command not found"]
+lesson = "setup-01"
+source = "https://learn.microsoft.com/powershell/module/microsoft.powershell.core/about/about_environment_variables"
+checked = "5.1"
+
+[[command]]
+id = "ps-execution-policy"
+tool = "powershell"
+kind = "command"
+syntax = "Get-ExecutionPolicy -List"
+summary = "Show the script policy at each level"
+details = "If a venv's Activate.ps1 is blocked, use uv run, which needs no activation. Changing the policy is a security decision."
+example = "Get-ExecutionPolicy -List"
+where = ["terminal"]
+tags = ["execution policy", "running scripts is disabled", "activate.ps1 cannot be loaded"]
+lesson = "setup-01"
+source = "https://learn.microsoft.com/powershell/module/microsoft.powershell.security/get-executionpolicy"
+checked = "5.1"
+
+[[command]]
+id = "ps-get-help"
+tool = "powershell"
+kind = "command"
+syntax = "Get-Help <command>"
+summary = "Show help and examples for a PowerShell command"
+example = "Get-Help Get-ChildItem -Examples"
+where = ["terminal"]
+tags = ["powershell help", "how do i use this command", "examples"]
+source = "https://learn.microsoft.com/powershell/module/microsoft.powershell.core/get-help"
+checked = "5.1"
