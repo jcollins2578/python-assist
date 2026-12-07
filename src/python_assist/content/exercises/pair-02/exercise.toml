@@ -1,0 +1,20 @@
+id = "pair-02"
+title = "A retry decorator, tests first"
+lesson = "pair-02"
+notebook = "decorators"
+module = "retrying.py"
+task = """
+This time the tests come first and are the whole specification: open `test_retrying.py`,
+next to your file, and read every test before you write a line. Then write the decorator
+in `retrying.py` until they all pass:
+
+`retry(times, on=(ConnectionError,), wait=0.0, sleep=time.sleep)` returns a decorator.
+The decorated function is called up to `times` times while it raises one of the errors in
+`on`, waiting `wait` seconds (by calling `sleep`) between tries. Read the tests for the
+rest: what is raised, what is returned, when it gives up, and what it refuses.
+"""
+hints = [
+    "A decorator with settings has three layers: `def retry(...)` returns `def decorator(function)`, which returns `def wrapper(*args, **kwargs)`. Put `@functools.wraps(function)` on the wrapper.",
+    "In the wrapper, loop `for attempt in range(1, times + 1):` with `try: return function(*args, **kwargs)` and `except on:`. On the last attempt, `raise` again; otherwise call `sleep(wait)`.",
+    "Check `times` in `retry` itself, before building the decorator: `if times < 1: raise ValueError(...)`. That is why one test expects the error before the function is ever called.",
+]

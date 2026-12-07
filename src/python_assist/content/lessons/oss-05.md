@@ -2,7 +2,8 @@
 id = "oss-05"
 track = "open-source"
 title = "A README and a contributor guide"
-minutes = 25
+minutes = 35
+exercise = "oss-05"
 +++
 
 The README is your project's front door. In a few seconds a visitor decides whether it does
@@ -33,6 +34,14 @@ In `parcel-tools`:
   what happened, the versions.
 - A pull request template is a checklist: tests, lint, changelog.
 - The README goes stale quietly. Check it at every release.
+
+## Practice
+
+```text
+pyassist practice oss-05
+```
+
+Check a README: list its headings while skipping code, find the sections it is missing, and pull out its first sentence.
 
 ## Check yourself
 

@@ -285,3 +285,33 @@ tags = ["publish a release", "release notes", "github release", "ship a version"
 lesson = "oss-10"
 source = "https://cli.github.com/manual/gh_release_create"
 checked = "2.98.0"
+
+# Reviewing and protecting changes (Track 4) ------------------------------------------------
+
+[[command]]
+id = "git-add-patch"
+tool = "git"
+kind = "command"
+syntax = "git add -p"
+summary = "Stage changes one piece at a time, answering y or n for each"
+details = "A good way to review Claude's changes: you read every hunk before it goes into a commit. Answer ? to see the other choices, such as s to split a hunk."
+example = "git add -p"
+where = ["terminal"]
+tags = ["review changes", "stage part of a file", "partial commit", "hunk by hunk"]
+lesson = "pair-03"
+source = "https://git-scm.com/docs/git-add"
+checked = "2.51.0"
+
+[[command]]
+id = "git-rm-cached"
+tool = "git"
+kind = "command"
+syntax = "git rm --cached <file>"
+summary = "Stop tracking a file but keep it on disk, such as a .env committed by mistake"
+details = "List it in .gitignore as well. It stays in earlier commits, so replace any secret it held."
+example = "git rm --cached .env"
+where = ["terminal"]
+tags = ["untrack a file", "committed a secret", "remove from git", "stop tracking"]
+lesson = "pair-05"
+source = "https://git-scm.com/docs/git-rm"
+checked = "2.51.0"

@@ -1,0 +1,20 @@
+id = "cc-05"
+title = "CLAUDE.md imports"
+lesson = "cc-05"
+module = "claude_md.py"
+task = """
+A CLAUDE.md can pull in other files with `@path`, such as `@docs/setup.md`. Claude Code
+skips `@` inside code: in inline code spans between backticks, and in fenced code blocks
+between lines of three backticks. Write two functions in `claude_md.py`:
+
+- `imports(text)` returns the imported paths, without the `@`, in order. An import starts
+  with `@` at the start of a line or after a space, and runs to the next space. An `@`
+  inside a word, as in an email address, is not an import; nor is one in code.
+- `too_long(text, limit=200)` returns `True` when the text has more lines than `limit`:
+  a long CLAUDE.md costs context in every session.
+"""
+hints = [
+    "Walk the lines and keep a flag `in_code`: a line that starts with three backticks (after `strip()`) flips it, and lines inside are skipped.",
+    "Remove inline code spans before looking: `re.sub(r\"`[^`]*`\", \"\", line)` deletes everything between pairs of backticks.",
+    "`re.findall(r\"(?<!\\S)@(\\S+)\", line)` finds an `@` that has no letter right before it, and takes everything up to the next space. For `too_long`, `len(text.splitlines()) > limit`.",
+]

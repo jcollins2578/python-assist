@@ -4,8 +4,25 @@ All notable changes to Python Assist. Versions follow [semantic versioning](http
 
 ## Unreleased
 
-v0.5, parts 1 and 2 of 4: Tracks 1, 2 and 3 are complete. In all: 36 lessons, 20
-exercises, 23 notebooks, 12 build patterns, 82 review cards and 117 command entries.
+v0.5, parts 1 and 2 of 4 and the first half of part 3: all five tracks are complete. In
+all: 42 lessons, 30 exercises, 30 notebooks, 12 build patterns, 95 review cards and 120
+command entries.
+
+### Part 3, first half: Track 4
+
+- Track 4, Python with Claude Code: lessons pair-01 to pair-06 on planning before building,
+  tests first, reviewing Claude's changes, debugging from a traceback, keeping secrets safe,
+  and changing code you did not write. Each has an exercise that practises the habit on a
+  Python idea: a plan read with a generator, a retry decorator written from its tests, a
+  diff reviewer with an enum, three planted bugs, secrets from the environment, and a
+  refactor checked against the legacy code on many inputs.
+- Four more exercises for lessons that had none: CLAUDE.md imports (cc-05), skill files
+  (cc-09), project and package names (oss-01), and README sections (oss-05).
+- Seven new notebooks: iterators and generators, decorators, context managers, enums,
+  debugging, logging and type hints.
+- A Track 4 deck of 13 cards, and command entries for `python -m pdb`, `git add -p` and
+  `git rm --cached`.
+- `pyassist new` now lists `.env` in `.gitignore`, so a file of real keys stays off GitHub.
 
 ### Part 2: Track 3 and the build patterns
 

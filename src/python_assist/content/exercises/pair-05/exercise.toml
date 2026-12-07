@@ -1,0 +1,27 @@
+id = "pair-05"
+title = "Secrets from the environment"
+lesson = "pair-05"
+notebook = "context-managers"
+module = "secret_settings.py"
+support = ["example.env"]
+task = """
+Keys and passwords belong in the environment, never in code. Write four functions in
+`secret_settings.py`. `example.env`, next to your file, shows the `.env` format, and
+`MissingSecret`, the error for a secret that is not set, is there already.
+
+- `read_env_file(path)` reads `NAME=value` lines into a dictionary. Blank lines and lines
+  starting with `#` are skipped, so are lines without `=`. Spaces around the name and the
+  value are removed, and so are quotes around the value, `"like this"` or `'this'`.
+- `get_secret(name, environ=None)` returns the value of an environment variable from
+  `environ`, or from `os.environ` when it is `None`. If it is missing or empty, it raises
+  `MissingSecret` with a message that names the variable.
+- `mask(secret)` shows only the last four characters: `"****7890"`. A secret of eight
+  characters or fewer becomes just `"****"`.
+- `redact(text, secrets)` replaces every secret that appears in `text` with its mask,
+  so the text is safe to log or share.
+"""
+hints = [
+    "In `read_env_file`, `line.partition(\"=\")` splits at the first `=` only. `.strip()` both parts, then, if the value starts and ends with the same quote, keep `value[1:-1]`.",
+    "In `get_secret`, start with `if environ is None: environ = os.environ`. Then `value = environ.get(name, \"\")`, and `raise MissingSecret(f\"set {name} ...\")` when it is empty.",
+    "`mask` is `\"****\" + secret[-4:]` for long secrets. In `redact`, replace the longest secrets first (`sorted(secrets, key=len, reverse=True)`), so a short secret inside a long one cannot spoil it.",
+]

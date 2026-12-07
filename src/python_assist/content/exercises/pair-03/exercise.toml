@@ -1,0 +1,27 @@
+id = "pair-03"
+title = "Review a diff"
+lesson = "pair-03"
+notebook = "enums"
+module = "review.py"
+task = """
+`git diff` shows a change as a **unified diff**. Write a small reviewer in `review.py` that
+flags what should not be committed.
+
+In a diff, `+++ b/path` names the changed file, and a hunk header such as
+`@@ -10,4 +12,6 @@` says the hunk starts at line 12 of the new file. Below it, lines
+starting with `+` were added, `-` removed, and a space were left as they were. Added and
+unchanged lines count towards the new file's line numbers; removed ones do not.
+
+- `Problem` is a `StrEnum` with three members: `BREAKPOINT = "breakpoint() left in"`,
+  `PRINT = "print() left in"` and `SECRET = "a secret in the code"`.
+- `added_lines(diff)` returns `(path, line_number, text)` for every added line, where
+  `text` is the line without its `+`.
+- `review(diff)` checks each added line and returns `"path:line: problem"` for each
+  problem: `breakpoint()` in it, `print(` in it, or a secret: one of `api_key`, `password`,
+  `secret` or `token` (in any case) followed by `=` and a quoted value.
+"""
+hints = [
+    "Keep a current path and a line counter. A line starting with `+++ b/` sets the path; `@@` sets the counter: `int(line.split(\"+\")[1].split(\",\")[0].split()[0])` reads the 12 out of `@@ -10,4 +12,6 @@`.",
+    "Then, for each line: `+` (but not `+++`) is added at the counter, which then goes up by one; a space also moves the counter on; `-` leaves it where it is.",
+    "For secrets, `re.search(r\"(api_key|password|secret|token)\\s*=\\s*['\\\"]\", text, re.IGNORECASE)`. Report the problems in the order BREAKPOINT, PRINT, SECRET, with `f\"{path}:{number}: {problem}\"`.",
+]

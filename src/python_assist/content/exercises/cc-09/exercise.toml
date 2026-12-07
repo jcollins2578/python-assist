@@ -1,0 +1,24 @@
+id = "cc-09"
+title = "Read a skill file"
+lesson = "cc-09"
+module = "skill_file.py"
+task = """
+A skill is a `SKILL.md` file: YAML front matter between two `---` lines, then the
+instructions. Write three functions in `skill_file.py`:
+
+- `split_front_matter(text)` returns `(front_matter, body)`: the YAML read with
+  `yaml.safe_load` as a dictionary, and the instructions after it with no blank lines at
+  either end. Text that does not start with a `---` line has no front matter: `({}, the
+  whole text stripped)`.
+- `problems(text)` returns what is wrong, as sentences containing these words, in this
+  order: "front matter" when there is none, "description" when there is no description
+  or it is empty, "instructions" when the body is empty. A good skill gives `[]`.
+- `command_name(path)` returns the command that runs the skill, from its folder's name:
+  `.claude/skills/explain-failure/SKILL.md` gives `"/explain-failure"`. A file not named
+  `SKILL.md` raises a `ValueError`.
+"""
+hints = [
+    "`lines = text.splitlines()`. If `lines` starts with `\"---\"`, look for the next `\"---\"` line: `lines.index(\"---\", 1)`. Everything between is YAML; everything after is the body.",
+    "`yaml.safe_load` gives `None` for empty YAML, so use `yaml.safe_load(...) or {}`. Join the body lines back with `\"\\n\"` and `.strip()` the result.",
+    "`Path(path).name` is the file name and `Path(path).parent.name` the folder's: `f\"/{folder}\"`.",
+]

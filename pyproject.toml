@@ -52,6 +52,8 @@ select = ["E", "F", "I", "B", "UP", "W"]
 "src/python_assist/content/notebooks/*.py" = ["B018", "B905", "E501"]
 # A starter imports the modules its task needs before your code uses them.
 "src/python_assist/content/exercises/*/starter.py" = ["F401"]
+# pair-04's starter has bugs on purpose, one of them a shared default list.
+"src/python_assist/content/exercises/pair-04/starter.py" = ["F401", "B006"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

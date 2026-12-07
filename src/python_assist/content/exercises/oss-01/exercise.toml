@@ -1,0 +1,23 @@
+id = "oss-01"
+title = "Project and package names"
+lesson = "oss-01"
+notebook = "packages"
+module = "names.py"
+task = """
+A project has two names: the one people install, such as `parcel-tools`, and the one Python
+imports, `parcel_tools`. Write three functions in `names.py` that follow the rules
+packaging tools use:
+
+- `is_valid(name)` is `True` for a project name made of letters, digits, `.`, `_` and `-`,
+  which starts and ends with a letter or a digit.
+- `normalize(name)` gives the form used to compare names: lower case, with every run of
+  `.`, `_` and `-` turned into a single `-`. `Parcel_Tools` and `parcel.tools` are both
+  `parcel-tools`.
+- `import_name(name)` gives the package's folder name in `src`, as `uv init --package`
+  makes it: lower case, with every run of `.`, `_` and `-` turned into a single `_`.
+"""
+hints = [
+    "`re.fullmatch(pattern, name)` checks the whole name. Letters and digits are `[A-Za-z0-9]`; the middle may also hold `.`, `_` and `-`: `[A-Za-z0-9._-]*`. Make the middle and last part optional so one character is valid.",
+    "`re.sub(r\"[-_.]+\", \"-\", name)` replaces each run of those characters with one dash; add `.lower()`.",
+    "`import_name` is the same with `\"_\"` instead of `\"-\"`. Check it on `\"Parcel--Tools\"`: it should give `\"parcel_tools\"`.",
+]

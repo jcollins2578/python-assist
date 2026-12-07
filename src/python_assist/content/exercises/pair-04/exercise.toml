@@ -1,0 +1,23 @@
+id = "pair-04"
+title = "Three bugs"
+lesson = "pair-04"
+notebook = "debugging"
+module = "parcel_stats.py"
+task = """
+`parcel_stats.py` is finished code with three bugs in it. Nothing in it says where they
+are. Find and fix them the way lesson pair-04 describes: run the checks, read each
+failure, reproduce it at Python's prompt or with `breakpoint()`, then change as little
+as you can.
+
+What the functions should do:
+
+- `largest(acres, count)` returns the `count` largest values, largest first.
+- `average(acres)` returns the mean, including the decimals, or `0.0` for an empty list.
+- `note(parcel_id, text, notes=None)` adds `"parcel_id: text"` to the list `notes` and
+  returns it; called without `notes`, it starts a new, empty list every time.
+"""
+hints = [
+    "Run `pyassist check` and read the three failures from the bottom up. Each check's message shows what it expected next to what it got.",
+    "One bug is in a slice, one in a division, and one in a default value. Which operator gives `2` for `5 // 2`, and `2.5` for `5 / 2`?",
+    "A default such as `notes=[]` is made once, when the function is defined, and every call shares it. Use `notes=None`, then `if notes is None: notes = []` inside.",
+]

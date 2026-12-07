@@ -81,14 +81,14 @@ def test_prepare_keeps_your_work_until_you_ask_for_a_fresh_start():
 def test_exercises_follow_the_lessons():
     assert [exercise.id for exercise in practice.ordered(CONTENT)] == [
         *(f"py-{number:02d}" for number in range(1, 13)),
+        "cc-05",
         "cc-08",
+        "cc-09",
         "cc-10",
+        "oss-01",
         "oss-02",
-        "oss-06",
-        "oss-07",
-        "oss-08",
-        "oss-09",
-        "oss-10",
+        *(f"oss-{number:02d}" for number in range(5, 11)),
+        *(f"pair-{number:02d}" for number in range(1, 7)),
     ]
     assert practice.next_exercise(CONTENT, {"py-01"}).id == "py-02"
     assert practice.find(CONTENT, "3").id == "py-03"

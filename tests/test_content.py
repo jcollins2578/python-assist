@@ -49,8 +49,13 @@ def test_track_zero_has_four_lessons():
     assert len(setup.lessons) == 4
 
 
-def test_twenty_three_concept_notebooks_or_more():
-    assert len(CONTENT.notebooks) >= 23
+def test_thirty_concept_notebooks_or_more():
+    assert len(CONTENT.notebooks) >= 30
+
+
+def test_thirty_exercises_and_120_command_entries():
+    assert len(CONTENT.exercises) >= 30
+    assert len(CONTENT.commands) >= 120
 
 
 def test_no_notebook_file_hides_a_real_module():
@@ -80,6 +85,12 @@ def test_track_three_has_ten_lessons():
     assert len(open_source.lessons) == 10
 
 
+def test_track_four_has_six_lessons_with_exercises():
+    together = next(track for track in CONTENT.tracks if track.number == 4)
+    assert len(together.lessons) == 6
+    assert all(CONTENT.lessons[lesson_id].exercise for lesson_id in together.lessons)
+
+
 def test_no_example_passes_a_bare_empty_argument():
     """Windows PowerShell 5.1 drops "" before a program sees it; write '""' instead."""
     for command in CONTENT.commands:
@@ -91,10 +102,10 @@ def test_every_exercise_has_at_least_two_hints():
         assert len(exercise.hints) >= 2, exercise.id
 
 
-def test_review_cards_cover_tracks_zero_to_three():
+def test_review_cards_cover_every_track():
     tracks = {deck.track for deck in CONTENT.decks}
-    assert {"setup", "python", "claude-code", "open-source"} <= tracks
-    assert sum(len(deck.cards) for deck in CONTENT.decks) >= 80
+    assert {track.id for track in CONTENT.tracks} <= tracks
+    assert sum(len(deck.cards) for deck in CONTENT.decks) >= 95
 
 
 @pytest.mark.parametrize("notebook", CONTENT.notebooks, ids=lambda notebook: notebook.id)

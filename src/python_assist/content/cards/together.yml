@@ -1,0 +1,45 @@
+# Review cards for Track 4 (Python with Claude Code), lessons pair-01 to pair-06.
+# Habits and traps worth remembering, not things you can look up in a second.
+
+track: together
+deck: "Python Assist::Track 4 Python with Claude Code"
+
+cards:
+  - q: "Why ask for a plan before any code changes?"
+    a: A plan is cheap to change and code is not. Correct the approach while nothing is built.
+
+  - q: "What makes a good definition of done for a task?"
+    a: Checks you can run, such as a test that passes, an output, or a page that shows the change.
+
+  - q: "Why watch a new test fail before writing the code?"
+    a: A test you have never seen fail may not be able to fail at all.
+
+  - q: "Claude changed a test so it passes. What now?"
+    a: Undo that change. Tests define what working means; change one only on purpose, yourself.
+
+  - q: "A diff is too big to read carefully. What do you do?"
+    a: Ask for the change in smaller steps. Never commit what you cannot explain.
+
+  - q: "What does git add -p let you do?"
+    a: Stage a change piece by piece, so you read every hunk before it is committed.
+
+  - q: "What two things should a bug report to Claude include?"
+    a: The full traceback and the input that fails, plus what you expected instead.
+
+  - q: "How do you start a script stopped in the debugger?"
+    a: "uv run python -m pdb script.py, or put breakpoint() on the line to stop at."
+
+  - q: "A key was committed last month and deleted today. Is that enough?"
+    a: No. It is still in the history of every clone. Revoke it and make a new one.
+
+  - q: "How do you keep Claude's file tools from reading .env?"
+    a: "A deny rule, Read(./.env), added with /permissions or in .claude/settings.json."
+
+  - q: "What does uv run --env-file .env do?"
+    a: Runs the command with the variables from .env set, without them ever being in code.
+
+  - q: "What is a characterization test?"
+    a: A test that records what code does today, right or wrong, before you change it.
+
+  - q: "Why keep refactoring and changing behaviour in separate steps?"
+    a: A refactor must leave every test green; a behaviour change needs new tests. Mixed, neither can be checked.

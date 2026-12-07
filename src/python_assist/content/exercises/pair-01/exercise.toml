@@ -1,0 +1,21 @@
+id = "pair-01"
+title = "Plan progress"
+lesson = "pair-01"
+notebook = "generators"
+module = "plan.py"
+task = """
+A plan in Markdown is a checklist: `- [ ] to do` and `- [x] done`, as in Python Assist's own
+`docs` checklists. Write three functions in `plan.py`:
+
+- `tasks(markdown)` is a **generator**: it yields `(done, text)` for each checklist line, in
+  order, where `done` is `True` for `[x]` or `[X]`. A line may be indented, and may start
+  with `*` instead of `-`. Other lines are skipped. `text` has no spaces at either end.
+- `progress(markdown)` returns `(done, total)`: how many tasks are ticked, out of how many.
+- `next_task(markdown)` returns the text of the first task not yet done, or `None` when
+  everything is.
+"""
+hints = [
+    "Loop over `markdown.splitlines()`, `strip()` each line, and look for one that starts with `\"- [\"` or `\"* [\"`. The character at position 3 is the mark: a space, `x` or `X`.",
+    "`yield (mark in \"xX\", line[5:].strip())` hands out one task and pauses until the caller asks for the next. A function with `yield` in it is a generator, so don't build a list.",
+    "`progress` and `next_task` can both loop over `tasks(markdown)`: count with `sum(1 for done, _ in ...)`, and in `next_task` return the first text whose `done` is `False`.",
+]

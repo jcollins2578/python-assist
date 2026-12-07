@@ -1,0 +1,23 @@
+id = "oss-05"
+title = "Check a README"
+lesson = "oss-05"
+module = "readme_check.py"
+task = """
+Write a small README checker in `readme_check.py`, for Markdown files like the ones
+`pyassist new` writes:
+
+- `headings(markdown)` returns `(level, text)` for each heading, in order: `# Title` is
+  level 1, `## Install` level 2, up to six `#`. A heading needs a space after its `#`s.
+  Lines inside fenced code blocks (between lines that start with three backticks) are
+  code, so a `# comment` there is not a heading.
+- `missing_sections(markdown, required=("Install", "Use", "License"))` returns the required
+  sections that have no level-2 heading, comparing without regard to case.
+- `first_sentence(markdown)` returns the start of the first line of ordinary text: not a
+  heading, not blank, not code. It stops after the first `. ` (keeping the full stop), or
+  at the end of the line.
+"""
+hints = [
+    "Keep a flag `in_code`, flipped by lines that start with three backticks. Outside code, `re.match(r\"(#{1,6}) (.+)\", line)` finds a heading: `len(match.group(1))` is its level, `match.group(2).strip()` its text.",
+    "For `missing_sections`, collect the level-2 headings in lower case, then keep each required name whose `.lower()` is not among them.",
+    "In `first_sentence`, `text.find(\". \")` gives the position of the first full stop followed by a space, or `-1` when there is none. Slice up to it, plus one for the stop.",
+]

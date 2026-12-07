@@ -15,7 +15,8 @@ NAME = re.compile(r"^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$")
 KIT_PATTERNS = ("license", "ci", "tests")
 KIT_TEMPLATES = ("README.md", "CLAUDE.md", "CHANGELOG.md", ".gitattributes")
 DEV_TOOLS = ("pytest", "ruff")
-GITIGNORE_EXTRA = (".pytest_cache/", ".ruff_cache/")
+# Tool caches, and .env: the file that holds real keys and passwords stays off GitHub.
+GITIGNORE_EXTRA = (".pytest_cache/", ".ruff_cache/", ".env")
 
 Announce = Callable[[str], None]
 Run = Callable[[list[str], Path], int]
@@ -111,7 +112,7 @@ def create(
     missing = [line for line in GITIGNORE_EXTRA if line not in lines]
     if missing:
         gitignore.write_text("\n".join([*lines, *missing]) + "\n", encoding="utf-8", newline="\n")
-        announce(".gitignore (tool caches added)")
+        announce(".gitignore (tool caches and .env added)")
 
     if run([uv, "add", "--dev", *DEV_TOOLS], root) != 0:
         warn("uv add did not finish; run `uv add --dev pytest ruff` once you are online")

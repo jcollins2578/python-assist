@@ -39,7 +39,7 @@ lessons = [
 id = "together"
 number = 4
 title = "Python with Claude Code"
-lessons = []
+lessons = ["pair-01", "pair-02", "pair-03", "pair-04", "pair-05", "pair-06"]
 
 [[notebook]]
 id = "variables"
@@ -204,3 +204,52 @@ title = "Regular expressions"
 group = "Data handling"
 file = "notebooks/regular_expressions.py"
 summary = "Try patterns on live text: find ids, pull out the parts of a version, match whole words."
+
+[[notebook]]
+id = "generators"
+title = "Iterators and generators"
+group = "Intermediate"
+file = "notebooks/generators_iterators.py"
+summary = "Hand out values one at a time with yield, and see why an endless generator is fine."
+
+[[notebook]]
+id = "decorators"
+title = "Decorators"
+group = "Intermediate"
+file = "notebooks/function_decorators.py"
+summary = "Wrap functions to log, retry or cache them, and keep their names with functools.wraps."
+
+[[notebook]]
+id = "context-managers"
+title = "Context managers"
+group = "Intermediate"
+file = "notebooks/context_managers.py"
+summary = "Set something up and always tidy up with with, even when the block fails."
+
+[[notebook]]
+id = "enums"
+title = "Enums"
+group = "Reliable code"
+file = "notebooks/enumerations.py"
+summary = "Name a fixed set of choices once, refuse anything else, and decide with match."
+
+[[notebook]]
+id = "debugging"
+title = "Debugging"
+group = "Reliable code"
+file = "notebooks/debugging_code.py"
+summary = "Find a bad row by halving the input, read two errors in one traceback, and step with pdb."
+
+[[notebook]]
+id = "logging"
+title = "Logging"
+group = "Reliable code"
+file = "notebooks/logging_basics.py"
+summary = "Choose a level and a format, and see which messages get through."
+
+[[notebook]]
+id = "type-hints"
+title = "Type hints"
+group = "Reliable code"
+file = "notebooks/type_hints.py"
+summary = "Read and write hints, and see the wrong answer Python allows without them."

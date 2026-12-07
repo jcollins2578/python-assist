@@ -1,0 +1,25 @@
+id = "pair-06"
+title = "Refactor without changing what it does"
+lesson = "pair-06"
+notebook = "type-hints"
+module = "fees.py"
+support = ["legacy_fees.py"]
+task = """
+`legacy_fees.py`, next to your file, works, but it is hard to read: one-letter names,
+nested `if`s, numbers with no names. Rewrite it in `fees.py` as clear code that gives
+exactly the same answers:
+
+- `permit_fee(acres, zoning, rush=False)` returns the same fee as
+  `legacy_fees.calc(acres, zoning, rush)` for every input, with type hints on every
+  parameter and the return value.
+- Give the numbers names, such as `RUSH_FACTOR = 1.5` and `MAXIMUM_FEE = 5000`.
+- Do not import or call `legacy_fees` from `fees.py`: the checks compare the two.
+
+Read the legacy code first and write down, in a comment or a test, what it does for each
+zoning, before you change anything.
+"""
+hints = [
+    "Start by describing the behaviour: residential (R-1 or R-2) is 150, plus 75 for every acre after the first; C-1 is 400 plus 120 an acre; anything else is 200, plus 10 an acre after the first 10.",
+    "Then the two rules that apply to every fee: rush multiplies by 1.5, and no fee is more than 5000. The result is rounded to cents. Keep the order the legacy code uses: rush first, then the cap.",
+    "A small dictionary or a few `if` branches with named constants both work. Check one case at a time at Python's prompt: `legacy_fees.calc(10.5, \"AG\", True)` next to `fees.permit_fee(10.5, \"AG\", True)`.",
+]

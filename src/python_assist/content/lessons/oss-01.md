@@ -2,7 +2,8 @@
 id = "oss-01"
 track = "open-source"
 title = "How a Python project is laid out"
-minutes = 30
+minutes = 40
+exercise = "oss-01"
 notebooks = ["packages", "pyproject"]
 commands = ["uv-init-package", "uv-sync", "uv-run"]
 +++
@@ -42,6 +43,14 @@ pyassist explore pyproject
   committed.
 - `README.md`, `LICENSE`, `CHANGELOG.md`, `CLAUDE.md` and `.github/workflows/` are the
   open-source kit: the rest of this track explains each one.
+
+## Practice
+
+```text
+pyassist practice oss-01
+```
+
+Turn a project's name into the forms packaging tools compare and the package name Python imports, and tell valid names from invalid ones.
 
 ## Check yourself
 

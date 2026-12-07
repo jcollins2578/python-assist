@@ -361,3 +361,19 @@ tags = ["fix lint errors", "remove unused imports", "clean up the code", "auto f
 lesson = "oss-03"
 source = "https://docs.astral.sh/ruff/linter/#fixes"
 checked = "0.17.6"
+
+# Working with Claude Code (Track 4) --------------------------------------------------------
+
+[[command]]
+id = "python-pdb"
+tool = "python"
+kind = "command"
+syntax = "uv run python -m pdb <script.py>"
+summary = "Run a script in the debugger, stopped before its first line"
+details = "At the (Pdb) prompt, n runs the next line, s steps into a call, p shows a value, c carries on and q quits. A breakpoint() line in your code stops there instead."
+example = "uv run python -m pdb report.py parcels.csv"
+where = ["terminal"]
+tags = ["debugger", "step through code", "pdb", "breakpoint", "find a bug"]
+lesson = "pair-04"
+source = "https://docs.python.org/3/library/pdb.html"
+checked = "3.14.6"
