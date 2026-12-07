@@ -4,9 +4,17 @@ All notable changes to Python Assist. Versions follow [semantic versioning](http
 
 ## Unreleased
 
-v0.5, parts 1 and 2 of 4 and the first half of part 3: all five tracks are complete. In
-all: 42 lessons, 30 exercises, 30 notebooks, 12 build patterns, 95 review cards and 120
-command entries.
+v0.5, parts 1 to 3 of 4: all five tracks are complete. In all: 42 lessons, 30 exercises,
+36 notebooks, 12 build patterns, 95 review cards and 120 command entries.
+
+### Part 3, second half: applications and `pyassist concepts`
+
+- `pyassist concepts <file>`: lists the Python concepts a real file uses, in the order they
+  first appear, with their lines, the notebook that explains each, and the first lesson
+  that uses it. The file is read with `ast`, Python's own parser, so nothing in it runs.
+- Six new notebooks: closures and scope, running other programs, HTTP requests, a small web
+  API, async code, and terminal interfaces with Rich. The HTTP and API notebooks start a
+  small service on this computer, so they work offline.
 
 ### Part 3, first half: Track 4
 

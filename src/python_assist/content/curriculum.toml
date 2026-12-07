@@ -253,3 +253,45 @@ title = "Type hints"
 group = "Reliable code"
 file = "notebooks/type_hints.py"
 summary = "Read and write hints, and see the wrong answer Python allows without them."
+
+[[notebook]]
+id = "closures"
+title = "Closures and scope"
+group = "Intermediate"
+file = "notebooks/closures_scope.py"
+summary = "Make functions that remember their settings, change them with nonlocal, and dodge the loop trap."
+
+[[notebook]]
+id = "subprocesses"
+title = "Running other programs"
+group = "Applications"
+file = "notebooks/running_programs.py"
+summary = "Start a program with subprocess.run, read what it prints, and check its exit code."
+
+[[notebook]]
+id = "http-requests"
+title = "HTTP requests"
+group = "Applications"
+file = "notebooks/http_requests.py"
+summary = "Ask a small web service for JSON, read status codes, build queries, and time out."
+
+[[notebook]]
+id = "web-api"
+title = "A small web API"
+group = "Applications"
+file = "notebooks/web_api.py"
+summary = "Run a parcel API with GET, POST and DELETE, and see which status code each answer uses."
+
+[[notebook]]
+id = "async"
+title = "Async code"
+group = "Applications"
+file = "notebooks/async_code.py"
+summary = "Wait for many slow things at once with async and await, and time the difference."
+
+[[notebook]]
+id = "terminal"
+title = "Terminal interfaces"
+group = "Applications"
+file = "notebooks/terminal_output.py"
+summary = "Draw tables, colour and links in the terminal with Rich, as Python Assist does."

@@ -23,6 +23,7 @@ from python_assist import (
     __version__,
     anki,
     bridge,
+    concepts,
     doctor,
     lessons,
     notebooks,
@@ -278,6 +279,55 @@ def explore(
         "[dim]Change any cell and the cells that use it run again. Stop with Ctrl+C.[/dim]"
     )
     raise typer.Exit(notebooks.launch(copy, headless=headless, port=port))
+
+
+@app.command("concepts")
+def concepts_command(
+    file: Annotated[Path, typer.Argument(help="A Python file to read. Nothing in it runs.")],
+    lines: Annotated[int, typer.Option(help="How many line numbers to show for each.")] = 4,
+) -> None:
+    """List the Python ideas a file uses, with the notebook that explains each one."""
+    if not file.is_file():
+        console.print(f"{escape(str(file))} is not a file.")
+        raise typer.Exit(2)
+    content = packaged()
+    by_id = {notebook.id: notebook for notebook in content.notebooks}
+    first_lesson: dict[str, str] = {}
+    for lesson in content.lessons.values():
+        for notebook_id in lesson.notebooks:
+            first_lesson.setdefault(notebook_id, lesson.id)
+    try:
+        uses = concepts.scan(file.read_text(encoding="utf-8", errors="replace"))
+    except SyntaxError as error:
+        console.print(
+            f"[red]{escape(file.name)} is not valid Python[/red]: line {error.lineno}, "
+            f"{escape(str(error.msg))}"
+        )
+        raise typer.Exit(1) from error
+    shown = [use for use in uses if use.concept in by_id]
+    if not shown:
+        console.print(f"No Python concepts found in {escape(file.name)}.")
+        return
+    table = Table(box=None, header_style="bold", padding=(0, 2, 0, 0), pad_edge=False)
+    table.add_column("Concept", style="bold cyan", no_wrap=True)
+    table.add_column("Lines", overflow="fold")
+    table.add_column("Explore it", style="dim", no_wrap=True)
+    table.add_column("Lesson", style="dim", no_wrap=True)
+    for use in shown:
+        listed = ", ".join(map(str, use.lines[:lines]))
+        if len(use.lines) > lines:
+            listed += f" and {len(use.lines) - lines} more"
+        table.add_row(
+            escape(by_id[use.concept].title),
+            listed,
+            f"pyassist explore {use.concept}",
+            first_lesson.get(use.concept, ""),
+        )
+    console.print(
+        f"[bold]{escape(file.name)}[/bold] uses {len(shown)} Python concepts, "
+        "in the order they first appear:"
+    )
+    console.print(table)
 
 
 # Practice ---------------------------------------------------------------------------------

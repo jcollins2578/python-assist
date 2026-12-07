@@ -31,7 +31,9 @@ $env:UV_CACHE_DIR = 'D:\Local\uv-cache'
   behind `check`), `explain.py` (error advice), `runner.py` (`try --watch`), `anki.py`
   (card export), `patterns.py` (`add`), `projects.py` (`new`), `doctor.py`, `paths.py`,
   `bridge.py` (`ask`: `claude -p` with no tools or MCP servers, the tutor rules as the whole
-  system prompt, the answer read from the streamed messages) and `sync.py` (`sync`).
+  system prompt, the answer read from the streamed messages), `sync.py` (`sync`) and
+  `concepts.py` (`concepts`: reads a file with `ast`, so nothing runs, and maps imports and
+  syntax to notebook ids; a test checks every id it can name is a notebook).
 - `src/python_assist/content/`: `curriculum.toml` (the single source of truth for tracks,
   lessons and notebooks), `commands/*.toml`, `lessons/*.md`, `notebooks/*.py`,
   `exercises/<id>/`, `cards/*.yml`, `patterns/<id>/` (plus `_skeleton`), `templates/project/`,
