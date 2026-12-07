@@ -2,6 +2,28 @@
 
 All notable changes to Python Assist. Versions follow [semantic versioning](https://semver.org/).
 
+## Unreleased
+
+v0.5, part 1 of 4: Tracks 1 and 2 are complete.
+
+- Track 1 has all 12 lessons. py-07 to py-12 add errors and exceptions, files and folders,
+  modules and scripts, classes and dataclasses, testing with pytest, and a command-line
+  tool, each with a checked exercise.
+- In exercise py-11 you write the tests. The checks run them against the real module and
+  against four copies with one bug each: good tests pass on the first and fail on every copy.
+- Exercises can ship support files (`support` in `exercise.toml`), copied next to your file
+  with the checks.
+- Track 2, Claude Code: lessons cc-01 to cc-10 in a practice project, from a first session to
+  settings, hooks and MCP servers. Two have Python exercises: reading a streamed `claude -p`
+  reply (cc-08) and a PreToolUse hook that guards `.env` files and recursive deletes (cc-10).
+- Five new notebooks: modules, classes, dataclasses, testing and command-line tools (15 in
+  all).
+- 27 new review cards (67 in all), including a Track 2 deck.
+- 12 new command entries (107 in all). The Claude Code entries now point at the Track 2
+  lesson that teaches them.
+- Fixed: the `claude -p --tools ""` example did not work in Windows PowerShell 5.1, which
+  drops an empty argument. It now uses `'""'`, and a content test checks every example.
+
 ## 0.4.0 (2026-12-06)
 
 Ask and sync.

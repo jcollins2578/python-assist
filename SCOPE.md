@@ -5,8 +5,9 @@ Copied from the Claude Doc "Python Assist — scope"
 diagrams appear here as a list (architecture, section 5) and a table (plan, section 7).
 
 **Status:** on 6 December 2026 the build was approved with the recommended answer to every
-decision in section 8. v0.1 to v0.4 were finished that day (checklists in `docs/`). Next is
-v0.5, the full curriculum; D1, the capstone app, is still to be chosen.
+decision in section 8. v0.1 to v0.4 were finished that day (checklists in `docs/`), and so
+was part 1 of v0.5, the full curriculum: Tracks 1 and 2. Parts 2 to 4 follow, paced to your
+progress; D1, the capstone app, is still to be chosen.
 
 ## 1. Summary
 

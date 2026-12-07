@@ -1,0 +1,26 @@
+id = "cc-08"
+title = "Read Claude's streamed reply"
+lesson = "cc-08"
+module = "reply.py"
+support = ["stream.jsonl"]
+task = """
+`claude -p --output-format stream-json --verbose` prints one JSON object per line while it
+works. `stream.jsonl`, next to your file, is an example. Write four functions in `reply.py`
+that read text like it:
+
+- `events(text)` returns the lines as a list of dictionaries. Skip blank lines, and lines
+  that are not JSON objects.
+- `answer(text)` returns the answer: the `text` of every content block of type `"text"`
+  in the events of type `"assistant"`, joined with a blank line (`"\\n\\n"`).
+- `tools_used(text)` returns the `name` of every content block of type `"tool_use"` in the
+  assistant events, in order.
+- `cost(text)` returns `total_cost_usd` from the event of type `"result"`, or `None` when
+  there is no such event.
+
+An assistant event looks like this: `{"type": "assistant", "message": {"content": [...]}}`.
+"""
+hints = [
+    "`json.loads(line)` turns one line into a value. Put it in `try:` with `except json.JSONDecodeError: continue`, and keep the value only if `isinstance(value, dict)`.",
+    "For `answer`, loop over `events(text)`. When `event[\"type\"] == \"assistant\"`, loop over `event[\"message\"][\"content\"]` and keep `block[\"text\"]` for each block whose `type` is `\"text\"`. Finish with `\"\\n\\n\".join(parts)`.",
+    "`tools_used` is the same loop, keeping `block[\"name\"]` from the `\"tool_use\"` blocks. In `cost`, return `event[\"total_cost_usd\"]` from the first `\"result\"` event, and `return None` after the loop.",
+]

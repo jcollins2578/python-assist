@@ -49,17 +49,36 @@ def test_track_zero_has_four_lessons():
     assert len(setup.lessons) == 4
 
 
-def test_ten_concept_notebooks():
-    assert len(CONTENT.notebooks) == 10
+def test_fifteen_concept_notebooks_or_more():
+    assert len(CONTENT.notebooks) >= 15
 
 
-def test_track_one_has_its_first_six_lessons_with_exercises():
+def test_no_notebook_file_hides_a_real_module():
+    """Workspace copies sit side by side, so a dataclasses.py would hide the real module."""
+    import importlib.util
+
+    for notebook in CONTENT.notebooks:
+        assert importlib.util.find_spec(notebook.path.stem) is None, notebook.path.name
+
+
+def test_track_one_has_twelve_lessons_with_exercises():
     python = next(track for track in CONTENT.tracks if track.number == 1)
-    assert len(python.lessons) == 6
+    assert len(python.lessons) == 12
     for lesson_id in python.lessons:
         lesson = CONTENT.lessons[lesson_id]
         assert lesson.exercise, lesson_id
         assert lesson.notebooks, lesson_id
+
+
+def test_track_two_has_ten_lessons():
+    claude_code = next(track for track in CONTENT.tracks if track.number == 2)
+    assert len(claude_code.lessons) == 10
+
+
+def test_no_example_passes_a_bare_empty_argument():
+    """Windows PowerShell 5.1 drops "" before a program sees it; write '""' instead."""
+    for command in CONTENT.commands:
+        assert not re.search(r'(^|\s)""(\s|$)', command.example), command.id
 
 
 def test_every_exercise_has_at_least_two_hints():
@@ -67,10 +86,10 @@ def test_every_exercise_has_at_least_two_hints():
         assert len(exercise.hints) >= 2, exercise.id
 
 
-def test_review_cards_cover_tracks_zero_and_one():
+def test_review_cards_cover_tracks_zero_to_two():
     tracks = {deck.track for deck in CONTENT.decks}
-    assert {"setup", "python"} <= tracks
-    assert sum(len(deck.cards) for deck in CONTENT.decks) >= 40
+    assert {"setup", "python", "claude-code"} <= tracks
+    assert sum(len(deck.cards) for deck in CONTENT.decks) >= 60
 
 
 @pytest.mark.parametrize("notebook", CONTENT.notebooks, ids=lambda notebook: notebook.id)

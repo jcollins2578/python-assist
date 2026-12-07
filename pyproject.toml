@@ -49,6 +49,8 @@ select = ["E", "F", "I", "B", "UP", "W"]
 # marimo cells end with a bare expression to display it; zip() without strict= is
 # deliberate in the loops lesson.
 "src/python_assist/content/notebooks/*.py" = ["B018", "B905", "E501"]
+# A starter imports the modules its task needs before your code uses them.
+"src/python_assist/content/exercises/*/starter.py" = ["F401"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

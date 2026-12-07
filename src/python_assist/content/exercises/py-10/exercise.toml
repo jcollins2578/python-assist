@@ -1,0 +1,23 @@
+id = "py-10"
+title = "Parcels as objects"
+lesson = "py-10"
+notebook = "classes"
+module = "land.py"
+task = """
+Finish two classes in `land.py`:
+
+- `Parcel` is a dataclass with `parcel_id`, `acres`, and `zoning`, which defaults to
+  `"unzoned"`. A parcel with negative acres is refused with a `ValueError`. Its method
+  `square_feet()` returns the area in square feet.
+- `Portfolio` is an ordinary class for a named group of parcels. It starts empty, and has:
+  - `add(parcel)` to add one
+  - `total_acres()`, the sum of the parcels' acres
+  - `by_zoning()`, a dictionary from each zoning to the ids of its parcels, in the order
+    they were added
+  - `len(portfolio)`, the number of parcels, which needs a `__len__` method
+"""
+hints = [
+    "In a dataclass, a field with a default goes after the fields without one: `zoning: str = \"unzoned\"`. A method named `__post_init__(self)` runs after the dataclass fills in the fields: check `self.acres` there and raise `ValueError`.",
+    "In `Portfolio.__init__`, start an empty list: `self.parcels: list[Parcel] = []`. `add` appends to it, and `total_acres` can be `sum(parcel.acres for parcel in self.parcels)`.",
+    "For `by_zoning`, start with `groups = {}` and, for each parcel, `groups.setdefault(parcel.zoning, []).append(parcel.parcel_id)`. `def __len__(self) -> int: return len(self.parcels)` makes `len(portfolio)` work.",
+]

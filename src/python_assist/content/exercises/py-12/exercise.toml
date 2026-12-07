@@ -1,0 +1,30 @@
+id = "py-12"
+title = "A parcel report tool"
+lesson = "py-12"
+notebook = "cli"
+module = "report.py"
+support = ["parcels.csv"]
+task = """
+Write a small command-line tool in `report.py` that summarizes a parcels CSV file with the
+columns `parcel_id`, `acres` and `zoning`, like `parcels.csv` next to your file.
+
+- `summarize(rows)` takes the rows as dictionaries, with `acres` still as text the way
+  `csv.DictReader` gives them, and returns a dictionary from each zoning to its total acres,
+  rounded to two decimals, with the zonings in sorted order.
+- `main(argv=None)` reads its arguments with `argparse`:
+  - the CSV file, as a positional argument
+  - `--zoning`, to keep only the parcels with that zoning
+  - `--json`, a flag that prints the summary as JSON instead of lines
+
+  It prints one line per zoning, such as `R-1: 1.90 acres`, then `Total: 4.15 acres`, and
+  returns `0`. When the file does not exist, it prints a message that names the file to
+  standard error and returns `1`.
+
+Add the `if __name__ == "__main__":` guard from py-09, then try it:
+`uv run python report.py parcels.csv --zoning R-1`
+"""
+hints = [
+    "In `summarize`, add up acres per zoning in a dictionary: `totals[zoning] = totals.get(zoning, 0) + float(row[\"acres\"])`. Then build the result in order: `{zoning: round(totals[zoning], 2) for zoning in sorted(totals)}`.",
+    "Make the parser with `parser = argparse.ArgumentParser(description=\"...\")`, then `parser.add_argument(\"csv_file\")`, `parser.add_argument(\"--zoning\")` and `parser.add_argument(\"--json\", action=\"store_true\")`. `args = parser.parse_args(argv)` reads them, and `args.csv_file`, `args.zoning` and `args.json` hold the values.",
+    "Open the file inside `try:` and catch `FileNotFoundError`. Keep the rows you want with a comprehension: `[row for row in rows if args.zoning is None or row[\"zoning\"] == args.zoning]`. For `--json`, `print(json.dumps(summary))`.",
+]

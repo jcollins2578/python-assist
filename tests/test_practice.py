@@ -18,6 +18,8 @@ def run_with(exercise: Exercise, source: Path, tmp_path: Path, timeout: float = 
     folder.mkdir()
     shutil.copyfile(source, folder / exercise.module)
     shutil.copyfile(exercise.tests, folder / exercise.test_name)
+    for name in exercise.support:
+        shutil.copyfile(exercise.folder / name, folder / name)
     (folder / "pytest.ini").write_text(practice.PYTEST_INI, encoding="utf-8")
     return practice.run_checks(folder, folder / exercise.test_name, timeout)
 
@@ -78,12 +80,9 @@ def test_prepare_keeps_your_work_until_you_ask_for_a_fresh_start():
 
 def test_exercises_follow_the_lessons():
     assert [exercise.id for exercise in practice.ordered(CONTENT)] == [
-        "py-01",
-        "py-02",
-        "py-03",
-        "py-04",
-        "py-05",
-        "py-06",
+        *(f"py-{number:02d}" for number in range(1, 13)),
+        "cc-08",
+        "cc-10",
     ]
     assert practice.next_exercise(CONTENT, {"py-01"}).id == "py-02"
     assert practice.find(CONTENT, "3").id == "py-03"

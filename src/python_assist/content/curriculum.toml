@@ -12,13 +12,19 @@ lessons = ["setup-01", "setup-02", "setup-03", "setup-04"]
 id = "python"
 number = 1
 title = "Python foundations"
-lessons = ["py-01", "py-02", "py-03", "py-04", "py-05", "py-06"]
+lessons = [
+    "py-01", "py-02", "py-03", "py-04", "py-05", "py-06",
+    "py-07", "py-08", "py-09", "py-10", "py-11", "py-12",
+]
 
 [[track]]
 id = "claude-code"
 number = 2
 title = "Claude Code"
-lessons = []
+lessons = [
+    "cc-01", "cc-02", "cc-03", "cc-04", "cc-05",
+    "cc-06", "cc-07", "cc-08", "cc-09", "cc-10",
+]
 
 [[track]]
 id = "open-source"
@@ -101,3 +107,41 @@ title = "Files and paths"
 group = "Data handling"
 file = "notebooks/files.py"
 summary = "Read and write text, CSV and JSON files with pathlib, in a scratch folder."
+
+# Notebook file names must not match a module Python can import, such as dataclasses:
+# the copy in your workspace would hide the real module. A content test checks this.
+
+[[notebook]]
+id = "modules"
+title = "Modules and imports"
+group = "Program structure"
+file = "notebooks/modules.py"
+summary = "Import from the standard library, and watch one file run imported and as a script."
+
+[[notebook]]
+id = "classes"
+title = "Classes and objects"
+group = "Intermediate"
+file = "notebooks/classes.py"
+summary = "Design a Parcel and a Portfolio, with methods, self, and a trap to avoid."
+
+[[notebook]]
+id = "dataclasses"
+title = "Dataclasses"
+group = "Reliable code"
+file = "notebooks/data_classes.py"
+summary = "Let @dataclass write the routine methods; add defaults, checks and frozen objects."
+
+[[notebook]]
+id = "testing"
+title = "Testing with pytest"
+group = "Reliable code"
+file = "notebooks/testing_with_pytest.py"
+summary = "Run real tests, plant bugs in the code, and write the test that catches one."
+
+[[notebook]]
+id = "cli"
+title = "Command-line tools"
+group = "Applications"
+file = "notebooks/command_line.py"
+summary = "Turn command-line words into named values with argparse, with help and exit codes."

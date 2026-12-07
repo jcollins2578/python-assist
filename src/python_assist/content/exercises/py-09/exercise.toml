@@ -1,0 +1,24 @@
+id = "py-09"
+title = "A script with a main function"
+lesson = "py-09"
+notebook = "modules"
+module = "acreage.py"
+task = """
+Turn `acreage.py` into a script you can run from PowerShell, such as
+`uv run python acreage.py 1.5 2`, and that other code can still import safely.
+
+- `total(values)` takes a list of texts such as `["1.5", "2"]` and returns their sum as a
+  `float`.
+- `main(argv=None)` takes the command-line arguments as a list (when it is `None`, use
+  `sys.argv[1:]`), and returns an exit code:
+  - no values: print a line that shows how to use the script to **standard error**, return `2`
+  - a value that is not a number: print a line that names it to standard error, return `1`
+  - otherwise: print `Total: 3.50 acres` (two decimals) and return `0`
+- At the bottom, add the guard that runs `main` only when the file runs as a script:
+  `if __name__ == "__main__": raise SystemExit(main())`
+"""
+hints = [
+    "`sum(float(value) for value in values)` adds the texts up. Let `float()` raise its `ValueError`: `main` will catch it.",
+    "Print to standard error with `print(\"...\", file=sys.stderr)`. In `main`, start with `if argv is None: argv = sys.argv[1:]`, then `if not argv:` print the usage line and `return 2`.",
+    "Wrap the call in `try: amount = total(argv)` and `except ValueError as error:` print a message that includes the bad value and `return 1`. Without the `if __name__ == \"__main__\":` guard at the bottom, running the file does nothing.",
+]

@@ -4,7 +4,7 @@ Python Assist is a Typer command-line app (`pyassist`) that teaches Python and C
 opens marimo notebooks for live exploration, runs self-checking exercises, creates projects and
 adds tested patterns to them, checks projects for open-source readiness, asks the user's own
 Claude Code with its tools off, and keeps the Claude Code entries in sync. The plan is in
-`SCOPE.md`; each release has a checklist in `docs/` (`v0.1-checklist.md` to `v0.4-checklist.md`).
+`SCOPE.md`; each release has a checklist in `docs/` (`v0.1-checklist.md` to `v0.5-checklist.md`).
 
 ## Commands
 
@@ -49,15 +49,27 @@ $env:UV_CACHE_DIR = 'D:\Local\uv-cache'
   lists what changed; once the entries are updated, `uv run pyassist sync --docs --save`
   records the new names in `claude-code-snapshot.toml`. A content test requires every name
   an entry uses to be in the snapshot.
-- Examples must work in Windows PowerShell 5.1.
+- Examples must work in Windows PowerShell 5.1. It drops a bare `""` argument before the
+  program sees it, so write an empty value as `'""'`; a content test checks every example.
 - Notebooks are marimo files. Each global name is defined in exactly one cell, and every
   notebook must run as a plain script (`python notebook.py`); a content test enforces this.
+- A notebook's file name must not match a module Python can import: the workspace copies
+  share one folder, so a `dataclasses.py` would hide the real module from every notebook.
+  The id can differ from the file name (`dataclasses` lives in `data_classes.py`); a content
+  test checks this.
 - Lessons are Markdown with TOML front matter between `+++` lines, and must be listed in
-  `curriculum.toml`. A lesson may name `notebooks` and one `exercise`.
-- An exercise folder holds `exercise.toml` (id, title, lesson, notebook, module, task, at least
-  two hints), `starter.py`, `reference.py` and `test_exercise.py`. Every check is a test
-  function whose docstring says in plain words what is expected. The starter must fail and
-  the reference must pass; content tests enforce both.
+  `curriculum.toml`. A lesson may name `notebooks` and one `exercise`. Track 2 lessons work
+  in the practice project that cc-01 creates with `pyassist new claude-practice`; a lesson
+  without an exercise is finished with `pyassist learn <id> --done`, which `learn` prints.
+- An exercise folder holds `exercise.toml` (id, title, lesson, module, task, at least two
+  hints, and optionally notebook and `support`), `starter.py`, `reference.py` and
+  `test_exercise.py`. Every check is a test function whose docstring says in plain words what
+  is expected. The starter must fail and the reference must pass; content tests enforce both.
+  A starter may import modules its task needs before using them (ruff allows that only in
+  starters).
+- `support` lists files the checks need next to the learner's file, such as the module
+  py-11's tests check or an example input. Like the checks, they are copied again on every
+  `practice` and `check`.
 - Review cards are `cards/<track>.yml` in learning-lab's style: `q` and `a`, habits and traps
   rather than things you can look up.
 - A pattern folder holds `pattern.toml` (id, title, summary, notes, dependencies,

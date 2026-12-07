@@ -1,0 +1,21 @@
+id = "py-07"
+title = "Messy numbers"
+lesson = "py-07"
+notebook = "errors"
+module = "readings.py"
+task = """
+Acreage often arrives as messy text. Write three functions in `readings.py`:
+
+- `parse_acres(text)` reads text such as `"3.75"`, `" 3.75 acres "`, `"2 ac"` or `"1,250.5"`
+  and returns a `float`. For anything else, such as `"n/a"` or `""`, it raises a
+  `ValueError` whose message includes the text it could not read.
+- `try_parse(text)` returns the same number, or `None` when `parse_acres` raises a
+  `ValueError`.
+- `total_acres(texts)` takes a list of texts and returns two things: the total of the
+  readable ones, rounded to two decimals, and a list of the texts it could not read.
+"""
+hints = [
+    "Clean the text first: `.strip()` removes spaces at the ends, `.lower()` lets `ACRES` match, `.removesuffix(\"acres\")` and then `.removesuffix(\"ac\")` drop the unit, and `.replace(\",\", \"\")` drops the commas. Strip once more before `float()`.",
+    "`float()` raises its own `ValueError`, but its message does not show your original text. Catch it and raise your own: `except ValueError: raise ValueError(f\"not a number of acres: {text!r}\") from None`.",
+    "`try_parse` is a `try` around `parse_acres`, with `except ValueError: return None`. In `total_acres`, loop over the texts, add each number to a total or put the text in a second list, and finish with `return round(total, 2), unreadable`.",
+]

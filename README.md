@@ -4,7 +4,8 @@ Learn Python and Claude Code, try each Python concept live, practise with exerci
 themselves, and turn what works into new open-source projects, all from one command:
 `pyassist`.
 
-> Status: v0.4. Windows and PowerShell first.
+> Status: v0.4, with v0.5 (the full curriculum) under way: Tracks 0 to 2 are complete.
+> Windows and PowerShell first.
 
 ## What it does
 

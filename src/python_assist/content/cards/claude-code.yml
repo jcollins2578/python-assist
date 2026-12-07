@@ -1,0 +1,56 @@
+# Review cards for Track 2 (Claude Code), lessons cc-01 to cc-10.
+# Habits and traps worth remembering, not things you can look up in a second.
+
+track: claude-code
+deck: "Python Assist::Track 2 Claude Code"
+
+cards:
+  - q: "Why start in Manual mode while you learn?"
+    a: It asks before every edit and command, so you see each step Claude takes.
+
+  - q: "What does Esc do while Claude is working?"
+    a: Stops the turn and keeps the work done so far, so you can redirect it.
+
+  - q: "What makes a request strong?"
+    a: It says what, where, and how to check, such as a test to run, plus context Claude cannot see.
+
+  - q: "What is the difference between ! uv run pytest and asking Claude to run the tests?"
+    a: With ! you run it yourself, at once, and the output joins the conversation.
+
+  - q: "claude -c or claude -r?"
+    a: -c continues the latest conversation in this folder; -r lets you pick one, or names one.
+
+  - q: "When is /clear better than carrying on?"
+    a: When the next task is unrelated. The old conversation stays in /resume.
+
+  - q: "/compact or /clear?"
+    a: /compact keeps a summary of the conversation; /clear starts with empty context.
+
+  - q: "Where do instructions for every project go, and where for one project, just for you?"
+    a: ~/.claude/CLAUDE.md for every project; CLAUDE.local.md in the project, kept out of git.
+
+  - q: "Why keep CLAUDE.md short?"
+    a: It is loaded into every session, so every line costs context each time.
+
+  - q: "Which permission mode suits code you have never seen?"
+    a: Plan mode. Claude reads and proposes, and nothing changes until you approve.
+
+  - q: "Which changes can /rewind not undo?"
+    a: Files changed only by shell commands. Commit first, so git can take them back.
+
+  - q: "In Windows PowerShell 5.1, how do you pass an empty value, as in --tools?"
+    a: "Write '\"\"'. A bare \"\" is dropped before the program sees it."
+
+  - q: "In claude -p, what happens to an action that would need your approval?"
+    a: It is refused and listed in permission_denials. Allow what you need with --allowedTools.
+
+  - q: "What decides when Claude uses a skill?"
+    a: The description in its SKILL.md. Typing /skill-name runs it directly.
+
+  - q: "A rule must never be broken. CLAUDE.md or a hook?"
+    a: A hook. CLAUDE.md asks; a PreToolUse hook can refuse the action.
+
+  - q: "What does a PreToolUse hook receive, and how does it block an action?"
+    a: |
+      The planned action as JSON on standard input. It prints a decision with
+      permissionDecision set to "deny"; printing nothing leaves the normal check.

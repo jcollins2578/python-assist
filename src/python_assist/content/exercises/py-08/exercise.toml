@@ -1,0 +1,21 @@
+id = "py-08"
+title = "Parcel files"
+lesson = "py-08"
+notebook = "files"
+module = "parcel_files.py"
+task = """
+Write three functions in `parcel_files.py` that work with files through `pathlib`:
+
+- `read_parcels(path)` reads a CSV file with the columns `parcel_id`, `acres` and `zoning`,
+  and returns a list of dictionaries, one per row, with `acres` as a `float`.
+- `write_summary(parcels, path)` writes a JSON file with three keys: `count` (how many
+  parcels), `total_acres` (rounded to two decimals) and `zonings` (each zoning once, sorted).
+- `csv_files(folder)` returns the names of the `.csv` files directly inside a folder, sorted.
+
+Open text files with `encoding="utf-8"`, and CSV files with `newline=""` as well.
+"""
+hints = [
+    "`with path.open(newline=\"\", encoding=\"utf-8\") as handle:`, then `csv.DictReader(handle)` gives one dictionary per row. Convert with `row[\"acres\"] = float(row[\"acres\"])` before you add the row to your list.",
+    "Build the summary as a dictionary first. `sorted({parcel[\"zoning\"] for parcel in parcels})` gives each zoning once, in order. Then `path.write_text(json.dumps(summary, indent=2), encoding=\"utf-8\")`.",
+    "`folder.glob(\"*.csv\")` finds the files, and each one's `.name` is its file name. Wrap it all in `sorted(...)`.",
+]

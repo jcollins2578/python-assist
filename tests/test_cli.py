@@ -92,7 +92,7 @@ def test_gate_practice_check_pass_and_progress_survives_a_restart():
         check=False,
     )
     assert restarted.returncode == 0, restarted.stderr
-    assert "1 of 6 passed" in restarted.stdout
+    assert "1 of 14 passed" in restarted.stdout
 
 
 def test_hints_come_one_at_a_time():

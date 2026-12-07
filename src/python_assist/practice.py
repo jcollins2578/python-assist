@@ -57,7 +57,8 @@ def prepare(exercise: Exercise, fresh: bool = False) -> Path:
     """Make your copy of an exercise and return the file you edit.
 
     Your file is copied from the starter once and never overwritten, unless ``fresh`` is
-    set. The checks and pytest settings are refreshed each time: they belong to the course.
+    set. The checks, their support files and pytest settings are refreshed each time: they
+    belong to the course.
     """
     folder = exercise_folder(exercise)
     folder.mkdir(parents=True, exist_ok=True)
@@ -65,6 +66,8 @@ def prepare(exercise: Exercise, fresh: bool = False) -> Path:
     if fresh or not target.exists():
         shutil.copyfile(exercise.starter, target)
     shutil.copyfile(exercise.tests, folder / exercise.test_name)
+    for name in exercise.support:
+        shutil.copyfile(exercise.folder / name, folder / name)
     (folder / "pytest.ini").write_text(PYTEST_INI, encoding="utf-8")
     return target
 

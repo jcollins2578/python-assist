@@ -1,4 +1,4 @@
-# Review cards for Track 1 (Python foundations), lessons py-01 to py-06.
+# Review cards for Track 1 (Python foundations), lessons py-01 to py-12.
 # Habits and traps worth remembering, not things you can look up in a second.
 
 track: python
@@ -90,3 +90,38 @@ cards:
 
   - q: "How do you read a traceback?"
     a: From the bottom. The last line names the error; the File lines above say where.
+
+  - q: "Why name the error in except ValueError: instead of a bare except:?"
+    a: A bare except also catches the bugs you need to see, and even Ctrl+C.
+
+  - q: "What does raise ValueError(...) from None do?"
+    a: Replaces a low-level error with your clearer one, without printing both tracebacks.
+
+  - q: "Why pass encoding=\"utf-8\" when you open a text file?"
+    a: Windows does not assume UTF-8 everywhere, so the same file can read differently.
+
+  - q: "What type is every value from csv.DictReader?"
+    a: Text. Convert numbers yourself, such as float(row["acres"]).
+
+  - q: "What is __name__ when a file is imported, and when it runs as a script?"
+    a: The module's name when imported; "__main__" when run as a script.
+
+  - q: "Why end a script with raise SystemExit(main())?"
+    a: main's return value becomes the exit code PowerShell sees in $LASTEXITCODE.
+
+  - q: "What is wrong with a list as a default value?"
+    a: |
+      One list is shared by every call or object. In a dataclass use
+      field(default_factory=list); in a class, create it in __init__.
+
+  - q: "What does @dataclass write for you?"
+    a: __init__, a readable __repr__, and __eq__, from the list of fields.
+
+  - q: "How do you test that a function raises ValueError?"
+    a: "with pytest.raises(ValueError): call_it()"
+
+  - q: "Why should you see a test fail at least once?"
+    a: A test that cannot fail proves nothing. Break the code on purpose and watch it go red.
+
+  - q: "Why does main take argv instead of reading sys.argv itself?"
+    a: So a test can call main(["parcels.csv", "--json"]) like a command line.

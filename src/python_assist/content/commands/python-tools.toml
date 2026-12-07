@@ -1,6 +1,7 @@
 # Python through uv, plus the tools a project uses: pytest, ruff, marimo and VS Code.
-# Checked on 2026-12-06 against uv 0.11.29, pytest 9.2.0, ruff 0.17.6, marimo 0.26.1 and
-# VS Code 1.145.3. Descriptions are written fresh; `source` links the official docs.
+# Checked on 2026-12-06 against Python 3.14.6, uv 0.11.29, pytest 9.2.0, ruff 0.17.6,
+# marimo 0.26.1 and VS Code 1.145.3. Descriptions are written fresh; `source` links the
+# official docs.
 
 [[command]]
 id = "uv-python-list"
@@ -237,3 +238,62 @@ tags = ["open in vs code", "open the editor", "edit the files"]
 lesson = "setup-01"
 source = "https://code.visualstudio.com/docs"
 checked = "1.145.3"
+
+# Scripts, modules and choosing tests (Track 1) ---------------------------------------------
+
+[[command]]
+id = "python-script"
+tool = "python"
+kind = "command"
+syntax = "uv run python <script.py> [arguments]"
+summary = "Run a Python script and pass it the words that follow as its arguments"
+details = "The script finds them in sys.argv, after its own name in sys.argv[0]. Afterwards, $LASTEXITCODE holds the exit code it returned."
+example = "uv run python report.py parcels.csv --zoning R-1"
+where = ["terminal"]
+tags = ["run a script", "run my program", "command line arguments", "pass arguments to a script", "sys.argv", "exit code"]
+lesson = "py-09"
+source = "https://docs.python.org/3/using/cmdline.html"
+checked = "3.14.6"
+
+[[command]]
+id = "python-module"
+tool = "python"
+kind = "command"
+syntax = "uv run python -m <module>"
+summary = "Run a module by its import name rather than its file path"
+details = "Imports inside it then work the way they do in your tests. Many tools also run this way, such as python -m pytest and python -m json.tool."
+example = "uv run python -m json.tool summary.json"
+where = ["terminal"]
+tags = ["run a module", "python -m", "run a package", "module as a script", "pretty print json"]
+lesson = "py-09"
+source = "https://docs.python.org/3/using/cmdline.html#cmdoption-m"
+checked = "3.14.6"
+
+[[command]]
+id = "pytest-k"
+tool = "pytest"
+kind = "command"
+syntax = "uv run pytest -k <words>"
+summary = "Run only the tests whose names match the words"
+details = "Combine words with and, or and not, such as -k \"price and not zero\"."
+example = 'uv run pytest -k "price and not zero"'
+where = ["terminal"]
+tags = ["run one test", "run some tests", "pick tests by name", "only these tests"]
+lesson = "py-11"
+source = "https://docs.pytest.org/en/stable/how-to/usage.html"
+checked = "9.2.0"
+
+[[command]]
+id = "pytest-last-failed"
+tool = "pytest"
+kind = "command"
+syntax = "uv run pytest --lf"
+aliases = ["uv run pytest --last-failed"]
+summary = "Run again only the tests that failed last time"
+details = "pytest remembers the failures in a .pytest_cache folder, which belongs in .gitignore."
+example = "uv run pytest --lf"
+where = ["terminal"]
+tags = ["rerun failed tests", "only the failures", "last failed", "run the failing tests again"]
+lesson = "py-11"
+source = "https://docs.pytest.org/en/stable/how-to/cache.html"
+checked = "9.2.0"

@@ -1,0 +1,29 @@
+id = "cc-10"
+title = "A hook that guards your files"
+lesson = "cc-10"
+module = "guard.py"
+task = """
+Write `guard.py`, a `PreToolUse` hook for Claude Code. Before each tool runs, Claude Code
+sends the hook the planned action as JSON on standard input, for example
+`{"tool_name": "Write", "tool_input": {"file_path": "C:/work/app/.env", ...}}`.
+
+- `deny(reason)` returns the decision that blocks an action:
+  `{"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "deny", "permissionDecisionReason": reason}}`
+- `decide(event)` returns a `deny(...)` decision, with a reason a person can act on, for:
+  - an `Edit` or `Write` whose file is named `.env`, or starts with `.env.`, such as
+    `.env.local`
+  - a `Bash` or `PowerShell` command that contains `rm -rf`, or that uses `Remove-Item`
+    with `-Recurse`, in any mix of upper and lower case
+
+  For everything else it returns `None`, so the normal permission check decides.
+- `main()` reads the event from standard input, prints the decision as JSON when there is
+  one, prints nothing otherwise, and returns `0`.
+
+End the file with the `if __name__ == "__main__":` guard, then lesson cc-10 shows how to
+turn the hook on in your practice project.
+"""
+hints = [
+    "`event.get(\"tool_name\")` names the tool, and `event.get(\"tool_input\", {})` holds its details: `file_path` for Edit and Write, `command` for Bash and PowerShell. `Path(file_path).name` gives just the file's name.",
+    "For the file check: `name == \".env\" or name.startswith(\".env.\")`. For commands, lower-case the text first. `\"rm -rf\" in command` finds one; for the other, check that both `\"remove-item\"` and `\"-recurse\"` are in it.",
+    "`main` can be three lines: `event = json.load(sys.stdin)`, then `decision = decide(event)`, then `if decision: print(json.dumps(decision))`, and finally `return 0`.",
+]

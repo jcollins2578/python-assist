@@ -94,6 +94,9 @@ class Exercise:
     task: str
     hints: tuple[str, ...]
     folder: Path
+    # Files the checks need next to your code, such as a module your tests import. Like the
+    # checks, they belong to the course and are copied again each time.
+    support: tuple[str, ...] = ()
 
     @property
     def starter(self) -> Path:
@@ -248,9 +251,12 @@ def load_exercises(folder: Path) -> dict[str, Exercise]:
             raise ContentError(f"{origin}: id {raw['id']!r} must match the folder name")
         if len(raw["hints"]) < 2:
             raise ContentError(f"{origin}: give at least two hints")
-        for name in EXERCISE_FILES:
+        support = tuple(raw.get("support", ()))
+        for name in (*EXERCISE_FILES, *support):
             if not (spec.parent / name).exists():
                 raise ContentError(f"{origin}: {name} is missing")
+        if raw["module"] in support:
+            raise ContentError(f"{origin}: the module you edit cannot also be a support file")
         exercises[raw["id"]] = Exercise(
             id=raw["id"],
             title=raw["title"],
@@ -260,6 +266,7 @@ def load_exercises(folder: Path) -> dict[str, Exercise]:
             task=raw["task"].strip(),
             hints=tuple(raw["hints"]),
             folder=spec.parent,
+            support=support,
         )
     return exercises
 

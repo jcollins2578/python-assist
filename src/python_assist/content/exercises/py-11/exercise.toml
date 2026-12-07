@@ -1,0 +1,24 @@
+id = "py-11"
+title = "Tests that catch bugs"
+lesson = "py-11"
+notebook = "testing"
+module = "test_area.py"
+support = ["area.py"]
+task = """
+This time you write the tests. `area.py`, next to your file, has two working functions:
+
+- `acres_to_square_feet(acres)` converts acres to square feet, and refuses negative acres
+  with a `ValueError`.
+- `price_per_acre(price, acres)` divides the price by the acres, rounded to cents, and
+  refuses zero or fewer acres with a `ValueError`.
+
+Write tests for them in `test_area.py`. One test is there as an example. `pyassist check`
+runs your tests against the real `area.py`, and then against four copies of it, each with
+one bug. Good tests pass on the real one and fail on every broken copy. Leave `area.py`
+as it is.
+"""
+hints = [
+    "Each test is a function whose name starts with `test_` and that uses `assert`, like the example. Write one test for each promise `area.py` makes: one per sentence in its docstrings.",
+    "To test that something is refused, use `with pytest.raises(ValueError):` and call the function inside the block. The test passes only if that error is raised.",
+    "A bug that forgets to round only shows with a price that does not divide evenly: `price_per_acre(100_000, 3)` should be `33333.33`. And try zero acres as well as negative ones.",
+]
