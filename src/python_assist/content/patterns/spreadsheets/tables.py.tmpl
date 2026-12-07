@@ -1,0 +1,60 @@
+"""Read and write tables as lists of dictionaries, one per row, keyed by the header row.
+
+CSV files use the standard library; Excel workbooks use openpyxl.
+"""
+
+from __future__ import annotations
+
+import csv
+from pathlib import Path
+from typing import Any
+
+from openpyxl import Workbook, load_workbook
+
+Row = dict[str, Any]
+
+
+def read_csv(path: Path) -> list[dict[str, str]]:
+    """The rows of a CSV file, as text. Files saved by Excel, with a byte-order mark, work too."""
+    with path.open(newline="", encoding="utf-8-sig") as handle:
+        return list(csv.DictReader(handle))
+
+
+def write_csv(rows: list[Row], path: Path) -> None:
+    """Write rows to a CSV file, with the first row's keys as the header."""
+    if not rows:
+        raise ValueError("there are no rows to write")
+    with path.open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=list(rows[0]))
+        writer.writeheader()
+        writer.writerows(rows)
+
+
+def read_xlsx(path: Path, sheet: str | None = None) -> list[Row]:
+    """The rows of one sheet of an Excel workbook, the first by default. Blank rows are skipped."""
+    workbook = load_workbook(path, read_only=True, data_only=True)
+    try:
+        worksheet = workbook[sheet] if sheet else workbook.worksheets[0]
+        rows = worksheet.iter_rows(values_only=True)
+        header = [str(cell) for cell in next(rows, ())]
+        return [
+            dict(zip(header, row, strict=False))
+            for row in rows
+            if any(cell is not None for cell in row)
+        ]
+    finally:
+        workbook.close()
+
+
+def write_xlsx(rows: list[Row], path: Path, sheet: str = "Sheet1") -> None:
+    """Write rows to a new Excel workbook, with the first row's keys as the header."""
+    if not rows:
+        raise ValueError("there are no rows to write")
+    workbook = Workbook()
+    worksheet = workbook.active
+    worksheet.title = sheet
+    header = list(rows[0])
+    worksheet.append(header)
+    for row in rows:
+        worksheet.append([row.get(key) for key in header])
+    workbook.save(path)

@@ -1,0 +1,85 @@
+"""Checks for fetch, against a small web server that runs inside the tests."""
+
+import json
+import threading
+import urllib.error
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from typing import ClassVar
+
+import pytest
+
+from ${package}.fetch import fetch_json, fetch_text
+
+
+class Handler(BaseHTTPRequestHandler):
+    """Answers /ok with JSON, fails /flaky twice before answering, keeps /down down."""
+
+    # One count for the whole class, shared by every request: ClassVar says so.
+    hits: ClassVar[dict[str, int]] = {}
+
+    def do_GET(self) -> None:
+        self.hits[self.path] = self.hits.get(self.path, 0) + 1
+        if self.path == "/ok" or (self.path == "/flaky" and self.hits[self.path] > 2):
+            body = json.dumps({"parcels": 12}).encode("utf-8")
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+        elif self.path in ("/flaky", "/down"):
+            self.send_error(503)
+        else:
+            self.send_error(404)
+
+    def log_message(self, *args) -> None:
+        """Keep the test output quiet."""
+
+
+@pytest.fixture
+def server(monkeypatch):
+    monkeypatch.setenv("NO_PROXY", "127.0.0.1,localhost")
+    Handler.hits = {}
+    httpd = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+    thread = threading.Thread(target=httpd.serve_forever, daemon=True)
+    thread.start()
+    yield f"http://127.0.0.1:{httpd.server_address[1]}"
+    httpd.shutdown()
+    httpd.server_close()
+
+
+def no_wait(seconds: float) -> None:
+    """Stands in for time.sleep, so retries do not slow the tests down."""
+
+
+def test_fetch_json(server):
+    """fetch_json reads the JSON a server sends."""
+    assert fetch_json(f"{server}/ok", sleep=no_wait) == {"parcels": 12}
+
+
+def test_a_busy_server_is_tried_again(server):
+    """A server that fails twice and then answers gives the answer, on the third try."""
+    assert fetch_json(f"{server}/flaky", sleep=no_wait) == {"parcels": 12}
+    assert Handler.hits["/flaky"] == 3
+
+
+def test_not_found_is_not_tried_again(server):
+    """404 Not Found is raised at once: trying again cannot fix it."""
+    with pytest.raises(urllib.error.HTTPError) as raised:
+        fetch_text(f"{server}/missing", sleep=no_wait)
+    assert raised.value.code == 404
+    assert Handler.hits["/missing"] == 1
+
+
+def test_the_retries_give_up(server):
+    """A server that stays down is tried retries + 1 times, then the error is raised."""
+    with pytest.raises(urllib.error.HTTPError):
+        fetch_text(f"{server}/down", retries=2, sleep=no_wait)
+    assert Handler.hits["/down"] == 3
+
+
+def test_the_waits_double(server):
+    """The waits between tries start at backoff and double each time."""
+    waits = []
+    with pytest.raises(urllib.error.HTTPError):
+        fetch_text(f"{server}/down", retries=3, backoff=0.5, sleep=waits.append)
+    assert waits == [0.5, 1.0, 2.0]

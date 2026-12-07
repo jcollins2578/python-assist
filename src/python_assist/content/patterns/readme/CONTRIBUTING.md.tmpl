@@ -1,0 +1,27 @@
+# Contributing to ${name}
+
+Thank you for helping. Small, focused changes are the easiest to review.
+
+## Set up
+
+You need [uv](https://docs.astral.sh/uv/) and git.
+
+```powershell
+git clone <repository URL>
+cd ${name}
+uv sync
+uv run pytest
+```
+
+## Propose a change
+
+1. Open an issue first for anything larger than a small fix, so we can agree on the approach.
+2. Create a branch: `git switch -c short-description`.
+3. Make the change with a test that shows it works, and update `CHANGELOG.md`.
+4. Check before you push: `uv run pytest` and `uv run ruff check .` must both pass.
+5. Push the branch and open a pull request that says what changed and why.
+
+## Report a bug
+
+Open an issue with the steps to reproduce it, what you expected, what happened instead, and
+the versions you use (`uv run python --version`, and the version of ${name}).

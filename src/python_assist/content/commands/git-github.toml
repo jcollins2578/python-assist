@@ -1,4 +1,4 @@
-# git and the GitHub CLI. Checked on 2026-12-06 against git 2.51.0 and gh 2.98.0.
+# git and the GitHub CLI. Checked on 2026-12-06 and 2026-12-07 against git 2.51.0 and gh 2.98.0.
 # Descriptions are written fresh; `source` links the official manual pages.
 
 [[command]]
@@ -106,6 +106,7 @@ details = "There is no undo: the edits are gone. Commit first if you might want 
 example = "git restore src/app.py"
 where = ["terminal"]
 tags = ["undo changes to a file", "discard changes", "throw away edits"]
+lesson = "cc-07"
 source = "https://git-scm.com/docs/git-restore"
 checked = "2.51.0"
 
@@ -196,5 +197,91 @@ details = "gh run watch follows one run until it finishes."
 example = "gh run list --limit 5"
 where = ["terminal"]
 tags = ["did ci pass", "github actions", "test results on github"]
+lesson = "oss-07"
 source = "https://cli.github.com/manual/gh_run_list"
+checked = "2.98.0"
+
+# Releases, issues and pull requests (Track 3) ----------------------------------------------
+
+[[command]]
+id = "git-tag"
+tool = "git"
+kind = "command"
+syntax = 'git tag -a <tag> -m "<message>"'
+summary = "Mark the current commit as a release, such as v0.2.0"
+details = "git tag lists the tags. A tag stays on this computer until you push it."
+example = 'git tag -a v0.2.0 -m "Version 0.2.0"'
+where = ["terminal"]
+tags = ["tag a release", "mark a version", "release", "version tag"]
+lesson = "oss-06"
+source = "https://git-scm.com/docs/git-tag"
+checked = "2.51.0"
+
+[[command]]
+id = "git-push-tag"
+tool = "git"
+kind = "command"
+syntax = "git push origin <tag>"
+summary = "Send a tag to GitHub, where a release can be made from it"
+example = "git push origin v0.2.0"
+where = ["terminal"]
+tags = ["push a tag", "publish a tag", "release"]
+lesson = "oss-06"
+source = "https://git-scm.com/docs/git-push"
+checked = "2.51.0"
+
+[[command]]
+id = "gh-run-watch"
+tool = "gh"
+kind = "command"
+syntax = "gh run watch"
+summary = "Follow a CI run live until it finishes"
+details = "With no run ID it asks which run to follow. --exit-status makes it fail when the run fails, for scripts."
+example = "gh run watch"
+where = ["terminal"]
+tags = ["watch ci", "wait for the tests on github", "is ci done", "github actions"]
+lesson = "oss-07"
+source = "https://cli.github.com/manual/gh_run_watch"
+checked = "2.98.0"
+
+[[command]]
+id = "gh-issue-create"
+tool = "gh"
+kind = "command"
+syntax = 'gh issue create --title "<title>" --body "<text>"'
+summary = "Open an issue on the repository: a bug, or a change you plan to make"
+details = "With no options it asks for the title and text. gh issue list shows the open issues."
+example = 'gh issue create --title "Show areas in hectares" --body "Add a --hectares option."'
+where = ["terminal"]
+tags = ["open an issue", "report a bug", "plan a change", "issue"]
+lesson = "oss-08"
+source = "https://cli.github.com/manual/gh_issue_create"
+checked = "2.98.0"
+
+[[command]]
+id = "gh-pr-create"
+tool = "gh"
+kind = "command"
+syntax = "gh pr create --fill"
+summary = "Open a pull request for the current branch, titled from its commits"
+details = "Push the branch first. Write Fixes #12 in the description to close issue 12 when it merges."
+example = "gh pr create --fill"
+where = ["terminal"]
+tags = ["open a pull request", "pull request", "propose a change", "pr"]
+lesson = "oss-08"
+source = "https://cli.github.com/manual/gh_pr_create"
+checked = "2.98.0"
+
+[[command]]
+id = "gh-release-create"
+tool = "gh"
+kind = "command"
+syntax = "gh release create <tag> --notes-file <file>"
+summary = "Publish a GitHub release for a tag, with notes from a file"
+details = "--generate-notes writes the notes from the merged pull requests instead; --draft saves it unpublished."
+example = "gh release create v0.2.0 --notes-file notes.md"
+where = ["terminal"]
+tags = ["publish a release", "release notes", "github release", "ship a version"]
+lesson = "oss-10"
+source = "https://cli.github.com/manual/gh_release_create"
 checked = "2.98.0"

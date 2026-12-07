@@ -53,6 +53,7 @@ class Project:
     name: str
     package: str
     python: str
+    version: str = "0.1.0"
 
     def values(self) -> dict[str, str]:
         """What the ``${...}`` placeholders in templates are filled with."""
@@ -60,6 +61,7 @@ class Project:
             "name": self.name,
             "package": self.package,
             "python": self.python,
+            "version": self.version,
             "year": str(date.today().year),
             "author": _git_author(self.root) or f"The {self.name} contributors",
         }
@@ -170,7 +172,8 @@ def find_project(start: Path) -> Project:
             "layout that uv init --package and pyassist new create."
         )
     python = project.get("requires-python", ">=3.12").lstrip("<>=~^! ")
-    return Project(root=root, name=name, package=package, python=python)
+    version = str(project.get("version", "0.1.0"))
+    return Project(root=root, name=name, package=package, python=python, version=version)
 
 
 def render(text: str, values: dict[str, str]) -> str:

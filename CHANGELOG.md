@@ -4,7 +4,30 @@ All notable changes to Python Assist. Versions follow [semantic versioning](http
 
 ## Unreleased
 
-v0.5, part 1 of 4: Tracks 1 and 2 are complete.
+v0.5, parts 1 and 2 of 4: Tracks 1, 2 and 3 are complete. In all: 36 lessons, 20
+exercises, 23 notebooks, 12 build patterns, 82 review cards and 117 command entries.
+
+### Part 2: Track 3 and the build patterns
+
+- Track 3, Building an open-source app: lessons oss-01 to oss-10, in a `parcel-tools`
+  project: layout, dependencies, tests and linting, licenses, the README, versions and a
+  changelog, CI, issues and pull requests, patterns for data and the web, and releases.
+- Six Track 3 exercises: read a `pyproject.toml`, semantic versions, read a CI workflow (and
+  the YAML `on` trap), commit messages, a SQLite parcel database, and release notes from a
+  changelog.
+- Six new build patterns, 12 in all: `sqlite` (a store with plain SQL), `http` (fetching
+  with retries, tested against a server inside the tests), `spreadsheets` (CSV, and Excel
+  with openpyxl), `changelog` (tests that keep the version and the changelog in step),
+  `packaging` (`python -m` and a check that the installed command exists), and `readme` (a
+  README, a contributor guide, and GitHub templates for issues and pull requests).
+- Pattern templates can use `${version}`, the project's version.
+- Eight new notebooks: packages, virtual environments, `pyproject.toml`, JSON, CSV, SQLite,
+  dates and times, and regular expressions.
+- 15 new review cards, a Track 3 deck, and 10 new command entries for uv, ruff, git and the
+  GitHub CLI.
+- Development: openpyxl joins the dev group, so CI runs the spreadsheets pattern's tests.
+
+### Part 1: Tracks 1 and 2
 
 - Track 1 has all 12 lessons. py-07 to py-12 add errors and exceptions, files and folders,
   modules and scripts, classes and dataclasses, testing with pytest, and a command-line
@@ -16,11 +39,10 @@ v0.5, part 1 of 4: Tracks 1 and 2 are complete.
 - Track 2, Claude Code: lessons cc-01 to cc-10 in a practice project, from a first session to
   settings, hooks and MCP servers. Two have Python exercises: reading a streamed `claude -p`
   reply (cc-08) and a PreToolUse hook that guards `.env` files and recursive deletes (cc-10).
-- Five new notebooks: modules, classes, dataclasses, testing and command-line tools (15 in
-  all).
-- 27 new review cards (67 in all), including a Track 2 deck.
-- 12 new command entries (107 in all). The Claude Code entries now point at the Track 2
-  lesson that teaches them.
+- Five new notebooks: modules, classes, dataclasses, testing and command-line tools.
+- 27 new review cards, including a Track 2 deck.
+- 12 new command entries. The Claude Code entries now point at the Track 2 lesson that
+  teaches them.
 - Fixed: the `claude -p --tools ""` example did not work in Windows PowerShell 5.1, which
   drops an empty argument. It now uses `'""'`, and a content test checks every example.
 

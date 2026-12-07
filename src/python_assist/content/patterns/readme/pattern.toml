@@ -1,0 +1,32 @@
+id = "readme"
+title = "README and contributor kit"
+summary = "A README, a CONTRIBUTING guide, and GitHub templates for issues and pull requests."
+lesson = "oss-05"
+notes = """
+Fill in the README first: the first sentence says what ${name} does and who it is for, and
+Install and Use should work when pasted into a fresh terminal. Try them yourself.
+
+`CONTRIBUTING.md` tells others how to set up, test and propose a change. GitHub shows it when
+someone opens an issue or a pull request, and fills new ones from the templates in `.github`.
+A README that already existed was left alone.
+"""
+
+[[file]]
+source = "README.md.tmpl"
+target = "README.md"
+
+[[file]]
+source = "CONTRIBUTING.md.tmpl"
+target = "CONTRIBUTING.md"
+
+[[file]]
+source = "pull_request_template.md.tmpl"
+target = ".github/pull_request_template.md"
+
+[[file]]
+source = "bug_report.md.tmpl"
+target = ".github/ISSUE_TEMPLATE/bug_report.md"
+
+[[file]]
+source = "feature_request.md.tmpl"
+target = ".github/ISSUE_TEMPLATE/feature_request.md"

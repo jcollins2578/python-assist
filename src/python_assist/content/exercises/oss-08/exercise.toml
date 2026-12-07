@@ -1,0 +1,25 @@
+id = "oss-08"
+title = "Commit messages"
+lesson = "oss-08"
+notebook = "regex"
+module = "commits.py"
+task = """
+A good commit message has a short subject line, then a blank line, then any details. Write
+two functions in `commits.py`:
+
+- `subject(message)` returns the first line of the message, without spaces at either end.
+- `problems(message)` returns a list of the problems it finds, as sentences, in this order.
+  The checks look for the words in quotes, so keep them in your sentences:
+  - the message is empty, or only spaces: "empty" (and no other problem)
+  - the subject is longer than 72 characters: "72"
+  - the subject ends with a period: "period"
+  - the subject starts with a small letter: "capital"
+  - there is more than one line, but the second line is not blank: "blank line"
+
+  A message with no problems gives an empty list.
+"""
+hints = [
+    "`message.splitlines()` gives the lines. If `not message.strip()`, return the one empty problem straight away; otherwise `subject` is the first line, stripped.",
+    "Check each rule in turn and `append` a sentence to a list: `len(first) > 72`, `first.endswith(\".\")`, and `first[0].islower()`.",
+    "For the blank line: `lines = message.splitlines()`, then `len(lines) > 1 and lines[1].strip() != \"\"` means the details start right under the subject.",
+]

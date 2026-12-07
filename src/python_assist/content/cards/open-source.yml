@@ -1,0 +1,55 @@
+# Review cards for Track 3 (Building an open-source app), lessons oss-01 to oss-10.
+# Habits and traps worth remembering, not things you can look up in a second.
+
+track: open-source
+deck: "Python Assist::Track 3 Building an open-source app"
+
+cards:
+  - q: "Why put the code in src/ rather than next to pyproject.toml?"
+    a: Tests then import the installed package, as users will, never a stray file in the folder.
+
+  - q: "pyproject.toml or uv.lock: which records the exact versions?"
+    a: |
+      uv.lock. pyproject.toml holds the ranges you allow, such as rich>=15.
+      Commit both; never commit .venv.
+
+  - q: "Where does a tool you need only while developing go?"
+    a: "The dev group: uv add --dev pytest. Users of your package do not install it."
+
+  - q: "What may others do with code that has no license?"
+    a: Nothing, legally. Without a license every right stays with the author.
+
+  - q: "MIT or GPL-3.0: which requires changed versions to stay open?"
+    a: GPL-3.0, a copyleft license. MIT is permissive and only asks that the notice stays.
+
+  - q: "What should a README's first sentence do?"
+    a: Say what the project does and who it is for.
+
+  - q: "Which part of MAJOR.MINOR.PATCH changes for a bug fix that changes no feature?"
+    a: PATCH. MINOR adds features; MAJOR may break what worked before.
+
+  - q: "Why is \"1.10.0\" > \"1.9.3\" False in Python?"
+    a: Text compares character by character, and "1" < "9". Compare tuples of numbers instead.
+
+  - q: "What does uv sync --locked catch in CI?"
+    a: A uv.lock that no longer matches pyproject.toml, such as a dependency added but not locked.
+
+  - q: "In PyYAML, what does the key on: in a GitHub workflow turn into?"
+    a: The value True, because YAML 1.1 reads on as a yes. Look it up with workflow.get(True).
+
+  - q: "What three parts does a good commit message have?"
+    a: A short subject in the imperative, a blank line, then why the change was needed.
+
+  - q: "How do you close issue 12 automatically when a pull request merges?"
+    a: "Write Fixes #12 in the pull request's description."
+
+  - q: "Why make a branch even on a project only you work on?"
+    a: main stays working, and each change gets its own pull request, CI run and review.
+
+  - q: "Why must code that fetches from the web have retries and a timeout?"
+    a: Networks and servers fail briefly all the time; without a timeout a hung request waits forever.
+
+  - q: "What goes into a release, in order?"
+    a: |
+      Green CI on main, a changelog section, uv version --bump, a commit, a tag,
+      git push origin <tag>, then gh release create with the changelog's notes.

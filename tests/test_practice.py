@@ -83,6 +83,12 @@ def test_exercises_follow_the_lessons():
         *(f"py-{number:02d}" for number in range(1, 13)),
         "cc-08",
         "cc-10",
+        "oss-02",
+        "oss-06",
+        "oss-07",
+        "oss-08",
+        "oss-09",
+        "oss-10",
     ]
     assert practice.next_exercise(CONTENT, {"py-01"}).id == "py-02"
     assert practice.find(CONTENT, "3").id == "py-03"

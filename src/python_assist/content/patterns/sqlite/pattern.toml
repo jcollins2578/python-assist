@@ -1,0 +1,29 @@
+id = "sqlite"
+title = "SQLite storage"
+summary = "Keep records in a SQLite database file, with plain SQL from the standard library."
+dev_dependencies = ["pytest"]
+lesson = "oss-09"
+notes = """
+Open a store, use it, and it closes itself at the end of the `with` block:
+
+```python
+from ${package}.store import Store
+
+with Store("data.db") as store:
+    store.put("parcels", 12)
+    print(store.get("parcels"), store.as_dict())
+```
+
+The store has one table, `item`, with a name and a value. To keep your own records, change
+`SCHEMA` and the SQL in each method, and the tests with them. Always pass values as
+parameters (the `?` marks), never by building SQL text yourself: that keeps quotes in your data
+from being read as SQL. Add `*.db` to `.gitignore` if the data should stay on your computer.
+"""
+
+[[file]]
+source = "store.py.tmpl"
+target = "src/${package}/store.py"
+
+[[file]]
+source = "test_store.py.tmpl"
+target = "tests/test_store.py"

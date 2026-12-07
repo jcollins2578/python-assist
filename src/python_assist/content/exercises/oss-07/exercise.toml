@@ -1,0 +1,25 @@
+id = "oss-07"
+title = "Read a CI workflow"
+lesson = "oss-07"
+module = "workflow.py"
+support = ["example-ci.yml"]
+task = """
+A GitHub Actions workflow is a YAML file. `example-ci.yml`, next to your file, is one like
+the CI that `pyassist new` sets up. Write four functions in `workflow.py`, using `yaml` from
+the PyYAML package:
+
+- `load(path)` reads the file with `yaml.safe_load` and returns the dictionary.
+- `triggers(workflow)` returns the names of the events that start the workflow, under `on`,
+  such as `["push", "pull_request"]`.
+- `job_names(workflow)` returns the names of the jobs, in order.
+- `run_commands(workflow, job)` returns the `run` command of each step in that job, in
+  order, skipping the steps that `uses` an action instead.
+
+One trap: the YAML that PyYAML reads turns the word `on` into the value `True`, so the key
+you need is `True` rather than `"on"`.
+"""
+hints = [
+    "Open the file with `encoding=\"utf-8\"` and pass the open file to `yaml.safe_load(handle)`. Print the result once to see its shape: dictionaries and lists, nested.",
+    "For `triggers`, take `workflow.get(\"on\", workflow.get(True))`. It can be a single name, a list, or a dictionary of events with their settings; `list(...)` of a dictionary gives its keys.",
+    "The jobs are under `workflow[\"jobs\"]`, a dictionary, so `list(...)` of it gives their names. Each job has `\"steps\"`, a list of dictionaries: keep `step[\"run\"]` for each step that has a `\"run\"` key.",
+]

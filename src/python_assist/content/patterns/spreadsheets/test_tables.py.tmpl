@@ -1,0 +1,55 @@
+"""Checks for reading and writing tables."""
+
+import pytest
+from openpyxl import Workbook
+
+from ${package}.tables import read_csv, read_xlsx, write_csv, write_xlsx
+
+ROWS = [
+    {"parcel_id": "P-1", "acres": 1.5, "zoning": "R-1"},
+    {"parcel_id": "P-2", "acres": 2.25, "zoning": "R-2"},
+]
+
+
+def test_csv_round_trip(tmp_path):
+    """Rows written to CSV come back in the same order, as text."""
+    path = tmp_path / "parcels.csv"
+    write_csv(ROWS, path)
+    assert read_csv(path) == [
+        {"parcel_id": "P-1", "acres": "1.5", "zoning": "R-1"},
+        {"parcel_id": "P-2", "acres": "2.25", "zoning": "R-2"},
+    ]
+
+
+def test_a_csv_saved_by_excel(tmp_path):
+    """A CSV file that starts with Excel's byte-order mark reads with clean column names."""
+    path = tmp_path / "excel.csv"
+    path.write_text("parcel_id,acres\nP-1,1.5\n", encoding="utf-8-sig")
+    assert list(read_csv(path)[0]) == ["parcel_id", "acres"]
+
+
+def test_xlsx_round_trip_keeps_numbers(tmp_path):
+    """Rows written to Excel come back with their numbers still numbers."""
+    path = tmp_path / "parcels.xlsx"
+    write_xlsx(ROWS, path, sheet="Parcels")
+    assert read_xlsx(path) == ROWS
+    assert read_xlsx(path, sheet="Parcels") == ROWS
+
+
+def test_blank_rows_are_skipped(tmp_path):
+    """read_xlsx skips rows with nothing in them."""
+    path = tmp_path / "gaps.xlsx"
+    workbook = Workbook()
+    worksheet = workbook.active
+    for row in (["parcel_id", "acres"], ["P-1", 1.5], [None, None], ["P-2", 2]):
+        worksheet.append(row)
+    workbook.save(path)
+    assert read_xlsx(path) == [{"parcel_id": "P-1", "acres": 1.5}, {"parcel_id": "P-2", "acres": 2}]
+
+
+def test_nothing_to_write(tmp_path):
+    """Writing no rows raises ValueError instead of making an empty file."""
+    with pytest.raises(ValueError):
+        write_csv([], tmp_path / "empty.csv")
+    with pytest.raises(ValueError):
+        write_xlsx([], tmp_path / "empty.xlsx")

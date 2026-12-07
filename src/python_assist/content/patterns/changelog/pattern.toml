@@ -1,0 +1,28 @@
+id = "changelog"
+title = "Versions and a changelog"
+summary = "A changelog, the installed version in code, and tests that keep the two in step."
+dev_dependencies = ["pytest"]
+lesson = "oss-06"
+notes = """
+For each release:
+
+1. Write what changed under a new heading in `CHANGELOG.md`, such as `## 0.2.0 (2026-12-07)`.
+2. Raise the version in `pyproject.toml`: `uv version --bump minor` (or `patch`, or `major`).
+3. Run `uv run pytest`: the tests fail until the changelog has a section for the new version.
+4. Commit, then tag the release: `git tag -a v0.2.0 -m "Version 0.2.0"` and `git push origin v0.2.0`.
+
+In code, `from ${package}.version import current` gives the installed version. If the project
+already had a `CHANGELOG.md`, it was left alone: give it a `## ${version}` heading if it lacks one.
+"""
+
+[[file]]
+source = "CHANGELOG.md.tmpl"
+target = "CHANGELOG.md"
+
+[[file]]
+source = "version.py.tmpl"
+target = "src/${package}/version.py"
+
+[[file]]
+source = "test_changelog.py.tmpl"
+target = "tests/test_changelog.py"

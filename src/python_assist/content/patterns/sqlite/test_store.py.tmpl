@@ -1,0 +1,57 @@
+"""Checks for the SQLite store."""
+
+import sqlite3
+
+import pytest
+
+from ${package}.store import Store
+
+
+def test_add_and_get():
+    """An item you add can be read back by its name."""
+    with Store() as store:
+        store.add("parcels", 12)
+        assert store.get("parcels") == 12
+
+
+def test_a_missing_item_is_none():
+    """get() gives None for a name that is not there."""
+    with Store() as store:
+        assert store.get("nothing") is None
+
+
+def test_names_are_unique():
+    """Adding a name twice raises IntegrityError; put() changes the value instead."""
+    with Store() as store:
+        store.add("parcels", 12)
+        with pytest.raises(sqlite3.IntegrityError):
+            store.add("parcels", 13)
+        store.put("parcels", 14)
+        assert store.get("parcels") == 14
+
+
+def test_delete():
+    """delete() removes an item, and says whether there was one."""
+    with Store() as store:
+        store.add("parcels", 12)
+        assert store.delete("parcels") is True
+        assert store.delete("parcels") is False
+        assert store.as_dict() == {}
+
+
+def test_the_data_stays_in_the_file(tmp_path):
+    """Items saved to a file are still there when the file is opened again."""
+    path = tmp_path / "data.db"
+    with Store(path) as store:
+        store.add("b", 2)
+        store.add("a", 1)
+    with Store(path) as store:
+        assert store.as_dict() == {"a": 1, "b": 2}
+
+
+def test_quotes_in_a_name_are_just_text():
+    """A name with quotes and SQL in it is stored as text: parameters keep SQL out."""
+    name = "x'); DROP TABLE item; --"
+    with Store() as store:
+        store.add(name, 1)
+        assert store.as_dict() == {name: 1}

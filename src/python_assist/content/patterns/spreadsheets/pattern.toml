@@ -1,0 +1,31 @@
+id = "spreadsheets"
+title = "CSV and Excel tables"
+summary = "Read and write tables as lists of dictionaries: CSV files, and Excel workbooks with openpyxl."
+dependencies = ["openpyxl"]
+dev_dependencies = ["pytest"]
+lesson = "oss-09"
+notes = """
+Each row is a dictionary keyed by the header row, in CSV and Excel alike:
+
+```python
+from pathlib import Path
+
+from ${package}.tables import read_csv, write_xlsx
+
+rows = read_csv(Path("parcels.csv"))
+write_xlsx(rows, Path("parcels.xlsx"), sheet="Parcels")
+```
+
+CSV values come back as text, so convert numbers yourself; Excel keeps numbers as numbers.
+`read_csv` also reads CSV files saved by Excel, which begin with an invisible byte-order mark.
+Excel support comes from openpyxl, added to the project by `uv add openpyxl`. Close a workbook
+in Excel before writing to it, or Windows refuses to replace the file.
+"""
+
+[[file]]
+source = "tables.py.tmpl"
+target = "src/${package}/tables.py"
+
+[[file]]
+source = "test_tables.py.tmpl"
+target = "tests/test_tables.py"

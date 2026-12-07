@@ -1,0 +1,24 @@
+id = "oss-10"
+title = "Release notes from the changelog"
+lesson = "oss-10"
+module = "release_notes.py"
+support = ["example-changelog.md"]
+task = """
+A release on GitHub needs notes, and the changelog already has them. Write three functions in
+`release_notes.py` that read changelog text such as `example-changelog.md`, next to your
+file, where each version starts with a heading such as `## 0.4.0 (2026-12-06)` or
+`## [1.2.0] - 2026-01-15`:
+
+- `versions(text)` returns the versions with a heading, in the order they appear: the
+  first number-dot-number-dot-number in each `## ` heading. Headings without one, such as
+  `## Unreleased`, are skipped.
+- `latest(text)` returns the first of them.
+- `notes(text, version)` returns the lines between that version's heading and the next
+  `## ` heading, without blank lines at either end. A version with no section raises a
+  `ValueError` that names it.
+"""
+hints = [
+    "`re.search(r\"\\d+\\.\\d+\\.\\d+\", line)` finds a version in a line. Loop over `text.splitlines()`, look only at lines that `startswith(\"## \")`, and keep `match.group(0)` when there is a match.",
+    "For `notes`, walk the lines with a flag: when you reach the heading for your version, start collecting; when you reach the next `## ` heading after that, stop.",
+    "Join the collected lines with `\"\\n\"` and `.strip()` the result. If you never found the heading, `raise ValueError(f\"no section for {version}\")`.",
+]

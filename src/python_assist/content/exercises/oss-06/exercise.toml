@@ -1,0 +1,21 @@
+id = "oss-06"
+title = "Semantic versions"
+lesson = "oss-06"
+module = "versions.py"
+task = """
+Versions such as `1.4.2` are MAJOR.MINOR.PATCH. Write three functions in `versions.py`:
+
+- `parse(version)` returns the three numbers as a tuple: `"1.4.2"` gives `(1, 4, 2)`. A
+  leading `v`, as in git tags such as `v1.4.2`, is allowed. Anything that is not exactly
+  three whole numbers, such as `"1.4"` or `"1.4.x"`, raises a `ValueError`.
+- `bump(version, part)` returns the next version for `part`, which is `"major"`, `"minor"`
+  or `"patch"`. The numbers after the bumped one go back to zero: bumping the minor part of
+  `"1.4.2"` gives `"1.5.0"`. Any other part raises a `ValueError`.
+- `newest(versions)` returns the highest version in a list, comparing the numbers, so
+  `"1.10.0"` is newer than `"1.9.3"`.
+"""
+hints = [
+    "In `parse`, drop the `v` with `.removeprefix(\"v\")`, then `.split(\".\")`. Check there are exactly three parts and that each `.isdigit()`; raise `ValueError` otherwise, then convert them with `int()`.",
+    "In `bump`, start from `major, minor, patch = parse(version)`. For `\"minor\"`, return `f\"{major}.{minor + 1}.0\"`; the other two parts work the same way.",
+    "Tuples compare item by item, which is exactly how versions compare: `(1, 10, 0) > (1, 9, 3)`. So `max(versions, key=parse)` finds the newest. Compared as text instead, \"1.9.3\" would win.",
+]

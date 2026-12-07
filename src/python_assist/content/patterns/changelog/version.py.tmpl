@@ -1,0 +1,11 @@
+"""The version of ${name} that is installed, as pyproject.toml set it."""
+
+from importlib.metadata import PackageNotFoundError, version
+
+
+def current() -> str:
+    """The installed version, such as "0.2.0", or "unknown" when ${name} is not installed."""
+    try:
+        return version("${name}")
+    except PackageNotFoundError:
+        return "unknown"

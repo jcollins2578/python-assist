@@ -1,0 +1,28 @@
+id = "http"
+title = "HTTP client with retries"
+summary = "Fetch JSON or text over HTTP, trying again when the network or the server has a hiccup."
+dev_dependencies = ["pytest"]
+lesson = "oss-09"
+notes = """
+Fetch a page, or JSON, and let busy servers and dropped connections be tried again:
+
+```python
+from ${package}.fetch import fetch_json
+
+data = fetch_json("https://api.github.com/repos/astral-sh/uv", retries=3)
+print(data["stargazers_count"])
+```
+
+It waits `backoff` seconds before the first retry, then twice as long each time. Errors that
+another try cannot fix, such as 404 Not Found, are raised at once. It uses only the standard
+library; the tests run a small web server of their own, so they never go online. Be polite:
+keep `retries` low, and read a service's terms before you fetch from it in a loop.
+"""
+
+[[file]]
+source = "fetch.py.tmpl"
+target = "src/${package}/fetch.py"
+
+[[file]]
+source = "test_fetch.py.tmpl"
+target = "tests/test_fetch.py"

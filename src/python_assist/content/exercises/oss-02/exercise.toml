@@ -1,0 +1,24 @@
+id = "oss-02"
+title = "Read a project's pyproject.toml"
+lesson = "oss-02"
+notebook = "pyproject"
+module = "project_info.py"
+support = ["example-pyproject.toml"]
+task = """
+Write three functions in `project_info.py` that read a `pyproject.toml` with `tomllib`, from
+the standard library. `example-pyproject.toml`, next to your file, is one to try.
+
+- `package_name(requirement)` returns the package in a requirement such as `"rich>=15"`,
+  `"typer[all]>=0.29,<1"` or `"pyyaml"`: everything before the first space, `[`, `<`,
+  `>`, `=`, `!`, `~` or `;`.
+- `read_project(path)` returns a dictionary with the keys `name`, `version`, `python` (the
+  `requires-python` text), `dependencies` (the package names only, in order) and `commands`
+  (the names under `[project.scripts]`, in order). A missing list counts as empty.
+- `python_at_least(requires)` reads a lower bound such as `">=3.12"` and returns `(3, 12)`.
+  Anything that does not start with `>=` raises a `ValueError`.
+"""
+hints = [
+    "`tomllib.load` needs the file opened in binary mode: `with path.open(\"rb\") as handle: data = tomllib.load(handle)`. The project's details are in `data[\"project\"]`, and `.get(\"dependencies\", [])` copes with a missing list.",
+    "For `package_name`, walk the characters with `for index, character in enumerate(requirement):` and return `requirement[:index]` at the first character in `\" [<>=!~;\"`. Return the whole text if there is none.",
+    "`requires.removeprefix(\">=\")` drops the `>=`, but check with `requires.startswith(\">=\")` first. Then split on `\".\"` and convert each part with `int()`: `tuple(int(part) for part in text.split(\".\"))`.",
+]

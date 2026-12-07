@@ -79,6 +79,7 @@ summary = "Add a tool you only need while developing, such as pytest or ruff"
 example = "uv add --dev pytest ruff"
 where = ["terminal"]
 tags = ["development dependency", "test tools", "dev only package"]
+lesson = "oss-02"
 source = "https://docs.astral.sh/uv/reference/cli/"
 checked = "0.11.29"
 
@@ -91,6 +92,7 @@ summary = "Remove a package from your project"
 example = "uv remove requests"
 where = ["terminal"]
 tags = ["uninstall a package", "remove a dependency", "remove a library"]
+lesson = "oss-02"
 source = "https://docs.astral.sh/uv/reference/cli/"
 checked = "0.11.29"
 
@@ -146,6 +148,7 @@ details = "In a project folder, uv tool install --editable . installs your worki
 example = "uv tool install --editable ."
 where = ["terminal"]
 tags = ["install a command", "global tool", "use it everywhere"]
+lesson = "oss-10"
 source = "https://docs.astral.sh/uv/reference/cli/"
 checked = "0.11.29"
 
@@ -158,6 +161,7 @@ summary = "Show the project's packages and what each one depends on"
 example = "uv tree --depth 1"
 where = ["terminal"]
 tags = ["dependency tree", "what is installed", "why is this package here"]
+lesson = "oss-02"
 source = "https://docs.astral.sh/uv/reference/cli/"
 checked = "0.11.29"
 
@@ -185,6 +189,7 @@ details = "Add --fix to let ruff repair the ones it safely can."
 example = "uv run ruff check . --fix"
 where = ["terminal"]
 tags = ["lint", "find mistakes", "code style", "tidy my code"]
+lesson = "oss-03"
 source = "https://docs.astral.sh/ruff/"
 checked = "0.17.6"
 
@@ -197,6 +202,7 @@ summary = "Format your code in one consistent style"
 example = "uv run ruff format ."
 where = ["terminal"]
 tags = ["format code", "auto format", "consistent style"]
+lesson = "oss-03"
 source = "https://docs.astral.sh/ruff/"
 checked = "0.17.6"
 
@@ -297,3 +303,61 @@ tags = ["rerun failed tests", "only the failures", "last failed", "run the faili
 lesson = "py-11"
 source = "https://docs.pytest.org/en/stable/how-to/cache.html"
 checked = "9.2.0"
+
+# Projects, releases and lint fixes (Track 3) -----------------------------------------------
+
+[[command]]
+id = "uv-lock"
+tool = "uv"
+kind = "command"
+syntax = "uv lock"
+summary = "Bring uv.lock up to date with pyproject.toml, without installing anything"
+details = "uv lock --upgrade moves every pin to the newest version pyproject.toml allows; run the tests after, and commit the new lock file."
+example = "uv lock --upgrade"
+where = ["terminal"]
+tags = ["lock file", "update dependencies", "upgrade packages", "uv.lock"]
+lesson = "oss-02"
+source = "https://docs.astral.sh/uv/reference/cli/#uv-lock"
+checked = "0.11.29"
+
+[[command]]
+id = "uv-version-bump"
+tool = "uv"
+kind = "command"
+syntax = "uv version --bump <major|minor|patch>"
+summary = "Raise the project's version in pyproject.toml"
+details = "--dry-run shows the new version without changing the file; uv version on its own prints the current one."
+example = "uv version --bump minor --dry-run"
+where = ["terminal"]
+tags = ["bump the version", "new version", "release", "semantic versioning", "version number"]
+lesson = "oss-06"
+source = "https://docs.astral.sh/uv/reference/cli/#uv-version"
+checked = "0.11.29"
+
+[[command]]
+id = "uv-build"
+tool = "uv"
+kind = "command"
+syntax = "uv build"
+summary = "Build the project into a wheel and a source archive, in the dist folder"
+details = "These are the files installers use; attach them to a GitHub release, or publish them to PyPI."
+example = "uv build"
+where = ["terminal"]
+tags = ["build a package", "wheel", "distribute", "release files"]
+lesson = "oss-10"
+source = "https://docs.astral.sh/uv/reference/cli/#uv-build"
+checked = "0.11.29"
+
+[[command]]
+id = "ruff-fix"
+tool = "ruff"
+kind = "command"
+syntax = "uv run ruff check --fix ."
+summary = "Fix the lint problems that ruff can fix safely, such as unused imports"
+details = "Read the change with git diff afterwards. Problems it cannot fix are listed for you."
+example = "uv run ruff check --fix ."
+where = ["terminal"]
+tags = ["fix lint errors", "remove unused imports", "clean up the code", "auto fix"]
+lesson = "oss-03"
+source = "https://docs.astral.sh/ruff/linter/#fixes"
+checked = "0.17.6"

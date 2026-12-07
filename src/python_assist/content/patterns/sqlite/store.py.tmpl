@@ -1,0 +1,71 @@
+"""Keep records in a SQLite database file: plain SQL, from the standard library."""
+
+from __future__ import annotations
+
+import sqlite3
+from pathlib import Path
+from types import TracebackType
+from typing import Self
+
+SCHEMA = """
+CREATE TABLE IF NOT EXISTS item (
+    name TEXT PRIMARY KEY,
+    value REAL NOT NULL,
+    updated TEXT NOT NULL DEFAULT (datetime('now'))
+)
+"""
+
+
+class Store:
+    """One SQLite file with one table, item. Change SCHEMA and the SQL to fit your data."""
+
+    def __init__(self, path: Path | str = ":memory:") -> None:
+        self.connection = sqlite3.connect(path)
+        self.connection.row_factory = sqlite3.Row
+        with self.connection:
+            self.connection.execute(SCHEMA)
+
+    def add(self, name: str, value: float) -> None:
+        """Add a new item. A name that is already there raises sqlite3.IntegrityError."""
+        with self.connection:
+            self.connection.execute("INSERT INTO item (name, value) VALUES (?, ?)", (name, value))
+
+    def put(self, name: str, value: float) -> None:
+        """Add an item, or change its value when the name is already there."""
+        with self.connection:
+            self.connection.execute(
+                "INSERT INTO item (name, value) VALUES (?, ?) "
+                "ON CONFLICT (name) DO UPDATE SET value = excluded.value, "
+                "updated = datetime('now')",
+                (name, value),
+            )
+
+    def get(self, name: str) -> float | None:
+        """The value stored under name, or None when there is none."""
+        row = self.connection.execute("SELECT value FROM item WHERE name = ?", (name,)).fetchone()
+        return None if row is None else row["value"]
+
+    def as_dict(self) -> dict[str, float]:
+        """Every item, by name."""
+        rows = self.connection.execute("SELECT name, value FROM item ORDER BY name")
+        return {row["name"]: row["value"] for row in rows}
+
+    def delete(self, name: str) -> bool:
+        """Remove an item; True when there was one to remove."""
+        with self.connection:
+            cursor = self.connection.execute("DELETE FROM item WHERE name = ?", (name,))
+        return cursor.rowcount > 0
+
+    def close(self) -> None:
+        self.connection.close()
+
+    def __enter__(self) -> Self:
+        return self
+
+    def __exit__(
+        self,
+        kind: type[BaseException] | None,
+        error: BaseException | None,
+        trace: TracebackType | None,
+    ) -> None:
+        self.close()

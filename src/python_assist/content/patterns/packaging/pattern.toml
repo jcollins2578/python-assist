@@ -1,0 +1,28 @@
+id = "packaging"
+title = "Ready to install as a command"
+summary = "python -m support, and tests that the command in pyproject.toml really exists."
+dev_dependencies = ["pytest"]
+lesson = "oss-10"
+notes = """
+`uv init --package` already named a command in `pyproject.toml`, under `[project.scripts]`.
+These tests check that it points at a function that exists, and that `python -m ${package}`
+runs the program too.
+
+Try the command the way a user would get it, from your own terminal:
+
+```powershell
+uv tool install --editable .
+${name}
+```
+
+`--editable` makes the installed command run your current code. `uv build` makes the wheel
+and source archive in `dist`, which you can attach to a GitHub release.
+"""
+
+[[file]]
+source = "__main__.py.tmpl"
+target = "src/${package}/__main__.py"
+
+[[file]]
+source = "test_packaging.py.tmpl"
+target = "tests/test_packaging.py"

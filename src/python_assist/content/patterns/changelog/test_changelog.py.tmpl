@@ -1,0 +1,33 @@
+"""Checks that the version in pyproject.toml, the changelog and the installed code agree."""
+
+import re
+import tomllib
+from pathlib import Path
+
+from ${package}.version import current
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def project_version() -> str:
+    with (ROOT / "pyproject.toml").open("rb") as handle:
+        return tomllib.load(handle)["project"]["version"]
+
+
+def test_the_version_has_three_numbers():
+    """The version in pyproject.toml is MAJOR.MINOR.PATCH, such as 0.2.0."""
+    assert re.fullmatch(r"\d+\.\d+\.\d+", project_version())
+
+
+def test_the_changelog_has_a_section_for_this_version():
+    """CHANGELOG.md has a heading for the version in pyproject.toml."""
+    changelog = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
+    heading = rf"^## \[?{re.escape(project_version())}\]?(\s|$)"
+    assert re.search(heading, changelog, re.MULTILINE), "Add a section for this version"
+
+
+def test_the_installed_version_matches():
+    """The installed version matches pyproject.toml; uv run installs the new one for you."""
+    installed = current()
+    if installed != "unknown":
+        assert installed == project_version()

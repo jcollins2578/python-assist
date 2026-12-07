@@ -30,7 +30,10 @@ lessons = [
 id = "open-source"
 number = 3
 title = "Building an open-source app"
-lessons = []
+lessons = [
+    "oss-01", "oss-02", "oss-03", "oss-04", "oss-05",
+    "oss-06", "oss-07", "oss-08", "oss-09", "oss-10",
+]
 
 [[track]]
 id = "together"
@@ -145,3 +148,59 @@ title = "Command-line tools"
 group = "Applications"
 file = "notebooks/command_line.py"
 summary = "Turn command-line words into named values with argparse, with help and exit codes."
+
+[[notebook]]
+id = "packages"
+title = "Packages and the src layout"
+group = "Program structure"
+file = "notebooks/packages_layout.py"
+summary = "Build a small package with __init__.py and relative imports, and import it for real."
+
+[[notebook]]
+id = "environments"
+title = "Virtual environments"
+group = "Program structure"
+file = "notebooks/virtual_environments.py"
+summary = "See which Python runs, what is installed in its environment, and why uv run matters."
+
+[[notebook]]
+id = "pyproject"
+title = "pyproject.toml"
+group = "Program structure"
+file = "notebooks/pyproject_toml.py"
+summary = "Read a project's name, version, dependencies and commands from its pyproject.toml."
+
+[[notebook]]
+id = "json"
+title = "JSON"
+group = "Data handling"
+file = "notebooks/json_data.py"
+summary = "Send Python values through JSON and back, format it, and read strict JSON errors."
+
+[[notebook]]
+id = "csv"
+title = "CSV files"
+group = "Data handling"
+file = "notebooks/csv_files.py"
+summary = "Read quoted values and other delimiters with the csv module, and write them safely."
+
+[[notebook]]
+id = "sqlite"
+title = "SQLite"
+group = "Data handling"
+file = "notebooks/sqlite_basics.py"
+summary = "Query a small database live, group and sum, and pass values as parameters."
+
+[[notebook]]
+id = "dates"
+title = "Dates and times"
+group = "Data handling"
+file = "notebooks/dates_times.py"
+summary = "Count days to a deadline, read dates written different ways, and keep time zones straight."
+
+[[notebook]]
+id = "regex"
+title = "Regular expressions"
+group = "Data handling"
+file = "notebooks/regular_expressions.py"
+summary = "Try patterns on live text: find ids, pull out the parts of a version, match whole words."

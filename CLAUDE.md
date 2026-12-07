@@ -72,11 +72,14 @@ $env:UV_CACHE_DIR = 'D:\Local\uv-cache'
   `practice` and `check`.
 - Review cards are `cards/<track>.yml` in learning-lab's style: `q` and `a`, habits and traps
   rather than things you can look up.
-- A pattern folder holds `pattern.toml` (id, title, summary, notes, dependencies,
+- A pattern folder holds `pattern.toml` (id, title, summary, notes, lesson, dependencies,
   dev_dependencies, and one `[[file]]` per template) and `.tmpl` files. Templates use
-  `${package}`, `${name}`, `${python}`, `${year}` and `${author}`; anything else, such as
-  GitHub's `${{ }}`, is left alone. Every code pattern ships with tests that pass once added;
-  a content test adds them to a scratch project and runs them. `add` never overwrites a file.
+  `${package}`, `${name}`, `${version}`, `${python}`, `${year}` and `${author}`; anything
+  else, such as GitHub's `${{ }}`, is left alone. Every code pattern ships with tests that
+  pass once added, offline: a content test adds them all to a scratch project, runs them, and
+  lints them with ruff's default rules (0.17's include PYI034 and RUF012). A pattern that
+  needs a package also needs it in this repository's dev group, so the content test can
+  run its tests (openpyxl, for `spreadsheets`). `add` never overwrites a file.
 
 ## Code rules
 

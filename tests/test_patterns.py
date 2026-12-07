@@ -15,7 +15,18 @@ from python_assist import doctor, patterns, projects
 from python_assist.cli import app
 
 runner = CliRunner()
-CODE_PATTERNS = ("tests", "logging", "settings", "cli")
+CODE_PATTERNS = (
+    "tests",
+    "logging",
+    "settings",
+    "cli",
+    "sqlite",
+    "http",
+    "spreadsheets",
+    "changelog",
+    "packaging",
+)
+ALL_PATTERNS = {*CODE_PATTERNS, "license", "ci", "readme"}
 
 
 def make_project(root: Path, name: str = "demo-app") -> Path:
@@ -26,7 +37,8 @@ def make_project(root: Path, name: str = "demo-app") -> Path:
         'def main() -> None:\n    print("Hello from demo-app!")\n', encoding="utf-8"
     )
     (root / "pyproject.toml").write_text(
-        f'[project]\nname = "{name}"\nversion = "0.1.0"\nrequires-python = ">=3.12"\n',
+        f'[project]\nname = "{name}"\nversion = "0.1.0"\nrequires-python = ">=3.12"\n\n'
+        f'[project.scripts]\n{name} = "{package}:main"\n',
         encoding="utf-8",
     )
     return root
@@ -47,11 +59,35 @@ def run_pytest(root: Path) -> subprocess.CompletedProcess[str]:
     )
 
 
-def test_the_six_built_in_patterns_load():
+def test_the_twelve_built_in_patterns_load():
     found = patterns.load_all()
-    assert {"license", "ci", "tests", "logging", "settings", "cli"} <= set(found)
+    assert set(found) == ALL_PATTERNS
     assert "_skeleton" not in found
     assert all(pattern.builtin for pattern in found.values())
+
+
+def test_the_readme_kit_gives_github_valid_templates(tmp_path):
+    project = patterns.find_project(make_project(tmp_path))
+    patterns.write(patterns.plan(patterns.load_all()["readme"], project))
+    for name in ("bug_report.md", "feature_request.md"):
+        text = (tmp_path / ".github" / "ISSUE_TEMPLATE" / name).read_text(encoding="utf-8")
+        _, front, _ = text.split("---", 2)
+        meta = yaml.safe_load(front)
+        assert meta["name"] and meta["about"], name
+        assert "demo-app" in meta["about"]
+    assert (tmp_path / ".github" / "pull_request_template.md").exists()
+    assert "## Install" in (tmp_path / "README.md").read_text(encoding="utf-8")
+
+
+def test_the_changelog_starts_at_the_projects_version(tmp_path):
+    root = make_project(tmp_path)
+    pyproject = root / "pyproject.toml"
+    pyproject.write_text(
+        pyproject.read_text(encoding="utf-8").replace("0.1.0", "1.4.2"), encoding="utf-8"
+    )
+    project = patterns.find_project(root)
+    patterns.write(patterns.plan(patterns.load_all()["changelog"], project))
+    assert "## 1.4.2 (unreleased)" in (root / "CHANGELOG.md").read_text(encoding="utf-8")
 
 
 def test_every_code_pattern_passes_its_own_tests_and_lint(tmp_path):
@@ -173,7 +209,7 @@ def test_gate_a_new_project_with_patterns_passes_its_tests_and_doctor(tmp_path, 
     created = runner.invoke(app, ["new", "demo-app", "--path", str(tmp_path), "--python", version])
     assert created.exit_code == 0, created.output
     root = tmp_path / "demo-app"
-    for pattern_id in ("logging", "settings", "cli"):
+    for pattern_id in ("logging", "settings", "cli", "spreadsheets", "changelog", "packaging"):
         added = runner.invoke(app, ["add", pattern_id, "--project", str(root), "--yes"])
         assert added.exit_code == 0, added.output
     for command in (["run", "pytest", "-q"], ["run", "ruff", "check", "."]):
