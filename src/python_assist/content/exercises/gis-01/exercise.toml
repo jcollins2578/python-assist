@@ -1,0 +1,24 @@
+id = "gis-01"
+title = "Parcel geometry"
+lesson = "gis-01"
+notebook = "geometry"
+module = "parcel_shapes.py"
+task = """
+Parcels drawn in a coordinate system measured in feet. Write four functions in
+`parcel_shapes.py` with shapely. You need the GIS extra (see lesson gis-01).
+
+- `acres(parcel)` returns the parcel's area in acres, rounded to 3 decimals. There are
+  43,560 square feet in an acre.
+- `buildable(parcel, setback)` returns the part of the parcel at least `setback` feet from
+  every edge, with square corners. A setback too big for the parcel leaves an empty shape.
+- `neighbours(parcel_id, parcels)` takes a dictionary of parcels by id, and returns the ids
+  of the parcels that share an edge with that one, sorted. Touching at a single corner does
+  not count, and a parcel is not its own neighbour.
+- `repaired(parcel)` returns a valid version of the parcel: the parcel itself when it is
+  valid already, otherwise what `shapely.make_valid` makes of it.
+"""
+hints = [
+    "`parcel.area` is in square feet, because the coordinates are. For the setback, `parcel.buffer(-setback, join_style=\"mitre\")`: a negative distance shrinks, and mitre keeps corners square.",
+    "Shapes that touch at a corner have `touches()` true too. Their shared boundary is a point, with no length, while a shared edge is a line: `parcel.intersection(other).length > 0`.",
+    "`if parcel.is_valid: return parcel`, otherwise `return shapely.make_valid(parcel)`.",
+]

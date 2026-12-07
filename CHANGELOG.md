@@ -4,8 +4,28 @@ All notable changes to Python Assist. Versions follow [semantic versioning](http
 
 ## Unreleased
 
-v0.5, parts 1 to 3 of 4: all five tracks are complete. In all: 42 lessons, 30 exercises,
-36 notebooks, 12 build patterns, 95 review cards and 120 command entries.
+v0.5's content is complete: all five tracks and the GIS pack. In all: 47 lessons (42 in the
+tracks, 5 in the pack), 33 exercises, 41 notebooks, 13 build patterns, 106 review cards and
+122 command entries. The release waits for its last gate: finishing Tracks 0 to 2.
+
+### Part 4: the GIS pack
+
+- Lessons gis-01 to gis-05: geometry with shapely, coordinate systems with pyproj,
+  GeoPackages and spatial indexes, PyQGIS on QGIS's own Python, and a QGIS plugin you can
+  test.
+- Three exercises: parcel geometry (acres, setbacks, neighbours along an edge, repairs),
+  coordinates (Web Mercator, UTM zones, distances on the ellipsoid, reprojection), and
+  reading a GeoPackage by hand with `sqlite3` and shapely.
+- Five notebooks: geometry, coordinate systems, GeoJSON, GeoPackages and spatial indexes.
+  The GeoPackage notebook builds its file by hand; GDAL's `ogrinfo` and QGIS's
+  `qgis_process` both read it.
+- A 13th build pattern, `qgis-plugin`: a plugin split into a thin QGIS shell and plain
+  logic, with tests that check its metadata, that every file parses as Python 3.12, and
+  its logic, all without QGIS.
+- `pyassist concepts` now names shapely and pyproj; command entries for `qgis_process` and
+  `ogrinfo`; a GIS deck of 11 cards.
+- New optional dependencies: the `gis` extra, shapely and pyproj. They are also in the dev
+  group, so CI runs the pack's notebooks and exercises.
 
 ### Part 3, second half: applications and `pyassist concepts`
 

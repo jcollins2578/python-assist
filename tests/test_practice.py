@@ -89,6 +89,9 @@ def test_exercises_follow_the_lessons():
         "oss-02",
         *(f"oss-{number:02d}" for number in range(5, 11)),
         *(f"pair-{number:02d}" for number in range(1, 7)),
+        "gis-01",
+        "gis-02",
+        "gis-03",
     ]
     assert practice.next_exercise(CONTENT, {"py-01"}).id == "py-02"
     assert practice.find(CONTENT, "3").id == "py-03"

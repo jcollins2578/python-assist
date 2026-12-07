@@ -1,0 +1,58 @@
+"""Checks for the QGIS plugin that need no QGIS: its metadata, its syntax, and its logic."""
+
+import ast
+import configparser
+import importlib.util
+import tomllib
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+PLUGIN = ROOT / "qgis_plugin" / "${package}_plugin"
+REQUIRED = ("name", "qgisMinimumVersion", "description", "about", "version", "author", "email")
+
+
+def metadata() -> configparser.SectionProxy:
+    parser = configparser.ConfigParser()
+    parser.read(PLUGIN / "metadata.txt", encoding="utf-8")
+    return parser["general"]
+
+
+def load_logic():
+    """Import logic.py on its own, without the plugin package, which needs QGIS."""
+    spec = importlib.util.spec_from_file_location("plugin_logic", PLUGIN / "logic.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def test_metadata_has_what_qgis_needs():
+    """metadata.txt has every field QGIS reads before it loads the plugin."""
+    general = metadata()
+    assert [key for key in REQUIRED if not general.get(key)] == []
+
+
+def test_the_plugin_version_is_the_project_version():
+    """The plugin's version matches the one in pyproject.toml."""
+    with (ROOT / "pyproject.toml").open("rb") as handle:
+        assert metadata()["version"] == tomllib.load(handle)["project"]["version"]
+
+
+def test_every_file_parses_as_python_312():
+    """Every plugin file is valid Python 3.12, the version QGIS runs."""
+    for path in PLUGIN.glob("*.py"):
+        ast.parse(path.read_text(encoding="utf-8"), filename=str(path), feature_version=(3, 12))
+
+
+def test_qgis_finds_class_factory():
+    """__init__.py defines classFactory, the function QGIS calls to load the plugin."""
+    tree = ast.parse((PLUGIN / "__init__.py").read_text(encoding="utf-8"))
+    names = [node.name for node in tree.body if isinstance(node, ast.FunctionDef)]
+    assert "classFactory" in names
+
+
+def test_summarize():
+    """summarize counts the features and names the commonest value of the first field."""
+    logic = load_logic()
+    records = [{"zoning": "R-1"}, {"zoning": "R-2"}, {"zoning": "R-1"}]
+    assert logic.summarize(records) == "3 features. The commonest zoning is R-1, 2 times."
+    assert logic.summarize([]) == "The layer has no features."

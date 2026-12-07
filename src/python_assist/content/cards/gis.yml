@@ -1,0 +1,39 @@
+# Review cards for the GIS pack, lessons gis-01 to gis-05.
+# Habits and traps worth remembering, not things you can look up in a second.
+
+track: gis
+deck: "Python Assist::GIS pack"
+
+cards:
+  - q: "In what units is a shapely area?"
+    a: The units of the coordinates, squared. For longitude and latitude that number means nothing.
+
+  - q: "How do you take a 25-foot setback off a parcel with square corners?"
+    a: 'parcel.buffer(-25, join_style="mitre"), with the coordinates in feet.'
+
+  - q: "Two parcels meet at a single corner. Does a.touches(b) say True?"
+    a: Yes. For neighbours along an edge, check that the shared boundary has length.
+
+  - q: "What does always_xy=True change in pyproj?"
+    a: Coordinates go in and come out as x then y, longitude then latitude, whatever the CRS's official axis order.
+
+  - q: "Why not measure areas in Web Mercator (EPSG:3857)?"
+    a: It stretches sizes away from the equator, four times at 60° north. Use a local projected CRS, or Geod.
+
+  - q: "Which order does GeoJSON put coordinates in?"
+    a: Longitude, then latitude, in WGS 84.
+
+  - q: "What is a GeoPackage, underneath?"
+    a: A SQLite database with standard tables for layers, CRSs and geometry columns.
+
+  - q: "Where does a GeoPackage say a layer's CRS?"
+    a: gpkg_geometry_columns gives its srs_id; gpkg_spatial_ref_sys defines that id.
+
+  - q: "Why is a spatial index fast?"
+    a: It compares bounding boxes first, so only the few nearby shapes get the exact, slow test.
+
+  - q: "Which Python does a QGIS plugin run on?"
+    a: QGIS's own, Python 3.12 in QGIS 3.40 and 3.44, with only the packages QGIS ships.
+
+  - q: "How do you test a QGIS plugin without QGIS?"
+    a: Keep the work in a module with no QGIS imports and test that; keep the QGIS file thin.

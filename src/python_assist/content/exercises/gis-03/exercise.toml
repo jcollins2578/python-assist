@@ -1,0 +1,27 @@
+id = "gis-03"
+title = "Read a GeoPackage by hand"
+lesson = "gis-03"
+notebook = "geopackage"
+module = "gpkg_reader.py"
+task = """
+A GeoPackage is a SQLite database. Read one with `sqlite3` and shapely alone, in four
+functions in `gpkg_reader.py`. You need the GIS extra (see lesson gis-01).
+
+- `layers(path)` returns the names of the feature layers, sorted: the `table_name` of the
+  rows of `gpkg_contents` whose `data_type` is `"features"`.
+- `crs(path, table)` returns a layer's CRS as text such as `"EPSG:4326"`: find its `srs_id`
+  in `gpkg_geometry_columns`, then its `organization` and `organization_coordsys_id` in
+  `gpkg_spatial_ref_sys`.
+- `geometry(blob)` turns one stored geometry into a shapely shape. The bytes start with
+  `GP`, then a version byte, then a flags byte, then 4 bytes for the CRS id: 8 bytes in
+  all. Bits 1 to 3 of the flags give the envelope that follows: 0 means none, 1 means 32
+  bytes, 2 or 3 mean 48 bytes, 4 means 64 bytes. After it comes the shape as WKB. Bytes
+  that do not start with `GP` raise a `ValueError`.
+- `read_layer(path, table)` returns `(attributes, shape)` for each row of a layer, where
+  `attributes` is a dictionary of every column except `fid` and the geometry column.
+"""
+hints = [
+    "Open with `sqlite3.connect(path)` and close when done; `connection.execute(sql, (table,)).fetchall()` with a `?` for the table name in the WHERE clause. A JOIN on `srs_id` finds the CRS in one query.",
+    "In `geometry`: `if blob[:2] != b\"GP\": raise ValueError(...)`. `code = (blob[3] >> 1) & 0b111` reads bits 1 to 3; a dictionary maps it to the envelope size. Then `shapely.from_wkb(blob[8 + size:])`.",
+    "For `read_layer`, look up the geometry column's name in `gpkg_geometry_columns` first. Set `connection.row_factory = sqlite3.Row` so each row works like a dictionary: `dict(row)`.",
+]

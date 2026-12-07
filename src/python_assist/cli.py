@@ -57,6 +57,8 @@ TOOL_LABELS = {
     "ruff": "ruff",
     "pytest": "pytest",
     "vscode": "VS Code",
+    "qgis": "QGIS",
+    "gdal": "GDAL",
 }
 LEVEL_STYLES = {doctor.OK: "green", doctor.FIX: "red", doctor.TIP: "yellow"}
 
@@ -119,7 +121,9 @@ def how(
     ],
     tool: Annotated[
         str | None,
-        typer.Option(help="Only one tool: claude-code, python, uv, git, gh, powershell, marimo."),
+        typer.Option(
+            help="Only one tool: claude-code, python, uv, git, gh, powershell, marimo, qgis, gdal."
+        ),
     ] = None,
     limit: Annotated[int, typer.Option(help="How many results to show.")] = 6,
 ) -> None:

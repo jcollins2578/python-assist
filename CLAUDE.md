@@ -72,6 +72,11 @@ $env:UV_CACHE_DIR = 'D:\Local\uv-cache'
 - `support` lists files the checks need next to the learner's file, such as the module
   py-11's tests check or an example input. Like the checks, they are copied again on every
   `practice` and `check`.
+- The GIS pack needs the `gis` extra (shapely, pyproj), also in the dev group so CI runs it.
+  A GIS notebook's first cell imports them inside `try` and, when they are missing, stops
+  with `mo.stop` and says how to install the extra. Code meant to run inside QGIS must parse
+  as Python 3.12, QGIS's own version. Exercises build GeoPackages in `tmp_path` rather than
+  shipping binary files.
 - Review cards are `cards/<track>.yml` in learning-lab's style: `q` and `a`, habits and traps
   rather than things you can look up.
 - A pattern folder holds `pattern.toml` (id, title, summary, notes, lesson, dependencies,

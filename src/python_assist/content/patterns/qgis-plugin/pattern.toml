@@ -1,0 +1,42 @@
+id = "qgis-plugin"
+title = "QGIS plugin you can test"
+summary = "A QGIS plugin split into a thin QGIS shell and plain logic, with tests that need no QGIS."
+dev_dependencies = ["pytest"]
+lesson = "gis-05"
+notes = """
+The plugin is in `qgis_plugin/${package}_plugin`. QGIS loads plugins from your profile's
+`plugins` folder, so link this folder there instead of copying it. In your own PowerShell,
+from the project folder (a junction needs no administrator rights):
+
+```powershell
+New-Item -ItemType Junction -Path "$env:APPDATA\\QGIS\\QGIS3\\profiles\\default\\python\\plugins\\${package}_plugin" -Target "$PWD\\qgis_plugin\\${package}_plugin"
+```
+
+Restart QGIS, turn the plugin on in Plugins > Manage and Install Plugins, select a vector
+layer, and choose Plugins > ${name} > Summarize the active layer.
+
+Put the work in `logic.py`, which has no QGIS imports, and test it with `uv run pytest`;
+keep `plugin.py` to reading layers and showing results. QGIS runs plugins on its own
+Python 3.12, and the tests check that every file parses as 3.12. Fill in `email`,
+`repository` and `tracker` in `metadata.txt` before you share the plugin.
+"""
+
+[[file]]
+source = "metadata.txt.tmpl"
+target = "qgis_plugin/${package}_plugin/metadata.txt"
+
+[[file]]
+source = "plugin_init.py.tmpl"
+target = "qgis_plugin/${package}_plugin/__init__.py"
+
+[[file]]
+source = "plugin.py.tmpl"
+target = "qgis_plugin/${package}_plugin/plugin.py"
+
+[[file]]
+source = "logic.py.tmpl"
+target = "qgis_plugin/${package}_plugin/logic.py"
+
+[[file]]
+source = "test_qgis_plugin.py.tmpl"
+target = "tests/test_qgis_plugin.py"

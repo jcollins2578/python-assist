@@ -1,0 +1,11 @@
+"""The QGIS plugin for ${name}.
+
+QGIS calls classFactory, by that exact name, when it loads the plugin.
+"""
+
+
+def classFactory(iface):
+    """Give QGIS the plugin object; iface is the running QGIS."""
+    from .plugin import Plugin
+
+    return Plugin(iface)

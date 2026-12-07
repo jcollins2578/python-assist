@@ -1,0 +1,32 @@
+# Command-line tools that come with QGIS, for the GIS pack. Checked on 2026-12-07 against
+# QGIS 3.44.10 (qgis_process) and GDAL 3.12.4 (ogrinfo). Descriptions are written fresh;
+# `source` links the official docs. The examples use the bin folder of QGIS 3.44.10: change
+# the folder to your own QGIS version.
+
+[[command]]
+id = "qgis-process"
+tool = "qgis"
+kind = "command"
+syntax = "qgis_process run <algorithm> -- <PARAMETER>=<value>"
+summary = "Run a QGIS Processing tool from PowerShell, without opening QGIS"
+details = "It is in your QGIS folder's bin: qgis_process-qgis.bat, or qgis_process-qgis-ltr.bat for a long-term release. list shows every tool and help <algorithm> its parameters; --skip-loading-plugins starts it faster."
+example = '& "C:\Program Files\QGIS 3.44.10\bin\qgis_process-qgis-ltr.bat" --skip-loading-plugins run native:buffer -- INPUT=parcels.gpkg DISTANCE=10 OUTPUT=buffered.gpkg'
+where = ["terminal"]
+tags = ["run a processing tool", "qgis from the command line", "buffer a layer", "batch gis", "headless qgis"]
+lesson = "gis-04"
+source = "https://docs.qgis.org/latest/en/docs/user_manual/processing/standalone.html"
+checked = "3.44.10"
+
+[[command]]
+id = "gdal-ogrinfo"
+tool = "gdal"
+kind = "command"
+syntax = "ogrinfo -so <file> <layer>"
+summary = "Describe a vector file: geometry type, feature count, extent and CRS of a layer"
+details = "ogrinfo comes with QGIS, in the bin folder of your QGIS version. Name no layer to list the layers in the file."
+example = '& "C:\Program Files\QGIS 3.44.10\bin\ogrinfo.exe" -so parcels.gpkg parcels'
+where = ["terminal"]
+tags = ["what is in this file", "layer summary", "inspect a geopackage", "feature count", "which crs"]
+lesson = "gis-03"
+source = "https://gdal.org/en/stable/programs/ogrinfo.html"
+checked = "3.12.4"

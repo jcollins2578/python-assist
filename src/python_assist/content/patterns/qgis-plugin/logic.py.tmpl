@@ -1,0 +1,15 @@
+"""What the ${name} plugin does, with no QGIS imports, so it runs anywhere and pytest can test it.
+
+QGIS runs this on its own Python 3.12: use the standard library, or what QGIS ships.
+"""
+
+from collections import Counter
+
+
+def summarize(records: list[dict]) -> str:
+    """A one-line summary of a layer's features: how many, and the commonest first value."""
+    if not records:
+        return "The layer has no features."
+    field = next(iter(records[0]))
+    value, count = Counter(str(record[field]) for record in records).most_common(1)[0]
+    return f"{len(records)} features. The commonest {field} is {value}, {count} times."

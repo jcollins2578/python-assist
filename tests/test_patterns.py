@@ -25,6 +25,7 @@ CODE_PATTERNS = (
     "spreadsheets",
     "changelog",
     "packaging",
+    "qgis-plugin",
 )
 ALL_PATTERNS = {*CODE_PATTERNS, "license", "ci", "readme"}
 
@@ -59,7 +60,7 @@ def run_pytest(root: Path) -> subprocess.CompletedProcess[str]:
     )
 
 
-def test_the_twelve_built_in_patterns_load():
+def test_the_built_in_patterns_load():
     found = patterns.load_all()
     assert set(found) == ALL_PATTERNS
     assert "_skeleton" not in found
@@ -209,7 +210,15 @@ def test_gate_a_new_project_with_patterns_passes_its_tests_and_doctor(tmp_path, 
     created = runner.invoke(app, ["new", "demo-app", "--path", str(tmp_path), "--python", version])
     assert created.exit_code == 0, created.output
     root = tmp_path / "demo-app"
-    for pattern_id in ("logging", "settings", "cli", "spreadsheets", "changelog", "packaging"):
+    for pattern_id in (
+        "logging",
+        "settings",
+        "cli",
+        "spreadsheets",
+        "changelog",
+        "packaging",
+        "qgis-plugin",
+    ):
         added = runner.invoke(app, ["add", pattern_id, "--project", str(root), "--yes"])
         assert added.exit_code == 0, added.output
     for command in (["run", "pytest", "-q"], ["run", "ruff", "check", "."]):

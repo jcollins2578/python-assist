@@ -7,9 +7,10 @@ diagrams appear here as a list (architecture, section 5) and a table (plan, sect
 **Status:** on 6 December 2026 the build was approved with the recommended answer to every
 decision in section 8. v0.1 to v0.4 were finished that day (checklists in `docs/`), and so
 was part 1 of v0.5, the full curriculum: Tracks 1 and 2. Part 2, Track 3 and the remaining
-build patterns, followed on 7 December, and so did part 3: Track 4, so all 42 lessons are
-written, 36 notebooks and `pyassist concepts`. Part 4, the GIS pack, follows, paced to your
-progress; D1, the capstone app, is still to be chosen.
+build patterns, followed on 7 December, and so did part 3 (Track 4, so all 42 lessons are
+written, 36 notebooks and `pyassist concepts`) and part 4, the GIS pack (D6). v0.5's content
+is complete; its gate still needs you to finish Tracks 0 to 2. D1, the capstone app, is
+still to be chosen.
 
 ## 1. Summary
 

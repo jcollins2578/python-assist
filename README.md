@@ -4,9 +4,8 @@ Learn Python and Claude Code, try each Python concept live, practise with exerci
 themselves, and turn what works into new open-source projects, all from one command:
 `pyassist`.
 
-> Status: v0.4, with v0.5 (the full curriculum) under way: all 42 lessons and 36 notebooks
-> are in; a GIS pack is next.
-> Windows and PowerShell first.
+> Status: v0.4, with v0.5's content complete: 42 lessons in five tracks, a GIS pack, 41
+> notebooks and 33 exercises. Windows and PowerShell first.
 
 ## What it does
 
@@ -14,6 +13,7 @@ themselves, and turn what works into new open-source projects, all from one comm
 | --- | --- | --- |
 | Look up | `pyassist how "pick up where I left off"` | Ranked commands for Claude Code, Python, uv, git, the GitHub CLI and PowerShell, each with an example and the official link |
 | Learn | `pyassist learn` | Shows your next lesson; `pyassist learn --list` shows them all |
+| Learn | `pyassist learn gis-01` | The GIS pack: shapely, pyproj, GeoPackages, PyQGIS and a QGIS plugin you can test |
 | Explore | `pyassist explore lists` | Opens a live marimo notebook: edit the code or move a slider and the results update |
 | Explore | `pyassist concepts lib\labdcf.py` | Lists the Python concepts a real file uses, with the notebook and lesson for each; nothing in the file runs |
 | Practice | `pyassist practice` | Sets up your next exercise and shows what to write |
@@ -62,6 +62,13 @@ To make `pyassist` a command in every terminal:
 
 ```powershell
 uv tool install --editable .
+```
+
+The GIS pack (lessons gis-01 to gis-05) needs shapely and pyproj as well. Install the
+`gis` extra instead:
+
+```powershell
+uv tool install --editable ".[gis]" --force
 ```
 
 ## Development

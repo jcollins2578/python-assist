@@ -41,6 +41,12 @@ number = 4
 title = "Python with Claude Code"
 lessons = ["pair-01", "pair-02", "pair-03", "pair-04", "pair-05", "pair-06"]
 
+[[track]]
+id = "gis"
+number = 5
+title = "GIS pack"
+lessons = ["gis-01", "gis-02", "gis-03", "gis-04", "gis-05"]
+
 [[notebook]]
 id = "variables"
 title = "Variables and types"
@@ -295,3 +301,40 @@ title = "Terminal interfaces"
 group = "Applications"
 file = "notebooks/terminal_output.py"
 summary = "Draw tables, colour and links in the terminal with Rich, as Python Assist does."
+
+# The GIS pack: these need the gis extra (shapely and pyproj).
+
+[[notebook]]
+id = "geometry"
+title = "Geometry with shapely"
+group = "GIS"
+file = "notebooks/shapely_geometry.py"
+summary = "Measure, buffer and combine parcels, test how shapes relate, and repair broken ones."
+
+[[notebook]]
+id = "crs"
+title = "Coordinate systems"
+group = "GIS"
+file = "notebooks/coordinate_systems.py"
+summary = "Convert between EPSG codes, dodge the axis-order trap, and see Web Mercator stretch areas."
+
+[[notebook]]
+id = "geojson"
+title = "GeoJSON"
+group = "GIS"
+file = "notebooks/geojson_data.py"
+summary = "Read features with shape(), measure them on the Earth, and write tidy GeoJSON back."
+
+[[notebook]]
+id = "geopackage"
+title = "GeoPackages"
+group = "GIS"
+file = "notebooks/geopackage_files.py"
+summary = "Build a GeoPackage with sqlite3, look inside its tables, and decode a geometry by hand."
+
+[[notebook]]
+id = "spatial-index"
+title = "Spatial indexes"
+group = "GIS"
+file = "notebooks/spatial_index.py"
+summary = "Put thousands of points in parcels with an STRtree, and time it against testing every pair."

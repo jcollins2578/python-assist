@@ -28,6 +28,13 @@ dependencies = [
 [project.scripts]
 pyassist = "python_assist.cli:main"
 
+[project.optional-dependencies]
+# The GIS pack's notebooks and exercises: uv tool install --editable ".[gis]" --force
+gis = [
+    "pyproj>=3.7",
+    "shapely>=2.1",
+]
+
 [build-system]
 requires = ["uv_build>=0.11.29,<0.12.0"]
 build-backend = "uv_build"
@@ -36,7 +43,9 @@ build-backend = "uv_build"
 # pytest is a runtime dependency: pyassist check runs it on your exercises.
 dev = [
     "openpyxl>=3.1.5",
+    "pyproj>=3.7",
     "ruff>=0.17.6",
+    "shapely>=2.1",
 ]
 
 [tool.ruff]

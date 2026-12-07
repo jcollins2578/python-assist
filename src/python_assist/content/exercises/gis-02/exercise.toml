@@ -1,0 +1,23 @@
+id = "gis-02"
+title = "Coordinates with pyproj"
+lesson = "gis-02"
+notebook = "crs"
+module = "coordinates.py"
+task = """
+Write four functions in `coordinates.py` with pyproj and shapely. Points are given as
+`(longitude, latitude)` in WGS 84 degrees. You need the GIS extra (see lesson gis-01).
+
+- `to_web_mercator(lon, lat)` returns `(x, y)` in EPSG:3857, the CRS of web maps.
+- `utm_epsg(lon, lat)` returns the EPSG code of the WGS 84 UTM zone the point falls in, as
+  text such as `"EPSG:32618"`. The zones are 6° of longitude wide, numbered 1 to 60 from
+  180° west; north of the equator the codes are 32601 to 32660, south of it 32701 to 32760.
+- `distance_km(a, b)` returns the distance between two points along the Earth's surface,
+  in kilometres, measured on the WGS 84 ellipsoid.
+- `reproject(geometry, source, target)` returns a shapely geometry converted from one CRS
+  to another, such as `"EPSG:4326"` to `"EPSG:3857"`.
+"""
+hints = [
+    "`Transformer.from_crs(\"EPSG:4326\", \"EPSG:3857\", always_xy=True)` makes a transformer that takes longitude first; its `.transform(lon, lat)` returns `(x, y)`.",
+    "For the UTM zone, `zone = int((lon + 180) // 6) + 1`, capped at 60 with `min(zone, 60)`. Then `32600 + zone` in the north, `32700 + zone` in the south.",
+    "`Geod(ellps=\"WGS84\").inv(lon1, lat1, lon2, lat2)` returns three values; the third is the distance in metres. For `reproject`, `shapely.transform(geometry, transformer.transform, interleaved=False)`.",
+]

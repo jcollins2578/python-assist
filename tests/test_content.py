@@ -49,12 +49,12 @@ def test_track_zero_has_four_lessons():
     assert len(setup.lessons) == 4
 
 
-def test_thirty_concept_notebooks_or_more():
-    assert len(CONTENT.notebooks) >= 30
+def test_forty_one_concept_notebooks_or_more():
+    assert len(CONTENT.notebooks) >= 41
 
 
 def test_thirty_exercises_and_120_command_entries():
-    assert len(CONTENT.exercises) >= 30
+    assert len(CONTENT.exercises) >= 33
     assert len(CONTENT.commands) >= 120
 
 
@@ -85,6 +85,13 @@ def test_track_three_has_ten_lessons():
     assert len(open_source.lessons) == 10
 
 
+def test_the_gis_pack_has_five_lessons():
+    gis = next(track for track in CONTENT.tracks if track.id == "gis")
+    assert gis.number == 5
+    assert len(gis.lessons) == 5
+    assert all(CONTENT.lessons[f"gis-0{number}"].exercise for number in (1, 2, 3))
+
+
 def test_track_four_has_six_lessons_with_exercises():
     together = next(track for track in CONTENT.tracks if track.number == 4)
     assert len(together.lessons) == 6
@@ -105,7 +112,7 @@ def test_every_exercise_has_at_least_two_hints():
 def test_review_cards_cover_every_track():
     tracks = {deck.track for deck in CONTENT.decks}
     assert {track.id for track in CONTENT.tracks} <= tracks
-    assert sum(len(deck.cards) for deck in CONTENT.decks) >= 95
+    assert sum(len(deck.cards) for deck in CONTENT.decks) >= 105
 
 
 @pytest.mark.parametrize("notebook", CONTENT.notebooks, ids=lambda notebook: notebook.id)

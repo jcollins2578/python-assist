@@ -14,7 +14,20 @@ import yaml
 from python_assist.paths import content_dir
 
 TOOLS = frozenset(
-    {"claude-code", "python", "uv", "git", "gh", "powershell", "marimo", "ruff", "pytest", "vscode"}
+    {
+        "claude-code",
+        "python",
+        "uv",
+        "git",
+        "gh",
+        "powershell",
+        "marimo",
+        "ruff",
+        "pytest",
+        "vscode",
+        "qgis",
+        "gdal",
+    }
 )
 KINDS = frozenset({"cli", "flag", "slash", "shortcut", "desktop", "command"})
 SURFACES = frozenset({"terminal", "desktop"})
