@@ -2,8 +2,8 @@
 
 ## Supported versions
 
-Fixes go into the latest release. Please update before reporting a problem: run the install
-command in the README again with `--force`.
+Fixes go into the latest release. Please update before reporting a problem:
+`uv tool upgrade python-assist`.
 
 ## Report a problem privately
 

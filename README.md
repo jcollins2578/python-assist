@@ -23,9 +23,9 @@ needs shapely and pyproj as well; for it, install the `gis` extra instead:
 uv tool install "python-assist[gis] @ git+https://github.com/jcollins2578/python-assist" --force
 ```
 
-To update later, run the install command again with `--force`. To remove Python Assist, run
-`uv tool uninstall python-assist`; your progress stays in `%USERPROFILE%\.pyassist` until you
-delete that folder.
+To update later, run `uv tool upgrade python-assist`; it keeps the `gis` extra if you
+installed it. To remove Python Assist, run `uv tool uninstall python-assist`; your progress
+stays in `%USERPROFILE%\.pyassist` until you delete that folder.
 
 [Claude Code](https://code.claude.com/docs/en/overview) is optional: Track 2's lessons and `pyassist ask`
 use it. QGIS is optional too, for the GIS pack's PyQGIS lessons.
