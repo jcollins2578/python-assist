@@ -3,20 +3,18 @@ name: CI
 on:
   push:
     branches: [main]
-    # Top-level docs only. Lesson Markdown is content and stays tested.
+    # Notes that no test reads. Lesson Markdown is content, and the release tests read the
+    # README and the changelog, so those still run CI.
     paths-ignore:
       - "docs/**"
-      - "README.md"
-      - "CHANGELOG.md"
       - "SCOPE.md"
       - "CLAUDE.md"
   pull_request:
     paths-ignore:
       - "docs/**"
-      - "README.md"
-      - "CHANGELOG.md"
       - "SCOPE.md"
       - "CLAUDE.md"
+  workflow_dispatch:
 
 jobs:
   test:
@@ -42,3 +40,25 @@ jobs:
       - run: uv run ruff check .
       - run: uv run ruff format --check .
       - run: uv run pytest
+
+  install:
+    # The v1.0 gate: a fresh clone installs with uv tool install and the command works.
+    name: Fresh clone, uv tool install (Windows)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+      - name: Install the way the README says
+        run: |
+          uv tool install .
+          uv tool dir --bin | Out-File -Append -Encoding utf8 $env:GITHUB_PATH
+      - run: pyassist --version
+      - run: pyassist how "pick up where I left off"
+      - run: pyassist learn --list
+      - run: pyassist cards --out "$env:RUNNER_TEMP\cards.apkg"
+      - name: An exercise's starter fails its checks
+        run: |
+          pyassist practice py-01
+          pyassist check py-01
+          if ($LASTEXITCODE -ne 1) { throw "pyassist check py-01 should fail on the starter" }
+          exit 0

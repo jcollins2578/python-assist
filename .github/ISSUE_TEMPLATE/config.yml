@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: A problem with Claude Code itself
+    url: https://github.com/anthropics/claude-code/issues
+    about: Python Assist teaches Claude Code but does not make it. Report Claude Code bugs to Anthropic there.
+  - name: A security problem
+    url: https://github.com/jcollins2578/python-assist/security/policy
+    about: Please report it privately rather than in a public issue.

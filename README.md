@@ -4,8 +4,41 @@ Learn Python and Claude Code, try each Python concept live, practise with exerci
 themselves, and turn what works into new open-source projects, all from one command:
 `pyassist`.
 
-> Status: v0.4, with v0.5's content complete: 42 lessons in five tracks, a GIS pack, 41
-> notebooks and 33 exercises. Windows and PowerShell first.
+It is written for someone starting out on Windows with PowerShell, and every command and example
+works there. It runs on Linux too.
+
+## Install
+
+You need [uv](https://docs.astral.sh/uv/) and [git](https://git-scm.com/). Then, in PowerShell:
+
+```powershell
+uv tool install git+https://github.com/jcollins2578/python-assist
+pyassist
+```
+
+`pyassist` is now a command in every new terminal. The GIS pack (lessons gis-01 to gis-05)
+needs shapely and pyproj as well; for it, install the `gis` extra instead:
+
+```powershell
+uv tool install "python-assist[gis] @ git+https://github.com/jcollins2578/python-assist" --force
+```
+
+To update later, run the install command again with `--force`. To remove Python Assist, run
+`uv tool uninstall python-assist`; your progress stays in `%USERPROFILE%\.pyassist` until you
+delete that folder.
+
+[Claude Code](https://code.claude.com/docs/en/overview) is optional: Track 2's lessons and `pyassist ask`
+use it. QGIS is optional too, for the GIS pack's PyQGIS lessons.
+
+## Start
+
+```powershell
+pyassist learn                            # your next lesson
+pyassist how "pick up where I left off"   # find a command
+pyassist explore lists                    # a live notebook
+```
+
+Run `pyassist` with no arguments for a menu.
 
 ## What it does
 
@@ -15,7 +48,7 @@ themselves, and turn what works into new open-source projects, all from one comm
 | Learn | `pyassist learn` | Shows your next lesson; `pyassist learn --list` shows them all |
 | Learn | `pyassist learn gis-01` | The GIS pack: shapely, pyproj, GeoPackages, PyQGIS and a QGIS plugin you can test |
 | Explore | `pyassist explore lists` | Opens a live marimo notebook: edit the code or move a slider and the results update |
-| Explore | `pyassist concepts lib\labdcf.py` | Lists the Python concepts a real file uses, with the notebook and lesson for each; nothing in the file runs |
+| Explore | `pyassist concepts my_script.py` | Lists the Python concepts a real file uses, with the notebook and lesson for each; nothing in the file runs |
 | Practice | `pyassist practice` | Sets up your next exercise and shows what to write |
 | Practice | `pyassist check`, `pyassist hint` | Runs the exercise's checks on your code and explains failures in plain words; hints come one at a time |
 | Practice | `pyassist try demo.py --watch` | Runs a script again every time you save it, and explains errors |
@@ -29,9 +62,19 @@ themselves, and turn what works into new open-source projects, all from one comm
 | Ask | `pyassist check --ask`, `pyassist try demo.py --ask` | When something fails, sends your code with the failures or the error and asks for a hint, not the solution |
 | Upkeep | `pyassist sync` | After a Claude Code update, lists what changed since the command entries were checked; `--docs` also reads the official commands page |
 
-Run `pyassist` with no arguments for a menu of the same choices. Your progress and your copies
-of the notebooks and exercises live in `%USERPROFILE%\.pyassist`; set `PYASSIST_HOME` to move
-them.
+Your progress and your copies of the notebooks and exercises live in `%USERPROFILE%\.pyassist`;
+set `PYASSIST_HOME` to move them.
+
+## What's inside
+
+| Content | |
+| --- | --- |
+| 47 lessons | Track 0 Setup (4), Track 1 Python foundations (12), Track 2 Claude Code (10), Track 3 Building an open-source app (10), Track 4 Python with Claude Code (6), and the GIS pack (5) |
+| 41 notebooks | From variables and loops to decorators, async code, a small web API, geometry and coordinate systems |
+| 33 exercises | Each with a starter, checks written in plain words, and hints |
+| 13 build patterns | Logging, settings, a CLI, SQLite, HTTP with retries, spreadsheets, a changelog, packaging, a QGIS plugin and more, each with its own tests |
+| 107 review cards | Habits and traps, exported to Anki |
+| 124 command entries | 59 for Claude Code, checked against version 2.1.337, and the rest for Python, uv, pytest, ruff, git, the GitHub CLI, PowerShell, QGIS and GDAL |
 
 ## Asking Claude Code
 
@@ -45,41 +88,23 @@ Each answer ends with Claude Code's estimate of its cost at API prices; on a Cla
 counts toward your usage limits instead. `ask --print` prints the text without sending it, to
 paste into the Claude desktop app, and the same text is printed for you if `claude` is
 missing. Nothing else in Python Assist goes online, apart from `sync --docs` (one request
-for the commands page) and the package installs you run.
+for the commands page) and the package installs you run. There is no telemetry.
 
-## Install
-
-You need [uv](https://docs.astral.sh/uv/).
+## Develop
 
 ```powershell
-git clone <repository URL>
+git clone https://github.com/jcollins2578/python-assist
 cd python-assist
 uv sync
+uv run pytest
 uv run pyassist
 ```
 
-To make `pyassist` a command in every terminal:
-
-```powershell
-uv tool install --editable .
-```
-
-The GIS pack (lessons gis-01 to gis-05) needs shapely and pyproj as well. Install the
-`gis` extra instead:
-
-```powershell
-uv tool install --editable ".[gis]" --force
-```
-
-## Development
-
-```powershell
-uv run pytest
-uv run ruff check .
-uv run ruff format .
-```
-
-Conventions are in `CLAUDE.md`, the plan in `SCOPE.md`, and release notes in `CHANGELOG.md`.
+`uv tool install --editable ".[gis]" --force` makes your `pyassist` command run this copy.
+[CONTRIBUTING.md](CONTRIBUTING.md) explains how to add a command, lesson, notebook, exercise or
+pattern. `CLAUDE.md` holds the conventions, `SCOPE.md` the original plan, and `CHANGELOG.md` the
+release notes. Taking part means following the [code of conduct](CODE_OF_CONDUCT.md); security
+problems go through private reporting, as [SECURITY.md](SECURITY.md) explains.
 
 ## License
 

@@ -207,7 +207,10 @@ def learn(
     if lesson_id is None:
         lesson = lessons.next_lesson(content, finished)
         if lesson is None:
-            console.print("You have finished every lesson in this version. More tracks are coming.")
+            console.print(
+                "You have finished every lesson. Next, a project of your own: "
+                "pyassist new <name> starts one."
+            )
             return
     else:
         lesson = lessons.find(content, lesson_id)
@@ -414,7 +417,10 @@ def practice_command(
         if exercise_id:
             console.print(f'No exercise matches "{escape(exercise_id)}".')
             raise typer.Exit(1)
-        console.print("You have passed every exercise in this version. More are coming.")
+        console.print(
+            "You have passed every exercise. To keep going, run pyassist concepts on code "
+            "of your own and explore what it uses."
+        )
         return
     target = practice.prepare(exercise, fresh=fresh)
     progress.set_setting("current_exercise", exercise.id)

@@ -53,3 +53,9 @@ cards:
     a: |
       Green CI on main, a changelog section, uv version --bump, a commit, a tag,
       git push origin <tag>, then gh release create with the changelog's notes.
+
+  - q: "What should you check before making a private repository public?"
+    a: |
+      The whole history, not just today's files: the email on every commit
+      (git log --format="%an <%ae>") and any key that was ever committed.
+      Going public publishes all of it.

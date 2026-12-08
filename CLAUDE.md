@@ -4,7 +4,10 @@ Python Assist is a Typer command-line app (`pyassist`) that teaches Python and C
 opens marimo notebooks for live exploration, runs self-checking exercises, creates projects and
 adds tested patterns to them, checks projects for open-source readiness, asks the user's own
 Claude Code with its tools off, and keeps the Claude Code entries in sync. The plan is in
-`SCOPE.md`; each release has a checklist in `docs/` (`v0.1-checklist.md` to `v0.5-checklist.md`).
+`SCOPE.md`; each release has a checklist in `docs/` (`v0.1-checklist.md` to `v1.0-checklist.md`).
+The repository is meant to be public: people contribute through `CONTRIBUTING.md`, and nothing
+about one person's computer belongs in a tracked file. Keep that in `CLAUDE.local.md`, which git
+ignores.
 
 ## Commands
 
@@ -12,16 +15,19 @@ Claude Code with its tools off, and keeps the Claude Code entries in sync. The p
 - `uv run pytest`: engine and content tests. They must pass before every commit.
 - `uv run ruff check .` and `uv run ruff format .`: lint and format.
 
-## Running uv from Claude's shell on this PC
+## Running uv from the Claude desktop app on Windows
 
-The Claude desktop app is an MSIX package: AppData writes from its shell land in the app's
-private copy, invisible to the user's own terminals. Before any uv command there, set:
+The Claude desktop app on Windows is an MSIX package: AppData writes from the shell it starts
+can land in the app's private copy, invisible to your own terminals. uv keeps its Pythons,
+tools and cache in AppData, so before any uv command there, set:
 
 ```powershell
 $env:UV_PYTHON_INSTALL_DIR = "$env:USERPROFILE\.local\share\uv\python"
 $env:UV_TOOL_DIR = "$env:USERPROFILE\.local\share\uv\tools"
-$env:UV_CACHE_DIR = 'D:\Local\uv-cache'
+$env:UV_CACHE_DIR = "$env:USERPROFILE\.cache\uv"
 ```
+
+`CLAUDE.local.md` may name other folders for one computer; follow it when it does.
 
 ## Layout
 
@@ -97,3 +103,14 @@ $env:UV_CACHE_DIR = 'D:\Local\uv-cache'
 - Only `ask` (through the user's own `claude`) and `sync --docs` go online, and `ask` shows
   everything it sends first. Tests never run `claude` or go online: they replace
   `bridge._run`, `bridge.claude_path`, `sync.read_installed` or `sync.fetch_commands_page`.
+
+## Releases
+
+- The version lives only in `pyproject.toml`; `__version__` reads it from the installed
+  metadata. Change it with `uv version`, which also updates `uv.lock`.
+- A release adds a dated `## X.Y.Z (YYYY-MM-DD)` section to `CHANGELOG.md`, from what
+  **Unreleased** collected, and is tagged `vX.Y.Z`. `tests/test_release.py` checks the version,
+  the changelog section, the community files (CONTRIBUTING, CODE_OF_CONDUCT, SECURITY, the
+  issue and pull request templates) and the project links. A slow test checks that the wheel
+  holds every package file, because a plain `uv tool install` gets only what the wheel holds.
+- CI also installs a fresh clone with `uv tool install .` on Windows and runs a few commands.

@@ -4,9 +4,29 @@ All notable changes to Python Assist. Versions follow [semantic versioning](http
 
 ## Unreleased
 
-v0.5's content is complete: all five tracks and the GIS pack. In all: 47 lessons (42 in the
-tracks, 5 in the pack), 33 exercises, 41 notebooks, 13 build patterns, 106 review cards and
-122 command entries. The release waits for its last gate: finishing Tracks 0 to 2.
+Planned as 1.0.0, the first public release: v0.5's full curriculum and GIS pack, and what a
+public repository needs. In all: 47 lessons (42 in five tracks, 5 in the GIS pack), 33
+exercises, 41 notebooks, 13 build patterns, 107 review cards and 124 command entries.
+
+### Getting ready to publish
+
+- Install straight from GitHub with `uv tool install git+https://github.com/jcollins2578/python-assist`,
+  or with the `gis` extra for the GIS pack. The README has a quick start, how to update and
+  remove it, and what's inside.
+- `CONTRIBUTING.md` explains how to add a command entry, lesson, notebook, exercise, review
+  cards or a build pattern. `CODE_OF_CONDUCT.md` and `SECURITY.md` ask for private reports
+  through GitHub. Issue templates for bugs, content corrections and ideas, and a pull request
+  template.
+- Lesson oss-10 now makes the practice repository public before saying anyone can install
+  it, after checking what its history would show: the email on every commit, and anything
+  secret ever committed. Two command entries (`git log --format="%an <%ae>"` and
+  `gh repo edit --visibility`) and a review card go with it.
+- After the last lesson or exercise, `learn` and `practice` point to what comes next instead
+  of promising more.
+- Development: the version is set in one place, `pyproject.toml`, and tests check it against
+  the changelog. CI also installs a fresh clone with `uv tool install` on Windows and runs a
+  few commands, and a test checks that the wheel holds every lesson, notebook and exercise.
+  The package metadata links the repository, issues and changelog.
 
 ### Part 4: the GIS pack
 

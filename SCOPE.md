@@ -9,8 +9,9 @@ decision in section 8. v0.1 to v0.4 were finished that day (checklists in `docs/
 was part 1 of v0.5, the full curriculum: Tracks 1 and 2. Part 2, Track 3 and the remaining
 build patterns, followed on 7 December, and so did part 3 (Track 4, so all 42 lessons are
 written, 36 notebooks and `pyassist concepts`) and part 4, the GIS pack (D6). v0.5's content
-is complete; its gate still needs you to finish Tracks 0 to 2. D1, the capstone app, is
-still to be chosen.
+is complete; its gate still needs you to finish Tracks 0 to 2. v1.0 was prepared the same
+day, with v0.5's content in it: the repository files and checks are done, and going public
+waits for your yes (`docs/v1.0-checklist.md`). D1, the capstone app, is still to be chosen.
 
 ## 1. Summary
 

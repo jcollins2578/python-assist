@@ -15,3 +15,6 @@ wheels/
 
 # marimo session caches
 __marimo__/
+
+# Notes for one computer (see CLAUDE.md)
+CLAUDE.local.md

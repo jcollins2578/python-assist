@@ -286,6 +286,34 @@ lesson = "oss-10"
 source = "https://cli.github.com/manual/gh_release_create"
 checked = "2.98.0"
 
+[[command]]
+id = "git-log-authors"
+tool = "git"
+kind = "command"
+syntax = 'git log --format="%an <%ae>"'
+summary = "List the name and email on every commit, such as before you make a repository public"
+details = "Going public publishes the whole history, so an email you would rather keep private shows on every commit that has it."
+example = 'git log --format="%an <%ae>" | Sort-Object -Unique'
+where = ["terminal"]
+tags = ["commit emails", "who made the commits", "authors in history", "check before going public"]
+lesson = "oss-10"
+source = "https://git-scm.com/docs/git-log"
+checked = "2.51.0"
+
+[[command]]
+id = "gh-repo-visibility"
+tool = "gh"
+kind = "command"
+syntax = "gh repo edit --visibility public --accept-visibility-change-consequences"
+summary = "Make the current repository public, or private again with --visibility private"
+details = "gh refuses without the second flag. Going public opens the whole history, including the Actions runs and their logs; going private can lose stars and watchers and detach public forks."
+example = "gh repo edit --visibility public --accept-visibility-change-consequences"
+where = ["terminal"]
+tags = ["make a repository public", "go public", "repository visibility", "make it private"]
+lesson = "oss-10"
+source = "https://cli.github.com/manual/gh_repo_edit"
+checked = "2.98.0"
+
 # Reviewing and protecting changes (Track 4) ------------------------------------------------
 
 [[command]]
