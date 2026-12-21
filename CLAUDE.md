@@ -114,3 +114,7 @@ $env:UV_CACHE_DIR = "$env:USERPROFILE\.cache\uv"
   issue and pull request templates) and the project links. A slow test checks that the wheel
   holds every package file, because a plain `uv tool install` gets only what the wheel holds.
 - CI also installs a fresh clone with `uv tool install .` on Windows and runs a few commands.
+- Once CI passes on the release commit, tag it and push the tag, run `uv build` in a fresh
+  clone of the tag, and publish both files with `gh release create vX.Y.Z --verify-tag`,
+  using the changelog's section as the notes. `docs/v1.0-checklist.md` records how 1.0.0
+  was released.
