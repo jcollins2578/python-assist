@@ -1,6 +1,6 @@
 [project]
 name = "python-assist"
-version = "0.4.0"
+version = "1.0.0"
 description = "Learn Python and Claude Code, explore concepts live, and start open-source projects from one command."
 readme = "README.md"
 license = "MIT AND CC-BY-4.0"
@@ -8,7 +8,7 @@ license-files = ["LICENSE", "src/python_assist/content/LICENSE.md"]
 requires-python = ">=3.12"
 keywords = ["learning", "python", "claude-code", "marimo", "tutor", "cli"]
 classifiers = [
-    "Development Status :: 3 - Alpha",
+    "Development Status :: 5 - Production/Stable",
     "Environment :: Console",
     "Intended Audience :: Education",
     "Operating System :: Microsoft :: Windows",

@@ -33,7 +33,7 @@ assistant; in the terminal you drive it with commands and keys.
 ## Start, stop, come back
 
 ```powershell
-cd D:\Local\C\hello
+cd hello                          # your project from lesson setup-02
 claude                            # start a session in this folder
 claude "explain this project"     # start with a first request
 claude -c                         # continue the most recent conversation here

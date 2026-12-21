@@ -26,7 +26,7 @@ use every day.
 Every command runs in a folder: the current location. The prompt shows it:
 
 ```text
-PS D:\Local\C>
+PS C:\Users\you>
 ```
 
 `Get-Location` prints it, `Set-Location` (or `cd`) moves, and `Get-ChildItem` (or `ls`)
@@ -34,11 +34,12 @@ lists what is there:
 
 ```powershell
 Get-Location
-Set-Location D:\Local\C
+Set-Location $HOME
 Get-ChildItem
 cd ..
 ```
 
+- `$HOME` is your own folder, such as `C:\Users\you`.
 - `..` means the folder above; `.` means this folder.
 - Put quotes around a path with spaces: `cd "C:\Program Files"`.
 - Press **Tab** to complete a file or folder name; press it again to cycle through matches.

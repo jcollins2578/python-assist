@@ -2,11 +2,11 @@
 
 All notable changes to Python Assist. Versions follow [semantic versioning](https://semver.org/).
 
-## Unreleased
+## 1.0.0 (2026-12-21)
 
-Planned as 1.0.0, the first public release: v0.5's full curriculum and GIS pack, and what a
-public repository needs. In all: 47 lessons (42 in five tracks, 5 in the GIS pack), 33
-exercises, 41 notebooks, 13 build patterns, 107 review cards and 124 command entries.
+The first public release: v0.5's full curriculum and GIS pack, and what a public repository
+needs. In all: 47 lessons (42 in five tracks, 5 in the GIS pack), 33 exercises, 41
+notebooks, 13 build patterns, 107 review cards and 124 command entries.
 
 ### Getting ready to publish
 
@@ -23,6 +23,8 @@ exercises, 41 notebooks, 13 build patterns, 107 review cards and 124 command ent
   `gh repo edit --visibility`) and a review card go with it.
 - After the last lesson or exercise, `learn` and `practice` point to what comes next instead
   of promising more.
+- Lesson and command examples work on any computer: they use `$HOME` or a relative path
+  instead of one computer's folders.
 - Development: the version is set in one place, `pyproject.toml`, and tests check it against
   the changelog. CI also installs a fresh clone with `uv tool install` on Windows and runs a
   few commands, and a test checks that the wheel holds every lesson, notebook and exercise.
