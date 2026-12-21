@@ -11,7 +11,8 @@ build patterns, followed on 7 December, and so did part 3 (Track 4, so all 42 le
 written, 36 notebooks and `pyassist concepts`) and part 4, the GIS pack (D6). v0.5's content
 is complete; its gate still needs you to finish Tracks 0 to 2. v1.0 was prepared the same
 day, with v0.5's content in it, and released on 21 December 2026 as 1.0.0, the first public
-version (`docs/v1.0-checklist.md`). D1, the capstone app, is still to be chosen.
+version (`docs/v1.0-checklist.md`). D1, the capstone app, was chosen the same day:
+`econbase`, which shows which industries a US county specializes in (`docs/capstone.md`).
 
 ## 1. Summary
 
@@ -312,8 +313,8 @@ later phases follow your pace.
 
 ## 8. Risks and decisions
 
-The biggest risk is Claude Code content going stale. The biggest open choice is which
-open-source app you are building toward (D1).
+The biggest risk is Claude Code content going stale. The biggest open choice was which
+open-source app you are building toward; it is now `econbase` (D1).
 
 ### Risks
 
@@ -333,7 +334,7 @@ Approved on 6 December 2026 with the recommendation for each.
 
 | ID | Decision | Recommendation (approved) |
 | --- | --- | --- |
-| D1 | The capstone: an existing Python project, such as the Building Massing plugin, or a new app | Decide by v0.3; until then, lessons use a small sample app |
+| D1 | The capstone: an existing Python project, such as the Building Massing plugin, or a new app | Decide by v0.3; until then, lessons use a small sample app. Chosen on 21 December 2026: a new app, `econbase` (`docs/capstone.md`) |
 | D2 | Live notebooks: marimo or Jupyter | marimo, for live updates and plain `.py` files |
 | D3 | Python version for lessons and new projects | 3.14.6 through uv; keep 3.12 for QGIS work |
 | D4 | Name | `python-assist` on PyPI, with the `pyassist` command |

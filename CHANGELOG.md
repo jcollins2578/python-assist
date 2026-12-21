@@ -2,6 +2,11 @@
 
 All notable changes to Python Assist. Versions follow [semantic versioning](https://semver.org/).
 
+## Unreleased
+
+- `docs/capstone.md` plans a first app of your own to build during Track 3: `econbase`, which
+  shows which industries a US county specializes in. Lesson oss-01 points to it.
+
 ## 1.0.0 (2026-12-21)
 
 The first public release: v0.5's full curriculum and GIS pack, and what a public repository

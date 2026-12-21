@@ -12,6 +12,10 @@ An open-source project is more than its code: it carries instructions for instal
 tests that prove it works, a license that says what others may do with it, and a history of
 what changed. Track 3 walks through each part, using the projects `pyassist new` creates.
 
+Already have an app in mind? Use its name instead of `parcel-tools` throughout, and each
+lesson adds one part of it. The plan for one such app, `econbase`, shows how, lesson by
+lesson: https://github.com/jcollins2578/python-assist/blob/main/docs/capstone.md
+
 ## Explore
 
 ```text
